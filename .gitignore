@@ -1,0 +1,87 @@
+# trade — .gitignore
+# English comments. This repository publishes source code, tests, docs and
+# research code/reports ONLY. Local data, caches, checkpoints and environments
+# are never committed (GitHub also rejects any single file > 100 MB).
+
+# --- Python environments & tooling ---
+.venv/
+venv/
+env/
+.venv*/
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.tox/
+.nox/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+.cache/
+*.egg-info/
+.eggs/
+build/
+dist/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# --- Secrets & local agent state (never publish) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+.pi/
+.agents/
+.claude/
+.cursor/
+.idea/
+.vscode/
+*.swp
+*~
+
+# --- OS noise ---
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# --- Logs & temporary files ---
+*.log
+logs/
+tmp/
+temp/
+_a*_tmp.py
+_audit*_tmp.py
+
+# --- Datasets & caches (regenerate with the scripts under research/) ---
+data/cache/
+data/**/*.zip
+*.zip
+*.parquet
+*.feather
+*.arrow
+
+# --- Model artefacts & checkpoints (regenerate / retrain; see research/) ---
+**/checkpoints/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.onnx
+**/eval_cache/
+*.missing
+
+# --- Local documents not part of the published tree ---
+/doc.pdf
+
+# --- Misc ---
+.ipynb_checkpoints/
+*.ipynb_checkpoints

@@ -1,0 +1,542 @@
+{
+  "downloads": {
+    "fundingRate": {
+      "cached": 224,
+      "cached_404": 11,
+      "downloaded": 2,
+      "s3_cached": 1105
+    },
+    "klines_1h": {
+      "cached": 230,
+      "downloaded": 2,
+      "s3_cached": 1110
+    },
+    "klines_1h_daily_patch": {
+      "cached": 66,
+      "downloaded": 107
+    },
+    "klines_1m": {
+      "cached": 12
+    },
+    "klines_5m": {
+      "cached": 1067,
+      "downloaded": 13
+    },
+    "klines_5m_daily_patch": {
+      "cached": 150
+    },
+    "markPriceKlines_1h": {
+      "cached": 1340,
+      "downloaded": 2
+    },
+    "premiumIndexKlines_1h": {
+      "cached": 1340,
+      "downloaded": 2
+    }
+  },
+  "elapsed_seconds": 142.21,
+  "file_sizes_bytes": {
+    "hourly_panel": 147585884,
+    "monthly_universe": 103739,
+    "warmup_2020_12": 3518066
+  },
+  "files": {
+    "audit_md": "C:\\Users\\lgtm\\Documents\\trade\\research\\phase2\\unsealed_data_audit.md",
+    "hourly_panel": "C:\\Users\\lgtm\\Documents\\trade\\data\\unsealed_panel\\hourly_panel.parquet",
+    "manifest": "C:\\Users\\lgtm\\Documents\\trade\\data\\unsealed_panel\\dataset_manifest.json",
+    "monthly_universe": "C:\\Users\\lgtm\\Documents\\trade\\data\\unsealed_panel\\monthly_universe.parquet",
+    "warmup_2020_12": "C:\\Users\\lgtm\\Documents\\trade\\data\\unsealed_panel\\warmup_2020_12.parquet"
+  },
+  "generated_utc": "2026-12-25T10:29:36.158477+00:00",
+  "panel": {
+    "columns": [
+      "open_time",
+      "open",
+      "high",
+      "low",
+      "close",
+      "volume",
+      "quote_volume",
+      "trades",
+      "taker_buy_volume",
+      "taker_buy_quote_volume",
+      "symbol",
+      "mark_open",
+      "mark_high",
+      "mark_low",
+      "mark_close",
+      "premium_open",
+      "premium_high",
+      "premium_low",
+      "premium_close",
+      "last_funding_rate",
+      "funding_interval_h",
+      "funding_per_h",
+      "funding_settles_at_close",
+      "funding_event_rate",
+      "funding_event_interval_h",
+      "time_to_next_funding",
+      "open_next_1h",
+      "p_bar_5m",
+      "pbar_fallback",
+      "pbar_5m_vol",
+      "pbar_5m_qv",
+      "pbar_anomaly_patched",
+      "month",
+      "loaded_block_id",
+      "open_time_ms",
+      "contract_epoch",
+      "epoch_bar_age_hours",
+      "epoch_prior_active_bars",
+      "burn_in_ok",
+      "force_close_flag",
+      "in_halt",
+      "entity_id",
+      "is_frozen",
+      "log_return_1h",
+      "halt_force_close",
+      "last_active_before_halt",
+      "in_top30_pit",
+      "in_alt5_pit",
+      "in_alt5_pit_nosurv",
+      "is_member_month",
+      "tradable",
+      "missing_stream_reason",
+      "streams_complete"
+    ],
+    "funding_settlement_interval_counts_h": {
+      "2.0": 195,
+      "4.0": 1488,
+      "6.0": 1,
+      "8.0": 116420
+    },
+    "max_open_time_ms": 1702854000000,
+    "max_open_time_utc": "2023-12-17T23:00:00+00:00",
+    "member_pbar_5m_coverage_excl_last_bar": 0.9997017385301109,
+    "min_open_time_ms": 1609459200000,
+    "min_open_time_utc": "2021-01-01T00:00:00+00:00",
+    "missing_stream_pairs": {
+      "fundingRate": [
+        "BNXUSDT:2022-12",
+        "BNXUSDT:2023-01",
+        "ICPUSDT:2021-07",
+        "ICPUSDT:2021-08",
+        "ICPUSDT:2021-09",
+        "ICPUSDT:2021-10",
+        "ICPUSDT:2021-11",
+        "ICPUSDT:2022-01",
+        "ICPUSDT:2022-02",
+        "TLMUSDT:2021-11",
+        "TLMUSDT:2021-12"
+      ],
+      "klines_1h": [],
+      "klines_5m": [],
+      "markPriceKlines_1h": [],
+      "premiumIndexKlines_1h": []
+    },
+    "n_alt5_nosurv_rows": 129271,
+    "n_alt5_rows": 129271,
+    "n_force_close_flags": 4,
+    "n_frozen_bars_member": 173,
+    "n_frozen_bars_total": 173,
+    "n_member_rows": 777871,
+    "n_multi_epoch_symbols": 0,
+    "n_panel_rows": 947527,
+    "n_streams_complete_rows": 939487,
+    "n_top30_rows": 777871,
+    "n_tradable_rows": 772610,
+    "n_unique_symbols_panel": 136,
+    "n_unique_timestamps_panel": 25944,
+    "n_warmup_2020_12_rows": 22320,
+    "pbar_anomalies": [
+      {
+        "fallback_source": "open_next_1h",
+        "high_next_1h": 0.8459,
+        "low_next_1h": 0.8388,
+        "open_next_1h": 0.8451,
+        "open_time_ms": 1695135600000,
+        "patched_p_bar_5m": 0.8451,
+        "pbar_5m_qv": 800952.507,
+        "pbar_5m_vol": 181162.3,
+        "raw_p_bar_5m": 4.421187559442555,
+        "symbol": "ARBUSDT",
+        "ts_utc": "2023-09-19T15:00:00+00:00",
+        "violated_5m_range": true,
+        "violated_next_1h_range": true
+      }
+    ],
+    "pbar_anomaly_count": 1,
+    "pbar_anomaly_count_total_incl_warmup": 1,
+    "pretrain_gap_day_audit": {
+      "2022-02-26": {
+        "expected_rows": 840,
+        "n_rows": 840,
+        "n_symbols": 35
+      },
+      "2022-02-27": {
+        "expected_rows": 840,
+        "n_rows": 840,
+        "n_symbols": 35
+      },
+      "2022-02-28": {
+        "expected_rows": 840,
+        "n_rows": 840,
+        "n_symbols": 35
+      },
+      "2022-04-01": {
+        "expected_rows": 816,
+        "n_rows": 816,
+        "n_symbols": 34
+      },
+      "2022-04-02": {
+        "expected_rows": 816,
+        "n_rows": 816,
+        "n_symbols": 34
+      }
+    },
+    "sealed_cutoff_ms": 1702857600000,
+    "total_5m_patch_rows_merged": 3600,
+    "total_csv_funding_interval_mismatches": 97,
+    "total_patch_rows_merged": 4152,
+    "total_pbar_fallback_bars": 203,
+    "total_quarantined_funding_rows": 0
+  },
+  "rt_p0_16_1m_vs_5m_vwap": {
+    "n_hours_total": 8732,
+    "n_pairs": 12,
+    "per_pair": [
+      {
+        "max_abs_bps": 59.424200582971594,
+        "mean_abs_bps": 4.142784872929927,
+        "mean_signed_bps": 0.6517473169973431,
+        "median_abs_bps": 2.5506857492652353,
+        "month": "2021-06",
+        "n_hours": 720,
+        "ohlc4_mean_abs_bps": 3.893743196637285,
+        "p95_abs_bps": 13.94585782258496,
+        "symbol": "BTCUSDT"
+      },
+      {
+        "max_abs_bps": 26.895594148205003,
+        "mean_abs_bps": 2.416606581941608,
+        "mean_signed_bps": 0.14195959300530286,
+        "median_abs_bps": 1.490086717411447,
+        "month": "2022-05",
+        "n_hours": 743,
+        "ohlc4_mean_abs_bps": 2.310175552565362,
+        "p95_abs_bps": 8.009067149469725,
+        "symbol": "BTCUSDT"
+      },
+      {
+        "max_abs_bps": 62.47216370430806,
+        "mean_abs_bps": 1.7179340985473839,
+        "mean_signed_bps": -0.12865347973814145,
+        "median_abs_bps": 0.8184618042966734,
+        "month": "2023-06",
+        "n_hours": 720,
+        "ohlc4_mean_abs_bps": 1.5663834462158823,
+        "p95_abs_bps": 5.140208280277983,
+        "symbol": "BTCUSDT"
+      },
+      {
+        "max_abs_bps": 30.941073853599338,
+        "mean_abs_bps": 4.953461618855674,
+        "mean_signed_bps": 0.2806068723682848,
+        "median_abs_bps": 3.6216344695607896,
+        "month": "2021-06",
+        "n_hours": 720,
+        "ohlc4_mean_abs_bps": 4.221709766235746,
+        "p95_abs_bps": 14.394913544636665,
+        "symbol": "ETHUSDT"
+      },
+      {
+        "max_abs_bps": 28.772777786511302,
+        "mean_abs_bps": 3.257417985248139,
+        "mean_signed_bps": 0.19642161390619614,
+        "median_abs_bps": 2.316401958727506,
+        "month": "2022-05",
+        "n_hours": 743,
+        "ohlc4_mean_abs_bps": 2.948876170941756,
+        "p95_abs_bps": 9.581666251581444,
+        "symbol": "ETHUSDT"
+      },
+      {
+        "max_abs_bps": 43.695469685783394,
+        "mean_abs_bps": 1.935688188596534,
+        "mean_signed_bps": -0.18288251079131324,
+        "median_abs_bps": 0.9674870030809787,
+        "month": "2023-06",
+        "n_hours": 720,
+        "ohlc4_mean_abs_bps": 1.6377069884055064,
+        "p95_abs_bps": 6.354535227461313,
+        "symbol": "ETHUSDT"
+      },
+      {
+        "max_abs_bps": 53.28301417040522,
+        "mean_abs_bps": 6.640749654617989,
+        "mean_signed_bps": -0.18454236215975936,
+        "median_abs_bps": 4.442852057345824,
+        "month": "2021-06",
+        "n_hours": 720,
+        "ohlc4_mean_abs_bps": 5.350170174748175,
+        "p95_abs_bps": 18.85184212144393,
+        "symbol": "SOLUSDT"
+      },
+      {
+        "max_abs_bps": 81.9850715493821,
+        "mean_abs_bps": 5.383315001624024,
+        "mean_signed_bps": 0.006973989965236441,
+        "median_abs_bps": 3.6887130994108226,
+        "month": "2022-05",
+        "n_hours": 743,
+        "ohlc4_mean_abs_bps": 4.243822861891381,
+        "p95_abs_bps": 14.706576901217499,
+        "symbol": "SOLUSDT"
+      },
+      {
+        "max_abs_bps": 55.18930892131276,
+        "mean_abs_bps": 3.4973664188854703,
+        "mean_signed_bps": -0.3276590756550802,
+        "median_abs_bps": 2.1905564436692258,
+        "month": "2023-06",
+        "n_hours": 720,
+        "ohlc4_mean_abs_bps": 2.8612682439767867,
+        "p95_abs_bps": 10.737125215821852,
+        "symbol": "SOLUSDT"
+      },
+      {
+        "max_abs_bps": 75.76481825103461,
+        "mean_abs_bps": 6.296512649748871,
+        "mean_signed_bps": 0.8202852285684906,
+        "median_abs_bps": 3.966839007550087,
+        "month": "2021-06",
+        "n_hours": 720,
+        "ohlc4_mean_abs_bps": 5.3700119401282125,
+        "p95_abs_bps": 21.39781882286142,
+        "symbol": "DOGEUSDT"
+      },
+      {
+        "max_abs_bps": 103.89429938205478,
+        "mean_abs_bps": 4.245104866751151,
+        "mean_signed_bps": -0.4364739307396999,
+        "median_abs_bps": 2.6453642620598528,
+        "month": "2022-05",
+        "n_hours": 743,
+        "ohlc4_mean_abs_bps": 3.542464878542703,
+        "p95_abs_bps": 12.566756921602018,
+        "symbol": "DOGEUSDT"
+      },
+      {
+        "max_abs_bps": 48.8184711713263,
+        "mean_abs_bps": 2.4524714963034593,
+        "mean_signed_bps": -0.5078752133769912,
+        "median_abs_bps": 1.5401219288133925,
+        "month": "2023-06",
+        "n_hours": 720,
+        "ohlc4_mean_abs_bps": 2.0671173458804972,
+        "p95_abs_bps": 7.040746740384812,
+        "symbol": "DOGEUSDT"
+      }
+    ],
+    "vs_mean_1m_close": {
+      "max_abs_bps": 103.89429938205478,
+      "mean_abs_bps": 3.9107116232860926,
+      "mean_signed_bps": 0.026962672882851257,
+      "median_abs_bps": 2.2450667482983837,
+      "median_signed_bps": 0.06669456372663828,
+      "p95_abs_bps": 13.433811671692332
+    },
+    "vs_mean_1m_ohlc4": {
+      "max_abs_bps": 94.98668564660163,
+      "mean_abs_bps": 3.333683831345916,
+      "mean_signed_bps": -0.09613517042158631,
+      "median_abs_bps": 1.6499631925194906,
+      "p95_abs_bps": 11.945403029514683
+    }
+  },
+  "sealed_cutoff_ms": 1702857600000,
+  "sealed_cutoff_utc": "2023-12-18T00:00:00+00:00",
+  "universe": {
+    "alt5_vs_nosurv_changed_slots": 42,
+    "alt5_vs_nosurv_overlap_slots": 138,
+    "delisted_proxy_in_alt5": [
+      "BLZUSDT",
+      "EOSUSDT",
+      "FTMUSDT",
+      "LINAUSDT",
+      "LUNAUSDT",
+      "MATICUSDT",
+      "PERPUSDT",
+      "SXPUSDT",
+      "UNFIUSDT",
+      "WAVESUSDT"
+    ],
+    "delisted_proxy_in_alt5_nosurv": [
+      "BLZUSDT",
+      "EOSUSDT",
+      "FTMUSDT",
+      "LINAUSDT",
+      "LUNAUSDT",
+      "MATICUSDT",
+      "PERPUSDT",
+      "SXPUSDT",
+      "WAVESUSDT"
+    ],
+    "delisted_proxy_in_alt5_nosurv_slots": 25,
+    "delisted_proxy_in_alt5_slots": 37,
+    "delisted_proxy_in_top30": [
+      "AGIXUSDT",
+      "ALPHAUSDT",
+      "BAKEUSDT",
+      "BLZUSDT",
+      "BNXUSDT",
+      "COCOSUSDT",
+      "DENTUSDT",
+      "EOSUSDT",
+      "FLMUSDT",
+      "FTMUSDT",
+      "HNTUSDT",
+      "ICXUSDT",
+      "KEEPUSDT",
+      "KLAYUSDT",
+      "LEVERUSDT",
+      "LINAUSDT",
+      "LRCUSDT",
+      "LUNAUSDT",
+      "MATICUSDT",
+      "MKRUSDT",
+      "OCEANUSDT",
+      "OMGUSDT",
+      "PERPUSDT",
+      "REEFUSDT",
+      "RENUSDT",
+      "RNDRUSDT",
+      "SRMUSDT",
+      "STMXUSDT",
+      "STORJUSDT",
+      "SXPUSDT",
+      "TOMOUSDT",
+      "UNFIUSDT",
+      "WAVESUSDT",
+      "YFIIUSDT"
+    ],
+    "excluded_recency_high_qv": {
+      "2022-01": [
+        "BZRXUSDT"
+      ],
+      "2022-02": [
+        "BTTUSDT"
+      ],
+      "2022-03": [
+        "KEEPUSDT"
+      ],
+      "2022-05": [
+        "YFIIUSDT"
+      ],
+      "2022-06": [
+        "AKROUSDT",
+        "ANCUSDT",
+        "DODOUSDT",
+        "LUNAUSDT"
+      ],
+      "2022-07": [
+        "ICPUSDT",
+        "SCUSDT",
+        "TLMUSDT"
+      ],
+      "2022-09": [
+        "BTSUSDT"
+      ],
+      "2022-12": [
+        "FTTUSDT",
+        "RAYUSDT",
+        "SRMUSDT"
+      ],
+      "2023-04": [
+        "HNTUSDT"
+      ],
+      "2023-06": [
+        "COCOSUSDT"
+      ],
+      "2023-12": [
+        "TOMOUSDT"
+      ]
+    },
+    "march_2022_alt5": [
+      "GALAUSDT",
+      "LUNAUSDT",
+      "SOLUSDT",
+      "1000SHIBUSDT",
+      "XRPUSDT"
+    ],
+    "march_2022_alt5_nosurv": [
+      "GALAUSDT",
+      "LUNAUSDT",
+      "SOLUSDT",
+      "1000SHIBUSDT",
+      "XRPUSDT"
+    ],
+    "march_2022_retained_10_check": [
+      "FILUSDT",
+      "FTMUSDT",
+      "LRCUSDT",
+      "LTCUSDT",
+      "LUNAUSDT",
+      "MANAUSDT",
+      "NEARUSDT",
+      "SANDUSDT",
+      "SOLUSDT",
+      "XRPUSDT"
+    ],
+    "march_2022_top30": [
+      "BTCUSDT",
+      "ETHUSDT",
+      "GALAUSDT",
+      "LUNAUSDT",
+      "SOLUSDT",
+      "1000SHIBUSDT",
+      "XRPUSDT",
+      "AVAXUSDT",
+      "SANDUSDT",
+      "MANAUSDT",
+      "ADAUSDT",
+      "FTMUSDT",
+      "PEOPLEUSDT",
+      "BNBUSDT",
+      "ATOMUSDT",
+      "MATICUSDT",
+      "DOTUSDT",
+      "NEARUSDT",
+      "DOGEUSDT",
+      "LINKUSDT",
+      "AXSUSDT",
+      "LTCUSDT",
+      "ALICEUSDT",
+      "ETCUSDT",
+      "THETAUSDT",
+      "ONEUSDT",
+      "XTZUSDT",
+      "LRCUSDT",
+      "FILUSDT",
+      "CRVUSDT"
+    ],
+    "max_1d_open_time_ms": 1702771200000,
+    "n_1d_patch_files_merged": 242,
+    "n_1d_patch_rows_merged": 242,
+    "n_alt5_nosurv_pairs": 180,
+    "n_alt5_pairs": 180,
+    "n_candidate_1d_dirs": 690,
+    "n_candidate_1d_loaded": 262,
+    "n_months": 36,
+    "n_top30_pairs": 1080,
+    "n_union_member_pairs": 1080,
+    "n_unique_alt5_nosurv_symbols": 42,
+    "n_unique_alt5_symbols": 41,
+    "n_unique_top30_symbols": 136,
+    "n_unique_union_symbols": 136,
+    "patch_1d_download_stats": {
+      "downloaded": 242,
+      "http_404": 14
+    }
+  }
+}
