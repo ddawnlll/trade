@@ -1,0 +1,11 @@
+{
+  "excluded_symbol": "SOLUSDT",
+  "per_year_ret_pct": {
+    "2022": 12.410578672927313,
+    "2023": 54.51745563953958,
+    "2024": 37.66227045692529
+  },
+  "stitched_net_pnl_usdt": 13911.10572905876,
+  "stitched_net_ret_pct": 139.11105729058758,
+  "stitched_sharpe": 1.3412724452215616
+}

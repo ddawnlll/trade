@@ -6,6 +6,9 @@ from trade.signals.base import SignalModel, SignalOutput
 from trade.signals.daily_mtf import DailyMomentumTransformer, DailyMTFSignal
 from trade.signals.e6_tsmom import E6TSMOMSignal
 from trade.signals.factors import build_daily_features_12
+from trade.signals.carry_ortho import AdaptiveCarryTrendSignal
+from trade.signals.looped_transformer import LoopedCrossAssetTradingTransformer
+from trade.signals.meta_gate import MetaGatedSignal
 from trade.signals.meta_linear import LinearMetaFactorPolicy, M5LinearSignal
 from trade.signals.n4_btcspill import N4BTCSpilloverSignal, S1E6BTCBlendSignal
 from trade.signals.transformer import CausalTradingTransformer, T4ResidualSignal
@@ -15,7 +18,10 @@ __all__ = [
     "DailyMomentumTransformer",
     "DailyMTFSignal",
     "E6TSMOMSignal",
+    "AdaptiveCarryTrendSignal",
     "LinearMetaFactorPolicy",
+    "LoopedCrossAssetTradingTransformer",
+    "MetaGatedSignal",
     "M5LinearSignal",
     "N4BTCSpilloverSignal",
     "S1E6BTCBlendSignal",

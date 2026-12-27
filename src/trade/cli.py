@@ -19,7 +19,7 @@ from trade.config import (
 from trade.data.binance_public import BinancePublicClient
 from trade.data.panel import load_unsealed_panel
 from trade.engine.backtest import BacktestEngine
-from trade.engine.paper import PaperTradingEngine
+from trade.engine.paper import PAPER_SUPPORTED_FAMILIES, PaperTradingEngine
 from trade.portfolio.rounding import min_valid_order_usdt
 
 PARITY_TARGETS: tuple[tuple[str, float, str, float, float], ...] = (
@@ -138,14 +138,10 @@ def _cmd_verify_nautilus(args: argparse.Namespace) -> int:
 
 def _cmd_paper_step(args: argparse.Namespace) -> int:
     strat = get_strategy_preset(args.strategy)
-    if strat.signal_family in (
-        "t4_xf_res", "m5_lin8", "m6a_dmtf", "m6b_dmtf", "m6c_dmtf",
-        "m8_lin8_cal", "m9a_xasset", "m9b_xasset",
-        "m10a_1m_sft", "m10b_1m_ppo", "m10c_1m_grpo",
-        "c1_carry72", "c2_carry168", "c3_ortho_n4_carry", "c4_ortho_m10b_carry",
-    ):
+    if strat.signal_family not in PAPER_SUPPORTED_FAMILIES:
         raise NotImplementedError(
-            "Live paper-step supports p1_e6, n4_btcspill, s1_e6_btc (and 2x/5x counterparts); "
+            "Live paper-step supports only " + ", ".join(sorted(PAPER_SUPPORTED_FAMILIES)) +
+            " (and their 2x/5x counterparts); "
             f"use backtest or verify-parity for {strat.name}."
         )
     univ = args.universe if args.universe else default_universe_for_account(args.account)

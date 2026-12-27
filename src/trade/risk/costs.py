@@ -27,6 +27,9 @@ def compute_exit_cost_components(
     stressed_stop: bool = False,
     taker_fee: float = VIP0_TAKER_FEE,
     k_vol_slip: float = K_VOL_SLIP_DEFAULT,
+    notional_usdt: float | None = None,
+    size_coef: float = 0.0,
+    size_ref_usdt: float = 100_000.0,
 ) -> tuple[float, float, float, float]:
     """Return (total_frac, fee_frac, half_spread_frac, slip_frac) one-way taker cost.
 
@@ -36,10 +39,15 @@ def compute_exit_cost_components(
     bs = max(0.0, float(base_slip_bps)) if math.isfinite(base_slip_bps) else 2.0
     sig = max(0.0, float(sigma_720_1h)) if math.isfinite(sigma_720_1h) else 0.0
 
+    # Order-size-dependent slippage (Phase 15 Step 3; coef=0 preserves the legacy cost model exactly):
+    # base slip bps scale by (1 + size_coef * sqrt(notional / ref)).
+    bs_eff = bs
+    if size_coef > 0.0 and notional_usdt is not None and math.isfinite(float(notional_usdt)) and float(notional_usdt) > 0.0 and size_ref_usdt > 0:
+        bs_eff = bs * (1.0 + float(size_coef) * math.sqrt(float(notional_usdt) / float(size_ref_usdt)))
     slip_factor = 2.0 if stressed_stop else 1.0
     fee_frac = float(taker_fee) * float(cost_mult)
     spr_frac = (hs * 1e-4) * float(cost_mult)
-    slp_frac = (bs * 1e-4 + float(k_vol_slip) * sig) * slip_factor * float(cost_mult)
+    slp_frac = (bs_eff * 1e-4 + float(k_vol_slip) * sig) * slip_factor * float(cost_mult)
     return fee_frac + spr_frac + slp_frac, fee_frac, spr_frac, slp_frac
 
 

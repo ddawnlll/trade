@@ -42,3 +42,25 @@ def compute_no_trade_buffer(
     c_rt = np.maximum(np.asarray(c_rt_vec, dtype=np.float64), 0.0)
     mult = np.clip(float(kappa_b) * (c_rt ** (1.0 / 3.0)) * (float(sigma_target) ** (2.0 / 3.0)), 0.10, 0.40)
     return avg_slot * mult
+
+
+def apply_exec_slice(
+    w_prev: np.ndarray,
+    w_tgt: np.ndarray,
+    frac: float,
+    active_mask: np.ndarray,
+) -> np.ndarray:
+    """Slice non-forced rebalance deltas: execute ``frac`` of (w_tgt - w_prev) today (Phase 15 Step 3).
+
+    Only entries where ``active_mask`` is True move (partially) toward target; all other
+    entries keep their target weight untouched. ``frac=1`` is the identity (legacy behavior).
+    Forced exits/flips are excluded by the caller via the mask, so risk exits stay immediate.
+    """
+    prev = np.asarray(w_prev, dtype=np.float64)
+    tgt = np.asarray(w_tgt, dtype=np.float64)
+    if frac >= 1.0:
+        return tgt.copy()
+    out = tgt.copy()
+    act = np.asarray(active_mask, dtype=bool)
+    out[act] = prev[act] + float(frac) * (tgt[act] - prev[act])
+    return out

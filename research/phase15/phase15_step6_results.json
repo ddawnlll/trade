@@ -1,0 +1,186 @@
+{
+ "coverage_pairs_ok": 1050,
+ "coverage_pairs_total": 1080,
+ "coverage_missing": [
+  {
+   "sym": "1000FLOKIUSDT",
+   "month": "2023-11",
+   "status": "missing_file"
+  },
+  {
+   "sym": "1000LUNCUSDT",
+   "month": "2023-01",
+   "status": "missing_file"
+  },
+  {
+   "sym": "1000LUNCUSDT",
+   "month": "2023-07",
+   "status": "missing_file"
+  },
+  {
+   "sym": "1000LUNCUSDT",
+   "month": "2023-12",
+   "status": "missing_file"
+  },
+  {
+   "sym": "1000PEPEUSDT",
+   "month": "2023-08",
+   "status": "missing_file"
+  },
+  {
+   "sym": "1000PEPEUSDT",
+   "month": "2023-09",
+   "status": "missing_file"
+  },
+  {
+   "sym": "1000PEPEUSDT",
+   "month": "2023-10",
+   "status": "missing_file"
+  },
+  {
+   "sym": "1000PEPEUSDT",
+   "month": "2023-11",
+   "status": "missing_file"
+  },
+  {
+   "sym": "1000PEPEUSDT",
+   "month": "2023-12",
+   "status": "missing_file"
+  },
+  {
+   "sym": "1000SHIBUSDT",
+   "month": "2021-08",
+   "status": "missing_file"
+  },
+  {
+   "sym": "1000SHIBUSDT",
+   "month": "2021-09",
+   "status": "missing_file"
+  },
+  {
+   "sym": "1000SHIBUSDT",
+   "month": "2021-11",
+   "status": "missing_file"
+  },
+  {
+   "sym": "1000SHIBUSDT",
+   "month": "2021-12",
+   "status": "missing_file"
+  },
+  {
+   "sym": "1000SHIBUSDT",
+   "month": "2022-01",
+   "status": "missing_file"
+  },
+  {
+   "sym": "1000SHIBUSDT",
+   "month": "2022-02",
+   "status": "missing_file"
+  },
+  {
+   "sym": "1000SHIBUSDT",
+   "month": "2022-03",
+   "status": "missing_file"
+  },
+  {
+   "sym": "1000SHIBUSDT",
+   "month": "2022-04",
+   "status": "missing_file"
+  },
+  {
+   "sym": "1000SHIBUSDT",
+   "month": "2022-05",
+   "status": "missing_file"
+  },
+  {
+   "sym": "1000SHIBUSDT",
+   "month": "2022-06",
+   "status": "missing_file"
+  },
+  {
+   "sym": "1000SHIBUSDT",
+   "month": "2022-07",
+   "status": "missing_file"
+  },
+  {
+   "sym": "1000SHIBUSDT",
+   "month": "2022-08",
+   "status": "missing_file"
+  },
+  {
+   "sym": "1000SHIBUSDT",
+   "month": "2022-09",
+   "status": "missing_file"
+  },
+  {
+   "sym": "1000SHIBUSDT",
+   "month": "2022-10",
+   "status": "missing_file"
+  },
+  {
+   "sym": "1000SHIBUSDT",
+   "month": "2022-11",
+   "status": "missing_file"
+  },
+  {
+   "sym": "1000SHIBUSDT",
+   "month": "2022-12",
+   "status": "missing_file"
+  },
+  {
+   "sym": "1000SHIBUSDT",
+   "month": "2023-02",
+   "status": "missing_file"
+  },
+  {
+   "sym": "1000SHIBUSDT",
+   "month": "2023-03",
+   "status": "missing_file"
+  },
+  {
+   "sym": "1000SHIBUSDT",
+   "month": "2023-04",
+   "status": "missing_file"
+  },
+  {
+   "sym": "1000SHIBUSDT",
+   "month": "2023-05",
+   "status": "missing_file"
+  },
+  {
+   "sym": "1000SHIBUSDT",
+   "month": "2023-09",
+   "status": "missing_file"
+  }
+ ],
+ "pretrain_screen": {
+  "1.0": {
+   "sharpe_ann": -17.01395696375662,
+   "mean_daily": -0.001722112917225743,
+   "n_days": 647,
+   "cum_return": -0.6725358815708937
+  },
+  "1.5": {
+   "sharpe_ann": -13.37857502479489,
+   "mean_daily": -0.0016628836969113131,
+   "n_days": 647,
+   "cum_return": -0.6599289916696622
+  },
+  "2.0": {
+   "sharpe_ann": -5.589962882360577,
+   "mean_daily": -0.0008845819012108697,
+   "n_days": 647,
+   "cum_return": -0.437577432278463
+  }
+ },
+ "chosen_thr": 2.0,
+ "selection": {
+  "sharpe_ann": -4.471823451563,
+  "cum_return": -0.4277727435935149,
+  "n_days": 431,
+  "corr_with_k1v2_daily": 0.16180063493168617,
+  "n_corr_pairs": 430
+ },
+ "advance": false,
+ "elapsed_s": 3.9
+}

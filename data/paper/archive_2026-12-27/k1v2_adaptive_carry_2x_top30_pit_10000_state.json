@@ -1,0 +1,198 @@
+{
+  "profile": "k1v2_adaptive_carry_2x_top30_pit_10000",
+  "equity_usdt": 9995.602950839533,
+  "positions": {
+    "BTCUSDT": -0.003,
+    "ETHUSDT": -0.086,
+    "ZECUSDT": -0.094,
+    "SOLUSDT": -2.62,
+    "BIGTIMEUSDT": 34922.0,
+    "XRPUSDT": -225.4,
+    "MOVEUSDT": 92831.0,
+    "BTWUSDT": 153.0,
+    "HOMEUSDT": -6477.0,
+    "TAOUSDT": -0.619,
+    "HYPEUSDT": -1.62,
+    "IDUSDT": 4926.0,
+    "INITUSDT": 360.0,
+    "DOGEUSDT": -3373.0,
+    "BNBUSDT": -0.48,
+    "IDOLUSDT": -2608.0,
+    "1000PEPEUSDT": -25591.0,
+    "NEARUSDT": -63.0,
+    "ENAUSDT": -604.0,
+    "PIEVERSEUSDT": -18.0,
+    "MEUSDT": 3305.4,
+    "BLESSUSDT": -4628.0
+  },
+  "last_marks": {
+    "BTCUSDT": 49758.55,
+    "ETHUSDT": 1596.9850000000001,
+    "ZECUSDT": 813.255,
+    "SOLUSDT": 60.525000000000006,
+    "BIGTIMEUSDT": 0.00545,
+    "XRPUSDT": 0.80845,
+    "MOVEUSDT": 0.004313,
+    "BTWUSDT": 0.70245,
+    "HOMEUSDT": 0.007664,
+    "TAOUSDT": 184.715,
+    "HYPEUSDT": 69.3155,
+    "IDUSDT": 0.020444999999999998,
+    "INITUSDT": 0.177955,
+    "DOGEUSDT": 0.049034999999999995,
+    "BNBUSDT": 471.635,
+    "IDOLUSDT": 0.029368,
+    "1000PEPEUSDT": 0.00382195,
+    "NEARUSDT": 2.2445000000000004,
+    "ENAUSDT": 0.129145,
+    "PIEVERSEUSDT": 4.7004,
+    "MEUSDT": 0.030175,
+    "BLESSUSDT": 0.0111745
+  },
+  "breaker": {
+    "limit_frac": 0.25,
+    "manual_reset_required": false,
+    "current_day_id": 20814,
+    "day_start_equity": 10000.0,
+    "halted_today": false,
+    "trip_events": []
+  },
+  "last_step_ms": 1798360129869,
+  "last_bar_close_ms": 1798358399999,
+  "stops": {
+    "BTCUSDT": {
+      "side": -1.0,
+      "entry_px": 49758.55,
+      "stop_px": 52440.13333333333,
+      "atr24": 268.15833333333256
+    },
+    "ETHUSDT": {
+      "side": -1.0,
+      "entry_px": 1596.9850000000001,
+      "stop_px": 1688.9850000000004,
+      "atr24": 9.200000000000017
+    },
+    "ZECUSDT": {
+      "side": -1.0,
+      "entry_px": 813.255,
+      "stop_px": 890.6258333333334,
+      "atr24": 7.737083333333335
+    },
+    "SOLUSDT": {
+      "side": -1.0,
+      "entry_px": 60.525000000000006,
+      "stop_px": 64.08333333333334,
+      "atr24": 0.3558333333333333
+    },
+    "BIGTIMEUSDT": {
+      "side": 1.0,
+      "entry_px": 0.00545,
+      "stop_px": 0.0036974999999999994,
+      "atr24": 0.00017525000000000006
+    },
+    "XRPUSDT": {
+      "side": -1.0,
+      "entry_px": 0.80845,
+      "stop_px": 0.8561583333333334,
+      "atr24": 0.004770833333333331
+    },
+    "MOVEUSDT": {
+      "side": 1.0,
+      "entry_px": 0.004313,
+      "stop_px": 0.002648833333333334,
+      "atr24": 0.00016641666666666657
+    },
+    "BTWUSDT": {
+      "side": 1.0,
+      "entry_px": 0.70245,
+      "stop_px": 0.3129083333333335,
+      "atr24": 0.03895416666666665
+    },
+    "HOMEUSDT": {
+      "side": -1.0,
+      "entry_px": 0.007664,
+      "stop_px": 0.010777750000000001,
+      "atr24": 0.00031137500000000013
+    },
+    "TAOUSDT": {
+      "side": -1.0,
+      "entry_px": 184.715,
+      "stop_px": 215.1566666666666,
+      "atr24": 3.0441666666666607
+    },
+    "HYPEUSDT": {
+      "side": -1.0,
+      "entry_px": 69.3155,
+      "stop_px": 73.60216666666669,
+      "atr24": 0.4286666666666689
+    },
+    "IDUSDT": {
+      "side": 1.0,
+      "entry_px": 0.020444999999999998,
+      "stop_px": 0.011799166666666666,
+      "atr24": 0.0008645833333333332
+    },
+    "INITUSDT": {
+      "side": 1.0,
+      "entry_px": 0.177955,
+      "stop_px": 0.10035916666666668,
+      "atr24": 0.007759583333333333
+    },
+    "DOGEUSDT": {
+      "side": -1.0,
+      "entry_px": 0.049034999999999995,
+      "stop_px": 0.052039166666666664,
+      "atr24": 0.0003004166666666667
+    },
+    "BNBUSDT": {
+      "side": -1.0,
+      "entry_px": 471.635,
+      "stop_px": 491.4225,
+      "atr24": 1.9787500000000005
+    },
+    "IDOLUSDT": {
+      "side": -1.0,
+      "entry_px": 0.029368,
+      "stop_px": 0.04049758333333334,
+      "atr24": 0.0011129583333333334
+    },
+    "1000PEPEUSDT": {
+      "side": -1.0,
+      "entry_px": 0.00382195,
+      "stop_px": 0.004127075,
+      "atr24": 3.0512499999999945e-05
+    },
+    "NEARUSDT": {
+      "side": -1.0,
+      "entry_px": 2.2445000000000004,
+      "stop_px": 2.4586666666666677,
+      "atr24": 0.02141666666666675
+    },
+    "ENAUSDT": {
+      "side": -1.0,
+      "entry_px": 0.129145,
+      "stop_px": 0.14252416666666667,
+      "atr24": 0.0013379166666666667
+    },
+    "PIEVERSEUSDT": {
+      "side": -1.0,
+      "entry_px": 4.7004,
+      "stop_px": 5.869108333333333,
+      "atr24": 0.11687083333333333
+    },
+    "MEUSDT": {
+      "side": 1.0,
+      "entry_px": 0.030175,
+      "stop_px": 0.02208750000000001,
+      "atr24": 0.0008087499999999991
+    },
+    "BLESSUSDT": {
+      "side": -1.0,
+      "entry_px": 0.0111745,
+      "stop_px": 0.015072000000000002,
+      "atr24": 0.00038975000000000007
+    }
+  },
+  "cooldowns": {},
+  "peak_equity_usdt": 10000.0
+}

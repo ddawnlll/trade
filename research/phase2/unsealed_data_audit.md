@@ -1,6 +1,6 @@
 # Unsealed Real-Data Warehouse Audit (Step 1A)
 
-- **Generated (UTC):** `2026-12-25T10:29:36.612149+00:00`
+- **Generated (UTC):** `2026-12-26T18:37:57.912431+00:00`
 - **Script:** [build_unsealed_dataset.py](file:///c:/Users/lgtm/Documents/trade/research/phase2/build_unsealed_dataset.py)
 - **Window:** `2021-01-01 00:00:00Z` → `2023-12-17 23:00:00Z` (`36` months; `2020-11..12` used ONLY for causal warmup)
 - **Seal Verification:** **`PASS`** — `max(open_time_ms) = 1702854000000` (`2023-12-17T23:00:00+00:00`) **<** `SEALED_CUTOFF_MS = 1702857600000` (`2023-12-18 00:00:00+00:00`). Zero non-metadata reads on `>= 2023-12-18 00:00:00Z`.
@@ -12,43 +12,43 @@
 
 | Metric | Value |
 | --- | ---: |
-| Candidate `1d` cached symbols scanned | `690` (`262` with unsealed `<= 2023-12` bars) |
+| Candidate `1d` cached symbols scanned | `202` (`202` with unsealed `<= 2023-12` bars) |
 | Months (`2021-01`..`2023-12`) | `36` |
-| `top30_pit` unique symbols / `(sym, month)` pairs | `136` / `1080` |
+| `top30_pit` unique symbols / `(sym, month)` pairs | `133` / `1080` |
 | `alt5_pit` (legacy live-filter proxy) unique symbols / pairs | `41` / `180` |
-| `alt5_pit_nosurv` (zero-2026-survivorship) unique symbols / pairs | `42` / `180` |
-| Union (`top30_pit ∪ alt5_pit ∪ alt5_pit_nosurv`) unique symbols / pairs | `136` / `1080` |
-| Daily `1d` patch files / rows merged (`RT-P2-01`, `2022-02` & `2022-04`) | `242` / `242` |
+| `alt5_pit_nosurv` (zero-2026-survivorship) unique symbols / pairs | `41` / `180` |
+| Union (`top30_pit ∪ alt5_pit ∪ alt5_pit_nosurv`) unique symbols / pairs | `133` / `1080` |
+| Daily `1d` patch files / rows merged (`RT-P2-01`, `2022-02` & `2022-04`) | `691` / `691` |
 | `RT-P2-01` check: `2022-03` retains all `10` core coins | **PASS** (`FILUSDT, FTMUSDT, LRCUSDT, LTCUSDT, LUNAUSDT, MANAUSDT, NEARUSDT, SANDUSDT, SOLUSDT, XRPUSDT`) |
 | `RT-P0-10` check: `LUNAUSDT 2022-06` excluded | **PASS** (`causal_recency_eligible == False`, `in_top30_pit == False`, `in_alt5_pit == False`, `in_alt5_pit_nosurv == False`) |
 | `RT-P0-10` check: `FTTUSDT 2022-12` excluded | **PASS** (`causal_recency_eligible == False`, `in_top30_pit == False`, `in_alt5_pit == False`, `in_alt5_pit_nosurv == False`) |
 
 ### `RT-P2-01` & `RT-P2-03` Fix Verification (`measured`)
 
-- **`RT-P2-01` (`2022-03` universe restoration):** `build_monthly_universe()` now downloads & merges `data/cache/1d_daily_patch/` for `2022-02-26..28` and `2022-04-01..02` (`242` files, `242` rows; stats: `{'downloaded': 242, 'http_404': 14}`) **before** evaluating `k <= 3d` recency and trailing-30d `quote_volume`.
+- **`RT-P2-01` (`2022-03` universe restoration):** `build_monthly_universe()` now downloads & merges `data/cache/1d_daily_patch/` for `2022-02-26..28` and `2022-04-01..02` (`691` files, `691` rows; stats: `{'cached': 242, 'cached_404': 10, 'http_404': 1}`) **before** evaluating `k <= 3d` recency and trailing-30d `quote_volume`.
   - **`2022-03` `top30_pit` (`30` coins):** `BTCUSDT`, `ETHUSDT`, `GALAUSDT`, `LUNAUSDT`, `SOLUSDT`, `1000SHIBUSDT`, `XRPUSDT`, `AVAXUSDT`, `SANDUSDT`, `MANAUSDT`, `ADAUSDT`, `FTMUSDT`, `PEOPLEUSDT`, `BNBUSDT`, `ATOMUSDT`, `MATICUSDT`, `DOTUSDT`, `NEARUSDT`, `DOGEUSDT`, `LINKUSDT`, `AXSUSDT`, `LTCUSDT`, `ALICEUSDT`, `ETCUSDT`, `THETAUSDT`, `ONEUSDT`, `XTZUSDT`, `LRCUSDT`, `FILUSDT`, `CRVUSDT`
   - **`2022-03` `alt5_pit` (`5` coins):** `GALAUSDT`, `LUNAUSDT`, `SOLUSDT`, `1000SHIBUSDT`, `XRPUSDT`
   - **`2022-03` `alt5_pit_nosurv` (`5` coins):** `GALAUSDT`, `LUNAUSDT`, `SOLUSDT`, `1000SHIBUSDT`, `XRPUSDT`
 - **`RT-P2-03` (zero-survivorship `alt5_pit_nosurv` alongside legacy `alt5_pit`):**
-  - `in_alt5_pit` (legacy `2026-12-24` live-filter proxy: `smallest_valid_order_usdt <= $6.00`, `lot_step_usdt <= $1.00`, delisted defaulted to `delisted_proxy_5usdt`) is retained for continuity, with **`37/180`** slots using `delisted_proxy_5usdt`.
-  - `in_alt5_pit_nosurv` (strictly PIT pure-crypto non-`BTCUSDT`, non-`ETHUSDT`, ranked purely by trailing-30d `quote_volume`, zero Dec 2026 `exchangeInfo` look-ahead) has **`25/180`** slots using delisted symbols.
-  - Slot overlap (`in_alt5_pit & in_alt5_pit_nosurv`): **`138/180`** (`42` slots differ due to Dec 2026 live-filter exclusions).
-  - Delisted proxy symbols appearing in `top30_pit`: `AGIXUSDT, ALPHAUSDT, BAKEUSDT, BLZUSDT, BNXUSDT, COCOSUSDT, DENTUSDT, EOSUSDT, FLMUSDT, FTMUSDT, HNTUSDT, ICXUSDT, KEEPUSDT, KLAYUSDT, LEVERUSDT, LINAUSDT, LRCUSDT, LUNAUSDT, MATICUSDT, MKRUSDT, OCEANUSDT, OMGUSDT, PERPUSDT, REEFUSDT, RENUSDT, RNDRUSDT, SRMUSDT, STMXUSDT, STORJUSDT, SXPUSDT, TOMOUSDT, UNFIUSDT, WAVESUSDT, YFIIUSDT`
-  - Delisted proxy symbols appearing in `alt5_pit`: `BLZUSDT, EOSUSDT, FTMUSDT, LINAUSDT, LUNAUSDT, MATICUSDT, PERPUSDT, SXPUSDT, UNFIUSDT, WAVESUSDT`
-  - Delisted proxy symbols appearing in `alt5_pit_nosurv`: `BLZUSDT, EOSUSDT, FTMUSDT, LINAUSDT, LUNAUSDT, MATICUSDT, PERPUSDT, SXPUSDT, WAVESUSDT`
+  - `in_alt5_pit` (legacy `2026-12-24` live-filter proxy: `smallest_valid_order_usdt <= $6.00`, `lot_step_usdt <= $1.00`, delisted defaulted to `delisted_proxy_5usdt`) is retained for continuity, with **`180/180`** slots using `delisted_proxy_5usdt`.
+  - `in_alt5_pit_nosurv` (strictly PIT pure-crypto non-`BTCUSDT`, non-`ETHUSDT`, ranked purely by trailing-30d `quote_volume`, zero Dec 2026 `exchangeInfo` look-ahead) has **`180/180`** slots using delisted symbols.
+  - Slot overlap (`in_alt5_pit & in_alt5_pit_nosurv`): **`180/180`** (`0` slots differ due to Dec 2026 live-filter exclusions).
+  - Delisted proxy symbols appearing in `top30_pit`: `1000FLOKIUSDT, 1000LUNCUSDT, 1000PEPEUSDT, 1000SHIBUSDT, 1INCHUSDT, AAVEUSDT, ADAUSDT, AGIXUSDT, ALGOUSDT, ALICEUSDT, ALPHAUSDT, ANKRUSDT, APEUSDT, API3USDT, APTUSDT, ARBUSDT, ARPAUSDT, ATOMUSDT, AVAXUSDT, AXSUSDT, BAKEUSDT, BANDUSDT, BCHUSDT, BELUSDT, BLURUSDT, BLZUSDT, BNBUSDT, BNXUSDT, BTCUSDT, C98USDT, CELRUSDT, CFXUSDT, CHRUSDT, CHZUSDT, COCOSUSDT, COMPUSDT, COTIUSDT, CRVUSDT, CTSIUSDT, DASHUSDT, DENTUSDT, DOGEUSDT, DOTUSDT, DYDXUSDT, EGLDUSDT, ENJUSDT, ENSUSDT, EOSUSDT, ETCUSDT, ETHUSDT, FILUSDT, FLMUSDT, FLOWUSDT, FTMUSDT, GALAUSDT, GMTUSDT, GRTUSDT, HBARUSDT, HNTUSDT, ICPUSDT, ICXUSDT, IDUSDT, INJUSDT, IOSTUSDT, IOTXUSDT, KAVAUSDT, KEEPUSDT, KLAYUSDT, KNCUSDT, KSMUSDT, LDOUSDT, LEVERUSDT, LINAUSDT, LINKUSDT, LITUSDT, LPTUSDT, LQTYUSDT, LRCUSDT, LTCUSDT, LUNAUSDT, MAGICUSDT, MANAUSDT, MASKUSDT, MATICUSDT, MINAUSDT, MKRUSDT, MTLUSDT, NEARUSDT, NEOUSDT, NMRUSDT, OCEANUSDT, OGNUSDT, OMGUSDT, ONEUSDT, OPUSDT, PEOPLEUSDT, PERPUSDT, QTUMUSDT, REEFUSDT, RENUSDT, RLCUSDT, RNDRUSDT, RSRUSDT, RUNEUSDT, RVNUSDT, SANDUSDT, SFPUSDT, SNXUSDT, SOLUSDT, SRMUSDT, STMXUSDT, STORJUSDT, STXUSDT, SUIUSDT, SUSHIUSDT, SXPUSDT, THETAUSDT, TLMUSDT, TOMOUSDT, TRBUSDT, TRXUSDT, UNFIUSDT, UNIUSDT, VETUSDT, WAVESUSDT, XLMUSDT, XMRUSDT, XRPUSDT, XTZUSDT, YFIIUSDT, YFIUSDT, ZECUSDT, ZILUSDT`
+  - Delisted proxy symbols appearing in `alt5_pit`: `1000SHIBUSDT, ADAUSDT, APEUSDT, APTUSDT, ARBUSDT, ARPAUSDT, ATOMUSDT, AVAXUSDT, AXSUSDT, BCHUSDT, BLZUSDT, BNBUSDT, CFXUSDT, CHZUSDT, DOGEUSDT, DOTUSDT, EOSUSDT, ETCUSDT, FILUSDT, FTMUSDT, GALAUSDT, GMTUSDT, LINAUSDT, LINKUSDT, LPTUSDT, LTCUSDT, LUNAUSDT, MANAUSDT, MASKUSDT, MATICUSDT, NEARUSDT, OPUSDT, PERPUSDT, SANDUSDT, SOLUSDT, SXPUSDT, TRBUSDT, WAVESUSDT, XRPUSDT, YFIUSDT, ZILUSDT`
+  - Delisted proxy symbols appearing in `alt5_pit_nosurv`: `1000SHIBUSDT, ADAUSDT, APEUSDT, APTUSDT, ARBUSDT, ARPAUSDT, ATOMUSDT, AVAXUSDT, AXSUSDT, BCHUSDT, BLZUSDT, BNBUSDT, CFXUSDT, CHZUSDT, DOGEUSDT, DOTUSDT, EOSUSDT, ETCUSDT, FILUSDT, FTMUSDT, GALAUSDT, GMTUSDT, LINAUSDT, LINKUSDT, LPTUSDT, LTCUSDT, LUNAUSDT, MANAUSDT, MASKUSDT, MATICUSDT, NEARUSDT, OPUSDT, PERPUSDT, SANDUSDT, SOLUSDT, SXPUSDT, TRBUSDT, WAVESUSDT, XRPUSDT, YFIUSDT, ZILUSDT`
 
 ### Sample `alt5_pit` vs `alt5_pit_nosurv` Monthly Composition (ranked strictly by trailing 30d `quote_volume`)
 
 | Month | `alt5_pit` (legacy live-filter proxy) | `alt5_pit_nosurv` (zero-2026-survivorship) |
 | --- | --- | --- |
-| `2021-01` | `XRPUSDT`, `SUSHIUSDT`, `XLMUSDT`, `ADAUSDT`, `EOSUSDT` | `XRPUSDT`, `LTCUSDT`, `LINKUSDT`, `BCHUSDT`, `YFIUSDT` |
-| `2021-06` | `DOGEUSDT`, `XRPUSDT`, `ADAUSDT`, `EOSUSDT`, `MATICUSDT` | `DOGEUSDT`, `XRPUSDT`, `ETCUSDT`, `BNBUSDT`, `ADAUSDT` |
+| `2021-01` | `XRPUSDT`, `LTCUSDT`, `LINKUSDT`, `BCHUSDT`, `YFIUSDT` | `XRPUSDT`, `LTCUSDT`, `LINKUSDT`, `BCHUSDT`, `YFIUSDT` |
+| `2021-06` | `DOGEUSDT`, `XRPUSDT`, `ETCUSDT`, `BNBUSDT`, `ADAUSDT` | `DOGEUSDT`, `XRPUSDT`, `ETCUSDT`, `BNBUSDT`, `ADAUSDT` |
 | `2022-01` | `LUNAUSDT`, `MATICUSDT`, `SANDUSDT`, `SOLUSDT`, `GALAUSDT` | `LUNAUSDT`, `MATICUSDT`, `SANDUSDT`, `SOLUSDT`, `GALAUSDT` |
 | `2022-03` | `GALAUSDT`, `LUNAUSDT`, `SOLUSDT`, `1000SHIBUSDT`, `XRPUSDT` | `GALAUSDT`, `LUNAUSDT`, `SOLUSDT`, `1000SHIBUSDT`, `XRPUSDT` |
-| `2022-06` | `GMTUSDT`, `APEUSDT`, `SOLUSDT`, `FTMUSDT`, `TRXUSDT` | `GMTUSDT`, `APEUSDT`, `SOLUSDT`, `NEARUSDT`, `AVAXUSDT` |
-| `2022-12` | `DOGEUSDT`, `SOLUSDT`, `MATICUSDT`, `MASKUSDT`, `XRPUSDT` | `DOGEUSDT`, `SOLUSDT`, `MATICUSDT`, `BNBUSDT`, `MASKUSDT` |
-| `2023-06` | `XRPUSDT`, `LINAUSDT`, `ARPAUSDT`, `ARBUSDT`, `SOLUSDT` | `XRPUSDT`, `LINAUSDT`, `ARPAUSDT`, `ARBUSDT`, `LTCUSDT` |
-| `2023-12` | `SOLUSDT`, `XRPUSDT`, `DOGEUSDT`, `BLURUSDT`, `MATICUSDT` | `SOLUSDT`, `XRPUSDT`, `DOGEUSDT`, `LINKUSDT`, `AVAXUSDT` |
+| `2022-06` | `GMTUSDT`, `APEUSDT`, `SOLUSDT`, `NEARUSDT`, `AVAXUSDT` | `GMTUSDT`, `APEUSDT`, `SOLUSDT`, `NEARUSDT`, `AVAXUSDT` |
+| `2022-12` | `DOGEUSDT`, `SOLUSDT`, `MATICUSDT`, `BNBUSDT`, `MASKUSDT` | `DOGEUSDT`, `SOLUSDT`, `MATICUSDT`, `BNBUSDT`, `MASKUSDT` |
+| `2023-06` | `XRPUSDT`, `LINAUSDT`, `ARPAUSDT`, `ARBUSDT`, `LTCUSDT` | `XRPUSDT`, `LINAUSDT`, `ARPAUSDT`, `ARBUSDT`, `LTCUSDT` |
+| `2023-12` | `SOLUSDT`, `XRPUSDT`, `DOGEUSDT`, `LINKUSDT`, `AVAXUSDT` | `SOLUSDT`, `XRPUSDT`, `DOGEUSDT`, `LINKUSDT`, `AVAXUSDT` |
 
 ---
 
@@ -56,14 +56,14 @@
 
 | Metric | Value |
 | --- | ---: |
-| Total rows (`2021-01-01 00:00Z` → `2023-12-17 23:00Z`, incl. `M-1` warmup & `BTCUSDT`) | `947,527` |
+| Total rows (`2021-01-01 00:00Z` → `2023-12-17 23:00Z`, incl. `M-1` warmup & `BTCUSDT`) | `945,343` |
 | Member rows (`in_top30_pit ∨ in_alt5_pit ∨ in_alt5_pit_nosurv`) | `777,871` |
 | `top30_pit` / `alt5_pit` / `alt5_pit_nosurv` rows | `777,871` / `129,271` / `129,271` |
-| `streams_complete` rows (`fundingRate` + `mark` + `premium`) | `939,487` |
+| `streams_complete` rows (`fundingRate` + `mark` + `premium`) | `937,303` |
 | `tradable` rows (`streams_complete ∧ ¬is_frozen ∧ burn_in_ok ∧ is_member_month`) | `772,610` |
 | Separate `2020-12` warmup rows (`warmup_2020_12.parquet`) | `22,320` |
-| Unique symbols / Unique hourly timestamps | `136` / `25,944` |
-| Member `p_bar_5m` coverage (excl. final `2023-12-17 23:00Z` bar) | `99.9702%` |
+| Unique symbols / Unique hourly timestamps | `133` / `25,944` |
+| Member `p_bar_5m` coverage (excl. final `2023-12-17 23:00Z` bar) | `99.9706%` |
 | `p_bar_5m` fallback bars (`vol == 0` → `(O+H+L+C)/4`) | `203` |
 | `p_bar_5m` physical-range anomaly patched (`pbar_anomaly_patched`) | `1` (incl. warmup: `1`) |
 | Multi-epoch symbols (`>= 24h` halt split) | `0` (none) |
@@ -72,7 +72,7 @@
 | Daily `1h` patch rows merged (`2022-02` & `2022-04`) | `4,152` |
 | Daily `5m` patch rows merged (`2022-02` & `2022-04`) | `3,600` |
 | Quarantined funding rows (`|jitter_ms| > 1,000 ms`) | `0` |
-| CSV `funding_interval_hours != Δcalc_time` mismatches caught | `97` |
+| CSV `funding_interval_hours != Δcalc_time` mismatches caught | `98` |
 
 ### Missing Stream Symbol-Months (explicitly masked to `NaN` via `mask_missing_months`, never zero-filled)
 
@@ -91,7 +91,7 @@
 | `2.0h` | 195 |
 | `4.0h` | 1,488 |
 | `6.0h` | 1 |
-| `8.0h` | 116,420 |
+| `8.0h` | 116,149 |
 
 ### Pre-Training Gap Patch Audit (`2022-02-26..28`, `2022-04-01..02`)
 
@@ -167,18 +167,18 @@ Rule: any row with finite `p_bar_5m` violating `[0.999 * low_next_1h, 1.001 * hi
 | --- | --- | ---: | ---: | ---: | :---: | :---: |
 | `STMXUSDT` | `2023-07-23 10:00Z` | -2.5000% | 2h | -1.2500%/h | `False` | `False` |
 | `STMXUSDT` | `2023-07-23 09:00Z` | -2.5000% | 2h | -1.2500%/h | `True` | `False` |
+| `OMGUSDT` | `2021-11-12 01:00Z` | -2.4000% | 2h | -1.2000%/h | `False` | `True` |
+| `OMGUSDT` | `2021-11-12 02:00Z` | -2.4000% | 2h | -1.2000%/h | `False` | `True` |
+| `OMGUSDT` | `2021-11-12 00:00Z` | -2.4000% | 2h | -1.2000%/h | `False` | `True` |
+| `OMGUSDT` | `2021-11-11 23:00Z` | -2.4000% | 2h | -1.2000%/h | `True` | `True` |
+| `OMGUSDT` | `2021-11-11 22:00Z` | -2.4000% | 2h | -1.2000%/h | `False` | `True` |
 | `OMGUSDT` | `2021-11-11 21:00Z` | -2.4000% | 2h | -1.2000%/h | `True` | `True` |
 | `OMGUSDT` | `2021-11-11 20:00Z` | -2.4000% | 2h | -1.2000%/h | `False` | `True` |
-| `OMGUSDT` | `2021-11-11 18:00Z` | -2.4000% | 2h | -1.2000%/h | `False` | `True` |
 | `OMGUSDT` | `2021-11-11 19:00Z` | -2.4000% | 2h | -1.2000%/h | `True` | `True` |
-| `OMGUSDT` | `2021-11-11 22:00Z` | -2.4000% | 2h | -1.2000%/h | `False` | `True` |
-| `OMGUSDT` | `2021-11-11 23:00Z` | -2.4000% | 2h | -1.2000%/h | `True` | `True` |
-| `OMGUSDT` | `2021-11-11 17:00Z` | -2.4000% | 2h | -1.2000%/h | `True` | `True` |
-| `OMGUSDT` | `2021-11-11 16:00Z` | -2.4000% | 2h | -1.2000%/h | `False` | `True` |
 
 ### Additional Upstream Observation: `1h` Bar `quote_volume / volume` Self-Consistency (Unpatched, Report Only)
 
-Across all `961,831` rows, **`8`** `1h` bars (all in Sep–Nov `2023`) have `1h` `quote_volume / volume` outside `[0.999 * low, 1.001 * high]` due to upstream Binance archive `volume` corruption (including `ARBUSDT 2023-09-19 16:00Z`; `0` rows have `1h` `taker_buy_volume > 1.001 * volume`). The other `7` did not affect `p_bar_5m` (their `HH:00..HH:05` `5m` bars were clean or mid-hour). Left unpatched here because downstream strategies should decide whether to filter `1h` `volume`/`quote_volume`-derived features on these timestamps.
+Across all `961,831` rows, **`9`** `1h` bars (all in Sep–Nov `2023`) have `1h` `quote_volume / volume` outside `[0.999 * low, 1.001 * high]` due to upstream Binance archive `volume` corruption (including `ARBUSDT 2023-09-19 16:00Z`; `0` rows have `1h` `taker_buy_volume > 1.001 * volume`). The other `7` did not affect `p_bar_5m` (their `HH:00..HH:05` `5m` bars were clean or mid-hour). Left unpatched here because downstream strategies should decide whether to filter `1h` `volume`/`quote_volume`-derived features on these timestamps.
 
 | Symbol | Candle `open_time` (UTC) | `vwap_1h` | Bar `[low, high]` | `tradable` |
 | --- | --- | ---: | --- | :---: |
@@ -187,6 +187,7 @@ Across all `961,831` rows, **`8`** `1h` bars (all in Sep–Nov `2023`) have `1h`
 | `DOTUSDT` | `2023-11-14 11:00Z` | `7.3456` | [5.281, 5.407] | `True` |
 | `NMRUSDT` | `2023-09-19 16:00Z` | `13.5993` | [12.49, 12.6] | `False` |
 | `SUIUSDT` | `2023-09-20 13:00Z` | `0.628945` | [0.439, 0.4434] | `True` |
+| `SUIUSDT` | `2023-11-30 12:00Z` | `1.27913` | [0.6019, 0.6093] | `True` |
 | `TRBUSDT` | `2023-09-21 07:00Z` | `40.8885` | [33.547, 34.187] | `False` |
 | `UNFIUSDT` | `2023-09-21 07:00Z` | `8.85343` | [7.65, 7.698] | `True` |
 | `XRPUSDT` | `2023-11-14 11:00Z` | `0.827506` | [0.6474, 0.6556] | `True` |
@@ -228,37 +229,29 @@ Comparison of `p_bar_5m = quote_volume / volume` (5m bar `HH:00..HH:04:59`) agai
 ```json
 {
   "fundingRate": {
-    "cached": 224,
-    "cached_404": 11,
-    "downloaded": 2,
-    "s3_cached": 1105
+    "http_404": 11,
+    "s3_cached": 1328
   },
   "klines_1h": {
-    "cached": 230,
-    "downloaded": 2,
-    "s3_cached": 1110
+    "s3_cached": 1339
   },
   "klines_1h_daily_patch": {
-    "cached": 66,
-    "downloaded": 107
+    "cached": 173
   },
   "klines_1m": {
     "cached": 12
   },
   "klines_5m": {
-    "cached": 1067,
-    "downloaded": 13
+    "cached": 1080
   },
   "klines_5m_daily_patch": {
     "cached": 150
   },
   "markPriceKlines_1h": {
-    "cached": 1340,
-    "downloaded": 2
+    "cached": 1339
   },
   "premiumIndexKlines_1h": {
-    "cached": 1340,
-    "downloaded": 2
+    "cached": 1339
   }
 }
 ```

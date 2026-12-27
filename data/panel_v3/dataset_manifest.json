@@ -1,0 +1,150 @@
+{
+  "generated_utc": "2026-12-27T15:05:21.210413+00:00",
+  "elapsed_s": 22.24,
+  "split_version": "v3",
+  "prereg_sha256": "a3deb4a85e463edd234ac30001d1c98164556625436db9493b1fed14d24ec0b0",
+  "sealed_cutoff_ms": 1735689600000,
+  "sealed_cutoff_utc": "2025-01-01T00:00:00+00:00",
+  "n_dev_months": 54,
+  "months_under_30_coins": {
+    "2020-07": 24,
+    "2020-08": 25
+  },
+  "n_member_pairs": 1609,
+  "n_warmup_pairs": 2145,
+  "n_panel_rows": 1460321,
+  "n_warmup_rows": 89132,
+  "n_unique_symbols_panel": 173,
+  "min_open_time_ms": 1593561600000,
+  "max_open_time_ms": 1735686000000,
+  "min_open_time_utc": "2020-07-01T00:00:00+00:00",
+  "max_open_time_utc": "2024-12-31T23:00:00+00:00",
+  "total_quarantined_funding_rows": 0,
+  "total_pbar_fallback_bars": 969,
+  "total_pbar_anomaly_patched": 26,
+  "missing_stream_counts": {
+    "klines_1h": 13,
+    "fundingRate": 28,
+    "markPriceKlines_1h": 13,
+    "premiumIndexKlines_1h": 13,
+    "klines_5m": 0
+  },
+  "missing_stream_pairs": {
+    "klines_1h": [
+      "ATOMUSDT:2020-01",
+      "BATUSDT:2020-01",
+      "BNBUSDT:2020-01",
+      "DASHUSDT:2020-01",
+      "IOSTUSDT:2020-01",
+      "IOTAUSDT:2020-01",
+      "NEOUSDT:2020-01",
+      "ONTUSDT:2020-01",
+      "QTUMUSDT:2020-01",
+      "VETUSDT:2020-01",
+      "XMRUSDT:2020-01",
+      "XTZUSDT:2020-01",
+      "ZECUSDT:2020-01"
+    ],
+    "fundingRate": [
+      "ATOMUSDT:2020-01",
+      "BATUSDT:2020-01",
+      "BNBUSDT:2020-01",
+      "BNXUSDT:2022-12",
+      "BNXUSDT:2023-01",
+      "DASHUSDT:2020-01",
+      "ICPUSDT:2021-07",
+      "ICPUSDT:2021-08",
+      "ICPUSDT:2021-09",
+      "ICPUSDT:2021-10",
+      "ICPUSDT:2021-11",
+      "ICPUSDT:2022-01",
+      "ICPUSDT:2022-02",
+      "ICPUSDT:2022-03",
+      "IOSTUSDT:2020-01",
+      "IOTAUSDT:2020-01",
+      "NEOUSDT:2020-01",
+      "ONTUSDT:2020-01",
+      "QTUMUSDT:2020-01",
+      "QTUMUSDT:2020-02",
+      "TLMUSDT:2021-11",
+      "TLMUSDT:2021-12",
+      "TLMUSDT:2022-02",
+      "TLMUSDT:2022-03",
+      "VETUSDT:2020-01",
+      "XMRUSDT:2020-01",
+      "XTZUSDT:2020-01",
+      "ZECUSDT:2020-01"
+    ],
+    "markPriceKlines_1h": [
+      "ATOMUSDT:2020-01",
+      "BATUSDT:2020-01",
+      "BNBUSDT:2020-01",
+      "DASHUSDT:2020-01",
+      "IOSTUSDT:2020-01",
+      "IOTAUSDT:2020-01",
+      "NEOUSDT:2020-01",
+      "ONTUSDT:2020-01",
+      "QTUMUSDT:2020-01",
+      "VETUSDT:2020-01",
+      "XMRUSDT:2020-01",
+      "XTZUSDT:2020-01",
+      "ZECUSDT:2020-01"
+    ],
+    "premiumIndexKlines_1h": [
+      "ATOMUSDT:2020-01",
+      "BATUSDT:2020-01",
+      "BNBUSDT:2020-01",
+      "DASHUSDT:2020-01",
+      "IOSTUSDT:2020-01",
+      "IOTAUSDT:2020-01",
+      "NEOUSDT:2020-01",
+      "ONTUSDT:2020-01",
+      "QTUMUSDT:2020-01",
+      "VETUSDT:2020-01",
+      "XMRUSDT:2020-01",
+      "XTZUSDT:2020-01",
+      "ZECUSDT:2020-01"
+    ],
+    "klines_5m": []
+  },
+  "peak_rss_mb": 1486.13,
+  "rt_p2_01_2022_patch": {
+    "n_daily_1d_downloaded": 600,
+    "changed_months": {
+      "2022-03": {
+        "added": [
+          "FILUSDT",
+          "FTMUSDT",
+          "LTCUSDT",
+          "LUNAUSDT",
+          "MANAUSDT",
+          "NEARUSDT",
+          "ONEUSDT",
+          "SANDUSDT",
+          "SOLUSDT",
+          "XRPUSDT"
+        ],
+        "removed": [
+          "AAVEUSDT",
+          "ALGOUSDT",
+          "BANDUSDT",
+          "BCHUSDT",
+          "EGLDUSDT",
+          "ENJUSDT",
+          "EOSUSDT",
+          "NEOUSDT",
+          "TLMUSDT",
+          "UNIUSDT"
+        ]
+      },
+      "2022-05": {
+        "added": [
+          "LTCUSDT"
+        ],
+        "removed": [
+          "ZRXUSDT"
+        ]
+      }
+    }
+  }
+}

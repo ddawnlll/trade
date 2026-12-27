@@ -1,0 +1,135 @@
+[
+ {
+  "id": "2301.00768",
+  "title": "Ontology-based Context Aware Recommender System Application for Tourism",
+  "published": "2022-12-29",
+  "authors": "Vitor T. Camacho, José Cruz",
+  "summary": "In this work a novel recommender system (RS) for Tourism is presented. The RS is context aware as is now the rule in the state-of-the-art for recommender systems and works on top of a tourism ontology which is used to group the different items being offered. The presented RS mixes different types of recommenders creating an ensemble which changes on the basis of the RS's maturity. Starting from simple content-based recommendations and iteratively adding popularity, demographic and collaborative "
+ },
+ {
+  "id": "2311.12424",
+  "title": "Looped Transformers are Better at Learning Learning Algorithms",
+  "published": "2023-11-21",
+  "authors": "Liu Yang, Kangwook Lee, Robert Nowak, Dimitris Papailiopoulos",
+  "summary": "Transformers have demonstrated effectiveness in in-context solving data-fitting problems from various (latent) models, as reported by Garg et al. However, the absence of an inherent iterative structure in the transformer architecture presents a challenge in emulating the iterative algorithms, which are commonly employed in traditional machine learning methods. To address this, we propose the utilization of looped transformer architecture and its associated training methodology, with the aim of i"
+ },
+ {
+  "id": "1807.03819",
+  "title": "Universal Transformers",
+  "published": "2018-07-10",
+  "authors": "Mostafa Dehghani, Stephan Gouws, Oriol Vinyals, Jakob Uszkoreit, Łukasz Kaiser",
+  "summary": "Recurrent neural networks (RNNs) sequentially process data by updating their state with each new data point, and have long been the de facto choice for sequence modeling tasks. However, their inherently sequential computation makes them slow to train. Feed-forward and convolutional architectures have recently been shown to achieve superior results on some sequence modeling tasks such as machine translation, with the added advantage that they concurrently process all inputs in the sequence, leadi"
+ },
+ {
+  "id": "1011.6402",
+  "title": "The Price Impact of Order Book Events",
+  "published": "2010-11-29",
+  "authors": "Rama Cont, Arseniy Kukanov, Sasha Stoikov",
+  "summary": "We study the price impact of order book events - limit orders, market orders and cancelations - using the NYSE TAQ data for 50 U.S. stocks. We show that, over short time intervals, price changes are mainly driven by the order flow imbalance, defined as the imbalance between supply and demand at the best bid and ask prices. Our study reveals a linear relation between order flow imbalance and price changes, with a slope inversely proportional to the market depth. These results are shown to be robu"
+ },
+ {
+  "id": "1512.03492",
+  "title": "Queue Imbalance as a One-Tick-Ahead Price Predictor in a Limit Order Book",
+  "published": "2015-12-11",
+  "authors": "Martin D. Gould, Julius Bonart",
+  "summary": "We investigate whether the bid/ask queue imbalance in a limit order book (LOB) provides significant predictive power for the direction of the next mid-price movement. We consider this question both in the context of a simple binary classifier, which seeks to predict the direction of the next mid-price movement, and a probabilistic classifier, which seeks to predict the probability that the next mid-price movement will be upwards. To implement these classifiers, we fit logistic regressions betwee"
+ },
+ {
+  "id": "2112.02947",
+  "title": "The Price Impact of Generalized Order Flow Imbalance",
+  "published": "2021-12-06",
+  "authors": "Yuhan Su, Zeyu Sun, Jiarong Li, Xianghui Yuan",
+  "summary": "Order flow imbalance can explain short-term changes in stock price. This paper considers the change of non-minimum quotation units in real transactions, and proposes a generalized order flow imbalance construction method to improve Order Flow Imbalance (OFI) and Stationarized Order Flow Imbalance (log-OFI). Based on the high-frequency order book snapshot data, we conducted an empirical analysis of the CSI 500 constituent stocks. In order to facilitate the presentation, we selected 10 stocks for "
+ },
+ {
+  "id": "2112.13213",
+  "title": "Cross-Impact of Order Flow Imbalance in Equity Markets",
+  "published": "2021-12-25",
+  "authors": "Rama Cont, Mihai Cucuringu, Chao Zhang",
+  "summary": "We investigate the impact of order flow imbalance (OFI) on price movements in equity markets in a multi-asset setting. First, we propose a systematic approach for combining OFIs at the top levels of the limit order book into an integrated OFI variable which better explains price impact, compared to the best-level OFI. We show that once the information from multiple levels is integrated into OFI, multi-asset models with cross-impact do not provide additional explanatory power for contemporaneous "
+ },
+ {
+  "id": "2411.12753",
+  "title": "Supervised Autoencoders with Fractionally Differentiated Features and Triple Barrier Labelling Enhance Predictions on Noisy Data",
+  "published": "2024-11-06",
+  "authors": "Bartosz Bieganowski, Robert Ślepaczuk",
+  "summary": "This paper investigates the enhancement of financial time series forecasting with the use of neural networks through supervised autoencoders (SAE), to improve investment strategy performance. Using the Sharpe and Information Ratios, it specifically examines the impact of noise augmentation and triple barrier labeling on risk-adjusted returns. The study focuses on Bitcoin, Litecoin, and Ethereum as the traded assets from January 1, 2016, to April 30, 2022. Findings indicate that supervised autoen"
+ },
+ {
+  "id": "1707.06347",
+  "title": "Proximal Policy Optimization Algorithms",
+  "published": "2017-07-20",
+  "authors": "John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, Oleg Klimov",
+  "summary": "We propose a new family of policy gradient methods for reinforcement learning, which alternate between sampling data through interaction with the environment, and optimizing a \"surrogate\" objective function using stochastic gradient ascent. Whereas standard policy gradient methods perform one gradient update per data sample, we propose a novel objective function that enables multiple epochs of minibatch updates. The new methods, which we call proximal policy optimization (PPO), have some of the "
+ },
+ {
+  "id": "2402.03300",
+  "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+  "published": "2024-02-05",
+  "authors": "Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi, Haowei Zhang, Mingchuan Zhang, Y. K. Li, Y. Wu, Daya Guo",
+  "summary": "Mathematical reasoning poses a significant challenge for language models due to its complex and structured nature. In this paper, we introduce DeepSeekMath 7B, which continues pre-training DeepSeek-Coder-Base-v1.5 7B with 120B math-related tokens sourced from Common Crawl, together with natural language and code data. DeepSeekMath 7B has achieved an impressive score of 51.7% on the competition-level MATH benchmark without relying on external toolkits and voting techniques, approaching the perfor"
+ },
+ {
+  "id": "1603.09382",
+  "title": "Deep Networks with Stochastic Depth",
+  "published": "2016-03-30",
+  "authors": "Gao Huang, Yu Sun, Zhuang Liu, Daniel Sedra, Kilian Weinberger",
+  "summary": "Very deep convolutional networks with hundreds of layers have led to significant reductions in error on competitive benchmarks. Although the unmatched expressiveness of the many layers can be highly desirable at test time, training very deep networks comes with its own set of challenges. The gradients can vanish, the forward flow often diminishes, and the training time can be painfully slow. To address these problems, we propose stochastic depth, a training procedure that enables the seemingly c"
+ },
+ {
+  "id": "2203.15556",
+  "title": "Training Compute-Optimal Large Language Models",
+  "published": "2022-03-29",
+  "authors": "Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch, Elena Buchatskaya, Trevor Cai, Eliza Rutherford, Diego de Las Casas, Lisa Anne Hendricks, Johannes Welbl, Aidan Clark, Tom Hennigan, Eric Noland, Katie Millican, George van den Driessche, Bogdan Damoc, Aurelia Guy, Simon Osindero, Karen Simonyan, Erich Elsen, Jack W. Rae, Oriol Vinyals, Laurent Sifre",
+  "summary": "We investigate the optimal model size and number of tokens for training a transformer language model under a given compute budget. We find that current large language models are significantly undertrained, a consequence of the recent focus on scaling language models whilst keeping the amount of training data constant. By training over 400 language models ranging from 70 million to over 16 billion parameters on 5 to 500 billion tokens, we find that for compute-optimal training, the model size and"
+ },
+ {
+  "id": "1601.01987",
+  "title": "Deep Learning for Limit Order Books",
+  "published": "2016-01-08",
+  "authors": "Justin Sirignano",
+  "summary": "This paper develops a new neural network architecture for modeling spatial distributions (i.e., distributions on R^d) which is computationally efficient and specifically designed to take advantage of the spatial structure of limit order books. The new architecture yields a low-dimensional model of price movements deep into the limit order book, allowing more effective use of information from deep in the limit order book (i.e., many levels beyond the best bid and best ask). This \"spatial neural n"
+ },
+ {
+  "id": "2403.09267",
+  "title": "Deep Limit Order Book Forecasting",
+  "published": "2024-03-14",
+  "authors": "Antonio Briola, Silvia Bartolucci, Tomaso Aste",
+  "summary": "We exploit cutting-edge deep learning methodologies to explore the predictability of high-frequency Limit Order Book mid-price changes for a heterogeneous set of stocks traded on the NASDAQ exchange. In so doing, we release `LOBFrame', an open-source code base to efficiently process large-scale Limit Order Book data and quantitatively assess state-of-the-art deep learning models' forecasting capabilities. Our results are twofold. We demonstrate that the stocks' microstructural characteristics in"
+ },
+ {
+  "id": "2212.06888",
+  "title": "Fundamentals of Perpetual Futures",
+  "published": "2022-12-13",
+  "authors": "Songrun He, Asaf Manela, Omri Ross, Victor von Wachter",
+  "summary": "Perpetual futures are the most popular cryptocurrency derivatives. Perpetuals offer leveraged exposure to their underlying without rollover or direct ownership. Unlike fixed-maturity futures, perpetuals are not guaranteed to converge to the spot price. To minimize the gap between perpetual and spot prices, long investors periodically pay shorts a funding rate proportional to this difference. We derive no-arbitrage prices for perpetual futures in frictionless markets and bounds in markets with tr"
+ },
+ {
+  "id": "2506.08573",
+  "title": "Designing funding rates for perpetual futures in cryptocurrency markets",
+  "published": "2025-06-10",
+  "authors": "Jaehyun Kim, Hyungbin Park",
+  "summary": "In cryptocurrency markets, a key challenge for perpetual future issuers is maintaining alignment between the perpetual future price and target value. This study addresses this challenge by exploring the relationship between funding rates and perpetual future prices. Our results demonstrate that by appropriately designing funding rates, the perpetual future price can remain aligned with the target value. We develop replicating portfolios for perpetual futures, offering issuers an effective method"
+ },
+ {
+  "id": "2310.14973",
+  "title": "Reconciling Open Interest with Traded Volume in Perpetual Swaps",
+  "published": "2023-10-23",
+  "authors": "Ioannis Giagkiozis, Emilio Said",
+  "summary": "Perpetual swaps are derivative contracts that allow traders to speculate on, or hedge, the price movements of cryptocurrencies. Unlike futures contracts, perpetual swaps have no settlement or expiration in the traditional sense. The funding rate acts as the mechanism that tethers the perpetual swap to its underlying with the help of arbitrageurs. Open interest, in the context of perpetual swaps and derivative contracts in general, refers to the total number of outstanding contracts at a given po"
+ },
+ {
+  "id": "2408.03594",
+  "title": "Forecasting High Frequency Order Flow Imbalance",
+  "published": "2024-08-07",
+  "authors": "Aditya Nittur Anantha, Shashi Jain",
+  "summary": "Market information events are generated intermittently and disseminated at high speeds in real-time. Market participants consume this high-frequency data to build limit order books, representing the current bids and offers for a given asset. The arrival processes, or the order flow of bid and offer events, are asymmetric and possibly dependent on each other. The quantum and direction of this asymmetry are often associated with the direction of the traded price movement. The Order Flow Imbalance "
+ },
+ {
+  "id": "2007.07319",
+  "title": "Deep Learning modeling of Limit Order Book: a comparative perspective",
+  "published": "2020-07-12",
+  "authors": "Antonio Briola, Jeremy Turiel, Tomaso Aste",
+  "summary": "The present work addresses theoretical and practical questions in the domain of Deep Learning for High Frequency Trading. State-of-the-art models such as Random models, Logistic Regressions, LSTMs, LSTMs equipped with an Attention mask, CNN-LSTMs and MLPs are reviewed and compared on the same tasks, feature space and dataset, and then clustered according to pairwise similarity and performance metrics. The underlying dimensions of the modeling techniques are hence investigated to understand wheth"
+ }
+]

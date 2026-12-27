@@ -1,0 +1,349 @@
+{
+ "coverage": [],
+ "n_frames": 120,
+ "hypotheses": {
+  "ofi15": {
+   "horizons": {
+    "5": {
+     "ic": -0.026373524505441025,
+     "ci_low": -0.031056621476543464,
+     "ci_high": -0.019428372842765555,
+     "tercile_net_bps": -13.374067953525007,
+     "n": 5311920,
+     "n_trades": 3541280,
+     "horizon_pass": false
+    },
+    "15": {
+     "ic": -0.028450349204391472,
+     "ci_low": -0.03427817299209558,
+     "ci_high": -0.021276808048285183,
+     "tercile_net_bps": -14.189246474875423,
+     "n": 5310720,
+     "n_trades": 3540480,
+     "horizon_pass": false
+    },
+    "60": {
+     "ic": -0.01641187059235661,
+     "ci_low": -0.02352777658861533,
+     "ci_high": -0.006466055808677576,
+     "tercile_net_bps": -13.986178625486104,
+     "n": 5305320,
+     "n_trades": 3536880,
+     "horizon_pass": false
+    },
+    "240": {
+     "ic": 0.00041269101258459235,
+     "ci_low": -0.010486800398172671,
+     "ci_high": 0.010555080396416556,
+     "tercile_net_bps": -11.23247663710241,
+     "n": 5283720,
+     "n_trades": 3522480,
+     "horizon_pass": false
+    },
+    "1440": {
+     "ic": 0.01055895353650364,
+     "ci_low": -0.0076546575927693645,
+     "ci_high": 0.02737287386785981,
+     "tercile_net_bps": -2.0471528692784084,
+     "n": 5139720,
+     "n_trades": 3426480,
+     "horizon_pass": false
+    }
+   },
+   "prelim_advance": false,
+   "advance": false,
+   "kill_reason": "prelim gate failed (IC CI or tercile net)"
+  },
+  "ofi1": {
+   "horizons": {
+    "5": {
+     "ic": -0.015463338409156696,
+     "ci_low": -0.02042931460056805,
+     "ci_high": -0.010789306960634078,
+     "tercile_net_bps": -13.291163287270619,
+     "n": 5311209,
+     "n_trades": 3540806,
+     "horizon_pass": false
+    },
+    "15": {
+     "ic": -0.01437888819062913,
+     "ci_low": -0.016002745531434256,
+     "ci_high": -0.006983286280619534,
+     "tercile_net_bps": -13.356585973240744,
+     "n": 5310009,
+     "n_trades": 3540006,
+     "horizon_pass": false
+    },
+    "60": {
+     "ic": -0.009409338705968412,
+     "ci_low": -0.012150234504444801,
+     "ci_high": -0.003531985339802238,
+     "tercile_net_bps": -13.570956382043349,
+     "n": 5304614,
+     "n_trades": 3536410,
+     "horizon_pass": false
+    },
+    "240": {
+     "ic": 0.0010612474703456001,
+     "ci_low": -0.004806950389742078,
+     "ci_high": 0.004521622190296107,
+     "tercile_net_bps": -12.676889885874779,
+     "n": 5283024,
+     "n_trades": 3522016,
+     "horizon_pass": false
+    },
+    "1440": {
+     "ic": 0.0031412656266704927,
+     "ci_low": -0.004441489230041806,
+     "ci_high": 0.008142320907683263,
+     "tercile_net_bps": -10.790602458774101,
+     "n": 5139045,
+     "n_trades": 3426030,
+     "horizon_pass": false
+    }
+   },
+   "prelim_advance": false,
+   "advance": false,
+   "kill_reason": "prelim gate failed (IC CI or tercile net)"
+  },
+  "kyle_exhaust": {
+   "horizons": {
+    "5": {
+     "ic": 0.025318310079655792,
+     "ci_low": 0.018573789507901613,
+     "ci_high": 0.032093412180043905,
+     "tercile_net_bps": -12.668839316629722,
+     "n": 5247867,
+     "n_trades": 3498578,
+     "horizon_pass": false
+    },
+    "15": {
+     "ic": 0.033503713194931034,
+     "ci_low": 0.023791167959688,
+     "ci_high": 0.04091177985465812,
+     "tercile_net_bps": -11.862859170794547,
+     "n": 5246667,
+     "n_trades": 3497778,
+     "horizon_pass": false
+    },
+    "60": {
+     "ic": 0.020295457484261117,
+     "ci_low": 0.014801464333925774,
+     "ci_high": 0.03070157835311023,
+     "tercile_net_bps": -11.640988576465665,
+     "n": 5241272,
+     "n_trades": 3494182,
+     "horizon_pass": false
+    },
+    "240": {
+     "ic": 0.008549420196360014,
+     "ci_low": 0.001969677807456725,
+     "ci_high": 0.019726979651113197,
+     "tercile_net_bps": -12.12836991335025,
+     "n": 5219682,
+     "n_trades": 3479788,
+     "horizon_pass": false
+    },
+    "1440": {
+     "ic": 0.002609397021759981,
+     "ci_low": -0.008201583089810628,
+     "ci_high": 0.011601889380358953,
+     "tercile_net_bps": -15.299135826498924,
+     "n": 5075703,
+     "n_trades": 3383802,
+     "horizon_pass": false
+    }
+   },
+   "prelim_advance": false,
+   "advance": false,
+   "kill_reason": "prelim gate failed (IC CI or tercile net)"
+  },
+  "btc_ofi15": {
+   "horizons": {
+    "5": {
+     "ic": -0.019014840578549002,
+     "ci_low": -0.026812370655631024,
+     "ci_high": -0.009804239024777383,
+     "tercile_net_bps": -13.213813425359495,
+     "n": 5311920,
+     "n_trades": 3541320,
+     "horizon_pass": false
+    },
+    "15": {
+     "ic": -0.029013527868375678,
+     "ci_low": -0.039062391340832905,
+     "ci_high": -0.01918319792997013,
+     "tercile_net_bps": -15.04929632329163,
+     "n": 5310720,
+     "n_trades": 3540480,
+     "horizon_pass": false
+    },
+    "60": {
+     "ic": -0.018138224753899583,
+     "ci_low": -0.029099307434234525,
+     "ci_high": -0.00633590339537311,
+     "tercile_net_bps": -15.731554061201804,
+     "n": 5305320,
+     "n_trades": 3536880,
+     "horizon_pass": false
+    },
+    "240": {
+     "ic": -0.008650566492897183,
+     "ci_low": -0.02152634494852653,
+     "ci_high": 0.004362153254956482,
+     "tercile_net_bps": -14.329216438735163,
+     "n": 5283720,
+     "n_trades": 3522480,
+     "horizon_pass": false
+    },
+    "1440": {
+     "ic": 0.003789808944867108,
+     "ci_low": -0.015249186813696369,
+     "ci_high": 0.022838455972367555,
+     "tercile_net_bps": -8.95034233981193,
+     "n": 5139720,
+     "n_trades": 3426480,
+     "horizon_pass": false
+    }
+   },
+   "prelim_advance": false,
+   "advance": false,
+   "kill_reason": "prelim gate failed (IC CI or tercile net)"
+  },
+  "funding_disl": {
+   "horizons": {
+    "5": {
+     "ic": -0.016166228248181723,
+     "ci_low": -0.023632441910512062,
+     "ci_high": -0.009199541066465452,
+     "tercile_net_bps": -13.038437426753152,
+     "n": 5309520,
+     "n_trades": 5309520,
+     "horizon_pass": false
+    },
+    "15": {
+     "ic": -0.01746738588353072,
+     "ci_low": -0.02762265624734807,
+     "ci_high": -0.006427955590899854,
+     "tercile_net_bps": -13.143785021864392,
+     "n": 5308320,
+     "n_trades": 5308320,
+     "horizon_pass": false
+    },
+    "60": {
+     "ic": -0.016286022643524228,
+     "ci_low": -0.029537451297768365,
+     "ci_high": -0.00195853156057691,
+     "tercile_net_bps": -13.513996098549477,
+     "n": 5302920,
+     "n_trades": 5302920,
+     "horizon_pass": false
+    },
+    "240": {
+     "ic": -0.010924770753484338,
+     "ci_low": -0.024471138886407617,
+     "ci_high": 0.006394494807833695,
+     "tercile_net_bps": -14.722492192075478,
+     "n": 5281320,
+     "n_trades": 5281320,
+     "horizon_pass": false
+    },
+    "1440": {
+     "ic": -0.010157880386325898,
+     "ci_low": -0.02610850679655291,
+     "ci_high": 0.005657479490414241,
+     "tercile_net_bps": -36.0217198533151,
+     "n": 5137320,
+     "n_trades": 5137320,
+     "horizon_pass": false
+    }
+   },
+   "prelim_advance": false,
+   "advance": false,
+   "kill_reason": "prelim gate failed (IC CI or tercile net)"
+  },
+  "burst_exhaust": {
+   "horizons": {
+    "5": {
+     "ic": 0.019894751806290214,
+     "ci_low": 0.013510582623994233,
+     "ci_high": 0.02576581392300103,
+     "tercile_net_bps": -12.95967075146364,
+     "n": 5284320,
+     "n_trades": 5284320,
+     "horizon_pass": false
+    },
+    "15": {
+     "ic": 0.02468409039713539,
+     "ci_low": 0.015132180973899604,
+     "ci_high": 0.03151730276358394,
+     "tercile_net_bps": -13.075660004688437,
+     "n": 5283120,
+     "n_trades": 5283120,
+     "horizon_pass": false
+    },
+    "60": {
+     "ic": 0.016552924142363718,
+     "ci_low": 0.010036263842694279,
+     "ci_high": 0.025056220527117465,
+     "tercile_net_bps": -13.215538707691996,
+     "n": 5277720,
+     "n_trades": 5277720,
+     "horizon_pass": false
+    },
+    "240": {
+     "ic": 0.008274060574267647,
+     "ci_low": -0.0014345111511166605,
+     "ci_high": 0.018896798633070293,
+     "tercile_net_bps": -15.363876535539916,
+     "n": 5256120,
+     "n_trades": 5256120,
+     "horizon_pass": false
+    },
+    "1440": {
+     "ic": 0.006022518383823851,
+     "ci_low": -0.0044844303565200715,
+     "ci_high": 0.015880663816842982,
+     "tercile_net_bps": -37.2738060853342,
+     "n": 5112120,
+     "n_trades": 5112120,
+     "horizon_pass": false
+    }
+   },
+   "prelim_advance": false,
+   "advance": false,
+   "kill_reason": "prelim gate failed (IC CI or tercile net)"
+  }
+ },
+ "h2_queue_subtest": {
+  "horizons": {
+   "5": {
+    "ic": 0.03608449142231775,
+    "ci_low": 0.019387495998890985,
+    "ci_high": 0.05498792132062594,
+    "tercile_net_bps": -9.975713802496925,
+    "n": 12915,
+    "n_trades": 8610
+   },
+   "15": {
+    "ic": 0.03196751869804735,
+    "ci_low": 0.012037309793093585,
+    "ci_high": 0.06524219742389703,
+    "tercile_net_bps": -10.375022668747047,
+    "n": 12825,
+    "n_trades": 8550
+   },
+   "60": {
+    "ic": 0.02494740586578634,
+    "ci_low": 0.003918498130935649,
+    "ci_high": 0.04745830571319501,
+    "tercile_net_bps": -9.556486951803267,
+    "n": 12420,
+    "n_trades": 8280
+   }
+  },
+  "n_sym_days": 9,
+  "advance": false
+ },
+ "elapsed_s": 537.3
+}

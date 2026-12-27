@@ -92,6 +92,31 @@ def compute_atr_same_epoch(
     return atr
 
 
+def scaled_cppi_params(
+    leverage: float,
+    *,
+    base_start: float = 0.08,
+    base_limit: float = 0.35,
+    floor: float = 0.35,
+    limit_cap: float = 0.95,
+) -> dict[str, float]:
+    """Volatility-scaled CPPI thresholds for a leverage tier (Phase 15 Step 2).
+
+    ``dd_start``/``dd_limit`` scale linearly with leverage relative to the 1x base
+    (sigma_target 0.12), with ``dd_limit`` capped below 1.0. At 2.5x+ the scaled
+    start is rarely reached (brake effectively off), which Step 2's screen showed
+    fails the P30 gate — hence the v2 operating cap at 2x in the Phase 15 report.
+    """
+    lev = float(leverage)
+    if lev <= 0:
+        raise ValueError(f"leverage must be > 0, got {leverage}")
+    dd_start = base_start * lev
+    dd_limit = min(base_limit * lev, float(limit_cap))
+    if dd_start >= dd_limit:
+        raise ValueError(f"scaled dd_start {dd_start} must be < dd_limit {dd_limit} at lev={lev}")
+    return {"cppi_dd_start": float(dd_start), "cppi_dd_limit": float(dd_limit), "cppi_floor": float(floor)}
+
+
 def compute_cppi_mult(
     equity: float,
     peak_eq: float,

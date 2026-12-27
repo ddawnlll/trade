@@ -1,0 +1,368 @@
+{
+ "meta_labeling": [
+  {
+   "id": "1507.04428v1",
+   "title": "Double Quantum Well Triple Barrier Structures: Analytical and Numerical Results",
+   "published": "2015-07-16",
+   "summary": "In this work we show an analytical result for the scattering in a particular type of double quantum well triple barrier structure and numerical results, via the Numerov method, for bound states of a double quantum well triple barrier inside of a infinite quantum well. For the last, we consider both, constant and position dependent mass."
+  },
+  {
+   "id": "2502.13802v1",
+   "title": "Transmission Probability in Double Quantum Well with Triple Barrier",
+   "published": "2025-02-19",
+   "summary": "Quantum well of AlGaAs/GaAs is very important to study transport properties of electrons due to its wider application in electronic devices. Hence, the double well of AlGaAs/GaAs with triple barrier is taken to study transmission probability. Transmission probability is found to decrease with the increase in the height and width of the barrier. Tra"
+  },
+  {
+   "id": "quant-ph/0210009v1",
+   "title": "Transient tunneling effects of resonance doublets in triple barrier systems",
+   "published": "2002-10-02",
+   "summary": "Transient tunneling effects in triple barrier systems are investigated by considering a time-dependent solution to the Schrödinger equation with a cutoff wave initial condition. We derive a two-level formula for incidence energies $E$ near the first resonance doublet of the system. Based on that expression we find that the probability density along"
+  },
+  {
+   "id": "2411.12753v2",
+   "title": "Supervised Autoencoders with Fractionally Differentiated Features and Triple Barrier Labelling Enhance Predictions on Noisy Data",
+   "published": "2024-11-06",
+   "summary": "This paper investigates the enhancement of financial time series forecasting with the use of neural networks through supervised autoencoders (SAE), to improve investment strategy performance. Using the Sharpe and Information Ratios, it specifically examines the impact of noise augmentation and triple barrier labeling on risk-adjusted returns. The s"
+  },
+  {
+   "id": "1811.05470v1",
+   "title": "Electronic energy state and transmission properties study of triple barrier parabolic double quantum well",
+   "published": "2018-11-13",
+   "summary": "We investigate transmission properties of triple barrier parabolic double quantum well structure using the non-equilibrium Green's function method. In particular, we examine the effect of system parameters on transmission coefficient. The properties of the electronic state are also studied as a function of the system parameters (such as the well an"
+  },
+  {
+   "id": "2206.15446v1",
+   "title": "Klein tunneling through triple barrier in AB bilayer graphene",
+   "published": "2022-06-30",
+   "summary": "We investigate the transport properties of charge carriers in AB bilayer graphene through a triple electrostatic barrier. We calculate the transmission and reflection using the continuity conditions at the interfaces of the triple barrier together with the transfer matrix method. First, we consider the case where the energy is less than the interla"
+  }
+ ],
+ "ofi": [
+  {
+   "id": "2112.02947v1",
+   "title": "The Price Impact of Generalized Order Flow Imbalance",
+   "published": "2021-12-06",
+   "summary": "Order flow imbalance can explain short-term changes in stock price. This paper considers the change of non-minimum quotation units in real transactions, and proposes a generalized order flow imbalance construction method to improve Order Flow Imbalance (OFI) and Stationarized Order Flow Imbalance (log-OFI). Based on the high-frequency order book sn"
+  },
+  {
+   "id": "2505.17388v1",
+   "title": "Stochastic Price Dynamics in Response to Order Flow Imbalance: Evidence from CSI 300 Index Futures",
+   "published": "2025-05-23",
+   "summary": "We conduct modeling of the price dynamics following order flow imbalance in market microstructure and apply the model to the analysis of Chinese CSI 300 Index Futures. There are three findings. The first is that the order flow imbalance is analogous to a shock to the market. Unlike the common practice of using Hawkes processes, we model the impact "
+  },
+  {
+   "id": "2112.13213v4",
+   "title": "Cross-Impact of Order Flow Imbalance in Equity Markets",
+   "published": "2021-12-25",
+   "summary": "We investigate the impact of order flow imbalance (OFI) on price movements in equity markets in a multi-asset setting. First, we propose a systematic approach for combining OFIs at the top levels of the limit order book into an integrated OFI variable which better explains price impact, compared to the best-level OFI. We show that once the informat"
+  },
+  {
+   "id": "1409.2618v2",
+   "title": "Optimal Execution with Dynamic Order Flow Imbalance",
+   "published": "2014-09-09",
+   "summary": "We examine optimal execution models that take into account both market microstructure impact and informational costs. Informational footprint is related to order flow and is represented by the trader's influence on the flow imbalance process, while microstructure influence is captured by instantaneous price impact. We propose a continuous-time stoc"
+  },
+  {
+   "id": "2408.03594v1",
+   "title": "Forecasting High Frequency Order Flow Imbalance",
+   "published": "2024-08-07",
+   "summary": "Market information events are generated intermittently and disseminated at high speeds in real-time. Market participants consume this high-frequency data to build limit order books, representing the current bids and offers for a given asset. The arrival processes, or the order flow of bid and offer events, are asymmetric and possibly dependent on e"
+  },
+  {
+   "id": "1410.1900v2",
+   "title": "Modeling high-frequency order flow imbalance by functional limit theorems for two-sided risk processes",
+   "published": "2014-10-06",
+   "summary": "A micro-scale model is proposed for the evolution of the limit order book. Within this model, the flows of orders (claims) are described by doubly stochastic Poisson processes taking account of the stochastic character of intensities of bid and ask orders that determine the price discovery mechanism in financial markets. The process of {\\it order f"
+  }
+ ],
+ "queue_imbalance": [
+  {
+   "id": "1512.03492v1",
+   "title": "Queue Imbalance as a One-Tick-Ahead Price Predictor in a Limit Order Book",
+   "published": "2015-12-11",
+   "summary": "We investigate whether the bid/ask queue imbalance in a limit order book (LOB) provides significant predictive power for the direction of the next mid-price movement. We consider this question both in the context of a simple binary classifier, which seeks to predict the direction of the next mid-price movement, and a probabilistic classifier, which"
+  },
+  {
+   "id": "2612.16646v1",
+   "title": "Incremental Lyapunov Optimization for Queue Dispersion Aware Dynamic Power Allocation in Wireless Networks",
+   "published": "2026-12-10",
+   "summary": "The conventional Lyapunov-based drift-plus-penalty (DPP) framework is a standard tool for stabilizing stochastic net- works and optimizing power and resource allocation in wireless networks. It acts on network queue backlogs, but in modern wire- less networks supporting heterogeneous applications, imbalances may persist across user slices, links, o"
+  },
+  {
+   "id": "1809.08060v3",
+   "title": "State-dependent Hawkes processes and their application to limit order book modelling",
+   "published": "2018-09-21",
+   "summary": "We study statistical aspects of state-dependent Hawkes processes, which are an extension of Hawkes processes where a self- and cross-exciting counting process and a state process are fully coupled, interacting with each other. The excitation kernel of the counting process depends on the state process that, reciprocally, switches state when there is"
+  },
+  {
+   "id": "2610.23619v1",
+   "title": "Cross-product Modelling in Continuous Intraday Electricity Markets via Hawkes Processes",
+   "published": "2026-10-16",
+   "summary": "As renewable energy integration accelerates, intraday continuous (IDC) electricity markets have become essential for short-term balancing. However, the simultaneous trading of overlapping contracts with varying granularities creates complex, hidden liquidity dependencies that are critical to market stability but remain poorly understood. This paper"
+  },
+  {
+   "id": "2606.02982v2",
+   "title": "DriftSched: Adaptive QoS-Aware Scheduling under Runtime Token Drift for Multi-Tenant GPU Inference",
+   "published": "2026-06-02",
+   "summary": "The rapid growth of large language model (LLM) inference services has increased the demand for efficient multi-tenant GPU scheduling. While modern inference runtimes such as vLLM improve throughput through continuous batching and optimized memory management, accurately estimating the runtime cost of heterogeneous inference requests remains challeng"
+  }
+ ],
+ "looped_transformer": [
+  {
+   "id": "2611.16265v3",
+   "title": "Rectified Looped Transformer",
+   "published": "2026-11-12",
+   "summary": "Looped Transformers increase effective depth by repeatedly applying a shared block, offering a parameter-efficient approach to language modeling. However, most existing works directly reuse each loop's output as the next's input, which can lead to hidden-state scale growth and perturbation amplification as recurrence deepens. We propose Rectified L"
+  },
+  {
+   "id": "2612.24410v1",
+   "title": "Orthogonal Looped Transformer",
+   "published": "2026-12-15",
+   "summary": "Looped Transformers increase computational depth by reusing the same layers, but inference cost grows with each additional loop. We introduce the Orthogonal Looped Transformer (OLT), which constrains each attention and MLP update to be orthogonal to the hidden state entering that branch. At matched training token budgets, OLT lowers validation perp"
+  },
+  {
+   "id": "2605.18797v5",
+   "title": "Simply Stabilizing the Loop via Fully Looped Transformer",
+   "published": "2026-05-11",
+   "summary": "Scaling model performance typically requires increasing model size. Looped Transformer (LT) offers a parameter-efficient alternative by repeatedly reusing the same Transformer blocks, converting additional computation into performance gains without increasing the parameter count or context length. However, increasing the number of loop iterations m"
+  },
+  {
+   "id": "2610.07591v2",
+   "title": "Recurrent Looped Transformer",
+   "published": "2026-10-06",
+   "summary": "State tracking requires an update at every input, but the depth a Transformer applies to each token is fixed regardless of sequence length. We introduce the Recurrent Looped Transformer (RLT), which splits its layers between a parallel causal encoder and a recurrent decoder. At each token, the decoder merges the encoder output with the previous tok"
+  },
+  {
+   "id": "2311.12424v3",
+   "title": "Looped Transformers are Better at Learning Learning Algorithms",
+   "published": "2023-11-21",
+   "summary": "Transformers have demonstrated effectiveness in in-context solving data-fitting problems from various (latent) models, as reported by Garg et al. However, the absence of an inherent iterative structure in the transformer architecture presents a challenge in emulating the iterative algorithms, which are commonly employed in traditional machine learn"
+  },
+  {
+   "id": "2601.09588v2",
+   "title": "Energy-Entropy Regularization: The True Power of Minimal Looped Transformers",
+   "published": "2026-01-14",
+   "summary": "Recent research suggests that looped Transformers have superior reasoning capabilities compared to standard deep architectures. Current approaches to training single-head looped architectures on benchmark tasks frequently fail or yield suboptimal performance due to a highly non-convex and irregular loss landscape. In these settings, optimization of"
+  }
+ ],
+ "universal_transformer": [
+  {
+   "id": "2310.07096v1",
+   "title": "Sparse Universal Transformer",
+   "published": "2023-10-11",
+   "summary": "The Universal Transformer (UT) is a variant of the Transformer that shares parameters across its layers. Empirical evidence shows that UTs have better compositional generalization than Vanilla Transformers (VTs) in formal language tasks. The parameter-sharing also affords it better parameter efficiency than VTs. Despite its many advantages, scaling"
+  },
+  {
+   "id": "2108.09119v3",
+   "title": "Semantic Communication with Adaptive Universal Transformer",
+   "published": "2021-08-20",
+   "summary": "With the development of deep learning (DL), natural language processing (NLP) makes it possible for us to analyze and understand a large amount of language texts. Accordingly, we can achieve a semantic communication in terms of joint semantic source and channel coding over a noisy channel with the help of NLP. However, the existing method to realiz"
+  },
+  {
+   "id": "1908.00723v1",
+   "title": "Universal Transforming Geometric Network",
+   "published": "2019-08-02",
+   "summary": "The recurrent geometric network (RGN), the first end-to-end differentiable neural architecture for protein structure prediction, is a competitive alternative to existing models. However, the RGN's use of recurrent neural networks (RNNs) as internal representations results in long training time and unstable gradients. And because of its sequential n"
+  },
+  {
+   "id": "2112.14479v1",
+   "title": "Universal Transformer Hawkes Process with Adaptive Recursive Iteration",
+   "published": "2021-12-29",
+   "summary": "Asynchronous events sequences are widely distributed in the natural world and human activities, such as earthquakes records, users activities in social media and so on. How to distill the information from these seemingly disorganized data is a persistent topic that researchers focus on. The one of the most useful model is the point process model, a"
+  },
+  {
+   "id": "2405.07905v1",
+   "title": "PLUTO: Pathology-Universal Transformer",
+   "published": "2024-05-13",
+   "summary": "Pathology is the study of microscopic inspection of tissue, and a pathology diagnosis is often the medical gold standard to diagnose disease. Pathology images provide a unique challenge for computer-vision-based analysis: a single pathology Whole Slide Image (WSI) is gigapixel-sized and often contains hundreds of thousands to millions of objects of"
+  },
+  {
+   "id": "1807.03819v3",
+   "title": "Universal Transformers",
+   "published": "2018-07-10",
+   "summary": "Recurrent neural networks (RNNs) sequentially process data by updating their state with each new data point, and have long been the de facto choice for sequence modeling tasks. However, their inherently sequential computation makes them slow to train. Feed-forward and convolutional architectures have recently been shown to achieve superior results "
+  }
+ ],
+ "ppo": [
+  {
+   "id": "1707.06347v2",
+   "title": "Proximal Policy Optimization Algorithms",
+   "published": "2017-07-20",
+   "summary": "We propose a new family of policy gradient methods for reinforcement learning, which alternate between sampling data through interaction with the environment, and optimizing a \"surrogate\" objective function using stochastic gradient ascent. Whereas standard policy gradient methods perform one gradient update per data sample, we propose a novel obje"
+  },
+  {
+   "id": "2501.10673v1",
+   "title": "Hybrid-Quantum Neural Architecture Search for The Proximal Policy Optimization Algorithm",
+   "published": "2025-01-18",
+   "summary": "Recent studies in quantum machine learning advocated the use of hybrid models to assist with the limitations of the currently existing Noisy Intermediate Scale Quantum (NISQ) devices, but what was missing from most of them was the explanations and interpretations of the choices that were made to pick those exact architectures and the differentiatio"
+  },
+  {
+   "id": "2602.09726v1",
+   "title": "ExO-PPO: an Extended Off-policy Proximal Policy Optimization Algorithm",
+   "published": "2026-02-10",
+   "summary": "Deep reinforcement learning has been able to solve various tasks successfully, however, due to the construction of policy gradient and training dynamics, tuning deep reinforcement learning models remains challenging. As one of the most successful deep reinforcement-learning algorithm, the Proximal Policy Optimization algorithm (PPO) clips the polic"
+  },
+  {
+   "id": "2007.02352v1",
+   "title": "Mission schedule of agile satellites based on Proximal Policy Optimization Algorithm",
+   "published": "2020-07-05",
+   "summary": "Mission schedule of satellites is an important part of space operation nowadays, since the number and types of satellites in orbit are increasing tremendously and their corresponding tasks are also becoming more and more complicated. In this paper, a mission schedule model combined with Proximal Policy Optimization Algorithm(PPO) is proposed. Diffe"
+  },
+  {
+   "id": "2602.13265v1",
+   "title": "SIM-assisted Secure Mobile Communications via Enhanced Proximal Policy Optimization Algorithm",
+   "published": "2026-02-04",
+   "summary": "With the development of sixth-generation (6G) wireless communication networks, the security challenges are becoming increasingly prominent, especially for mobile users (MUs). As a promising solution, physical layer security (PLS) technology leverages the inherent characteristics of wireless channels to provide security assurance. Particularly, stac"
+  },
+  {
+   "id": "2210.07573v1",
+   "title": "Model-based Safe Deep Reinforcement Learning via a Constrained Proximal Policy Optimization Algorithm",
+   "published": "2022-10-14",
+   "summary": "During initial iterations of training in most Reinforcement Learning (RL) algorithms, agents perform a significant number of random exploratory steps. In the real world, this can limit the practicality of these algorithms as it can lead to potentially dangerous behavior. Hence safe exploration is a critical issue in applying RL algorithms in the re"
+  }
+ ],
+ "grpo": [
+  {
+   "id": "2510.08191v1",
+   "title": "Training-Free Group Relative Policy Optimization",
+   "published": "2025-10-09",
+   "summary": "Recent advances in Large Language Model (LLM) agents have demonstrated their promising general capabilities. However, their performance in specialized real-world domains often degrades due to challenges in effectively integrating external tools and specific prompting strategies. While methods like agentic reinforcement learning have been proposed t"
+  },
+  {
+   "id": "2509.01939v1",
+   "title": "Group Relative Policy Optimization for Speech Recognition",
+   "published": "2025-09-02",
+   "summary": "Speech Recognition has seen a dramatic shift towards adopting Large Language Models (LLMs). This shift is partly driven by good scalability properties demonstrated by LLMs, ability to leverage large amounts of labelled, unlabelled speech and text data, streaming capabilities with auto-regressive framework and multi-tasking with instruction followin"
+  },
+  {
+   "id": "2605.25511v2",
+   "title": "CRPO: Character-centric Group Relative Policy Optimization for Role-aware Reasoning in Role-playing Agents",
+   "published": "2026-05-25",
+   "summary": "Recent advancements in Reinforcement Learning (RL), particularly Group Relative Policy Optimization (GRPO), have significantly enhanced the reasoning capabilities of Large Language Models. However, applying these problem-centric optimization methods to role-playing agents often leads to a loss of character fidelity and style collapse, as they prior"
+  },
+  {
+   "id": "2602.05863v4",
+   "title": "Constrained Group Relative Policy Optimization",
+   "published": "2026-02-05",
+   "summary": "Group Relative Policy Optimization (GRPO) remains the dominant critic-free approach for fine-tuning LLMs and VLMs, but its compatibility with constrained policy optimization (e.g. for safety-critical domains) has not been carefully examined. In this work, we introduce Constrained GRPO, a Lagrangian-based extension of GRPO for constrained policy opt"
+  },
+  {
+   "id": "2611.05591v1",
+   "title": "C-GRPO: Conformal Group Relative Policy Optimization",
+   "published": "2026-11-03",
+   "summary": "Reasoning-oriented language model training increasingly relies on multiple on-policy rollouts, but standard Group Relative Policy Optimization (GRPO) uses a fixed group size, wasting compute on easy prompts and under-exploring hard ones. Existing adaptive-budget methods alleviate this inefficiency, yet their stopping rules are heuristic and do not "
+  },
+  {
+   "id": "2509.17105v1",
+   "title": "GRPOformer: Advancing Hyperparameter Optimization via Group Relative Policy Optimization",
+   "published": "2025-09-21",
+   "summary": "Hyperparameter optimization (HPO) plays a critical role in improving model performance. Transformer-based HPO methods have shown great potential; however, existing approaches rely heavily on large-scale historical optimization trajectories and lack effective reinforcement learning (RL) techniques, thereby limiting their efficiency and performance i"
+  }
+ ],
+ "stochastic_depth": [
+  {
+   "id": "1603.09382v3",
+   "title": "Deep Networks with Stochastic Depth",
+   "published": "2016-03-30",
+   "summary": "Very deep convolutional networks with hundreds of layers have led to significant reductions in error on competitive benchmarks. Although the unmatched expressiveness of the many layers can be highly desirable at test time, training very deep networks comes with its own set of challenges. The gradients can vanish, the forward flow often diminishes, "
+  }
+ ],
+ "scaling_laws": [
+  {
+   "id": "2203.15556v1",
+   "title": "Training Compute-Optimal Large Language Models",
+   "published": "2022-03-29",
+   "summary": "We investigate the optimal model size and number of tokens for training a transformer language model under a given compute budget. We find that current large language models are significantly undertrained, a consequence of the recent focus on scaling language models whilst keeping the amount of training data constant. By training over 400 language "
+  }
+ ],
+ "limit_order_book_deep": [
+  {
+   "id": "1601.01987v7",
+   "title": "Deep Learning for Limit Order Books",
+   "published": "2016-01-08",
+   "summary": "This paper develops a new neural network architecture for modeling spatial distributions (i.e., distributions on R^d) which is computationally efficient and specifically designed to take advantage of the spatial structure of limit order books. The new architecture yields a low-dimensional model of price movements deep into the limit order book, all"
+  },
+  {
+   "id": "1811.10041v1",
+   "title": "BDLOB: Bayesian Deep Convolutional Neural Networks for Limit Order Books",
+   "published": "2018-11-25",
+   "summary": "We showcase how dropout variational inference can be applied to a large-scale deep learning model that predicts price movements from limit order books (LOBs), the canonical data source representing trading and pricing movements. We demonstrate that uncertainty information derived from posterior predictive distributions can be utilised for position "
+  },
+  {
+   "id": "2110.05479v2",
+   "title": "Towards Robust Representation of Limit Orders Books for Deep Learning Models",
+   "published": "2021-10-10",
+   "summary": "The success of deep learning-based limit order book forecasting models is highly dependent on the quality and the robustness of the input data representation. A significant body of the quantitative finance literature focuses on utilising different deep learning architectures without taking into consideration the key assumptions these models make wi"
+  },
+  {
+   "id": "2403.09267v4",
+   "title": "Deep Limit Order Book Forecasting",
+   "published": "2024-03-14",
+   "summary": "We exploit cutting-edge deep learning methodologies to explore the predictability of high-frequency Limit Order Book mid-price changes for a heterogeneous set of stocks traded on the NASDAQ exchange. In so doing, we release `LOBFrame', an open-source code base to efficiently process large-scale Limit Order Book data and quantitatively assess state-"
+  },
+  {
+   "id": "1810.09965v1",
+   "title": "Using Deep Learning for price prediction by exploiting stationary limit order book features",
+   "published": "2018-10-23",
+   "summary": "The recent surge in Deep Learning (DL) research of the past decade has successfully provided solutions to many difficult problems. The field of quantitative analysis has been slowly adapting the new methods to its problems, but due to problems such as the non-stationary nature of financial data, significant challenges must be overcome before DL is "
+  },
+  {
+   "id": "2007.07319v3",
+   "title": "Deep Learning modeling of Limit Order Book: a comparative perspective",
+   "published": "2020-07-12",
+   "summary": "The present work addresses theoretical and practical questions in the domain of Deep Learning for High Frequency Trading. State-of-the-art models such as Random models, Logistic Regressions, LSTMs, LSTMs equipped with an Attention mask, CNN-LSTMs and MLPs are reviewed and compared on the same tasks, feature space and dataset, and then clustered acc"
+  }
+ ],
+ "crypto_perp_funding": [
+  {
+   "id": "2506.08573v1",
+   "title": "Designing funding rates for perpetual futures in cryptocurrency markets",
+   "published": "2025-06-10",
+   "summary": "In cryptocurrency markets, a key challenge for perpetual future issuers is maintaining alignment between the perpetual future price and target value. This study addresses this challenge by exploring the relationship between funding rates and perpetual future prices. Our results demonstrate that by appropriately designing funding rates, the perpetua"
+  },
+  {
+   "id": "2611.10586v1",
+   "title": "M3FT: Micro-Macro-Micro Reasoning for Multi-Agent Cryptocurrency Perpetual Futures Trading",
+   "published": "2026-11-07",
+   "summary": "Cryptocurrency perpetual futures form a large-scale online financial market in which automated agents manage interacting asset positions under changing conditions. Policies relying solely on micro-level numerical states may overlook cross-asset relationships and become vulnerable to regime shifts, while macro-level linguistic judgments alone cannot"
+  },
+  {
+   "id": "2212.06888v7",
+   "title": "Fundamentals of Perpetual Futures",
+   "published": "2022-12-13",
+   "summary": "Perpetual futures are the most popular cryptocurrency derivatives. Perpetuals offer leveraged exposure to their underlying without rollover or direct ownership. Unlike fixed-maturity futures, perpetuals are not guaranteed to converge to the spot price. To minimize the gap between perpetual and spot prices, long investors periodically pay shorts a f"
+  },
+  {
+   "id": "2512.22476v3",
+   "title": "AutoQuant: An Auditable Expert-System Framework for Execution-Constrained Auto-Tuning in Cryptocurrency Perpetual Futures",
+   "published": "2025-12-27",
+   "summary": "Backtests of cryptocurrency perpetual futures are sensitive to execution timing, funding alignment, trading costs, and reuse of evaluation windows during parameter search. In high-friction markets, attractive results may therefore reflect hidden implementation choices as much as signal quality. Using BTC/USDT, ETH/USDT, SOL/USDT, and AVAX/USDT perp"
+  },
+  {
+   "id": "2310.14973v2",
+   "title": "Reconciling Open Interest with Traded Volume in Perpetual Swaps",
+   "published": "2023-10-23",
+   "summary": "Perpetual swaps are derivative contracts that allow traders to speculate on, or hedge, the price movements of cryptocurrencies. Unlike futures contracts, perpetual swaps have no settlement or expiration in the traditional sense. The funding rate acts as the mechanism that tethers the perpetual swap to its underlying with the help of arbitrageurs. O"
+  },
+  {
+   "id": "2208.06472v1",
+   "title": "Perpetual Contract NFT as Collateral for DeFi Composability",
+   "published": "2022-08-09",
+   "summary": "Ethereum and its standardized token interface have formed decentralized finance (DeFi), an open financial system based on blockchain smart contracts. The DeFi ecosystem has become richer with the introduction of DeFi composability projects, such as Lido finance and Curve finance. DeFi composability denotes the concatenation of DeFi services in whic"
+  }
+ ],
+ "impact_kuckanov": [
+  {
+   "id": "1011.6402v3",
+   "title": "The Price Impact of Order Book Events",
+   "published": "2010-11-29",
+   "summary": "We study the price impact of order book events - limit orders, market orders and cancelations - using the NYSE TAQ data for 50 U.S. stocks. We show that, over short time intervals, price changes are mainly driven by the order flow imbalance, defined as the imbalance between supply and demand at the best bid and ask prices. Our study reveals a linea"
+  },
+  {
+   "id": "0904.0900v3",
+   "title": "The price impact of order book events: market orders, limit orders and cancellations",
+   "published": "2009-04-06",
+   "summary": "While the long-ranged correlation of market orders and their impact on prices has been relatively well studied in the literature, the corresponding studies of limit orders and cancellations are scarce. We provide here an empirical study of the cross-correlation between all these different events, and their respective impact on future price changes."
+  }
+ ]
+}

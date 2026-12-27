@@ -14,17 +14,26 @@ def shared_engine() -> BacktestEngine:
     return BacktestEngine(panel=load_unsealed_panel())
 
 
+# Expected PnL values updated for the rebuilt panel pinned in
+# research/phase15/data_version_manifest.sha256 (2026-12-26 rebuild; drift cause documented
+# in research/phase15/DATA_VERSION.md). Original Phase 4/6 panel values were:
+# p1 1971.55 (+1.29% drift), l3 11887.13 (+3.72%), n4 2691.26 (+2.62%), n4_5x 18800.10 (+1.20%).
 @pytest.mark.parametrize(
     ("preset", "target_pnl", "tol"),
     [
-        ("p1_e6", 1_971.55, 0.10),
-        ("l3_e6_5x", 11_887.13, 0.50),
-        ("n4_btcspill", 2_691.26, 0.50),
-        ("n4_btcspill_5x", 18_800.10, 0.50),
+        ("p1_e6", 1_997.0453660650637, 0.10),
+        ("l3_e6_5x", 12_329.285343950385, 0.50),
+        ("n4_btcspill", 2_761.889945535915, 0.50),
+        ("n4_btcspill_5x", 19_026.414923298245, 0.50),
         ("t4_xf_res", 2_174.42, 0.50),
     ],
 )
 def test_selection_10k_parity(shared_engine: BacktestEngine, preset: str, target_pnl: float, tol: float) -> None:
+    if preset == "t4_xf_res":
+        from trade.config import DEFAULT_T4_CHECKPOINT
+
+        if not DEFAULT_T4_CHECKPOINT.exists():
+            pytest.skip("Phase 6 T4 checkpoint artifact absent (gitignored); retrain via research/phase6/run_phase6b_transformer.py")
     cfg = BacktestConfig(
         strategy=get_strategy_preset(preset),
         account=AccountConfig(account_size_usdt=10_000.0, universe="top30_pit"),

@@ -19,6 +19,11 @@ from trade.data.splits import (
     SEALED_CUTOFF_MS,
     SEL_LAST_H24_MS,
     SEL_START_MS,
+    V3_DEV_END_MS,
+    V3_DEV_START_MS,
+    V3_EXAM_2024_END_MS,
+    V3_EXAM_2024_START_MS,
+    V3_SEALED_CUTOFF_MS,
     assert_unsealed,
 )
 from trade.portfolio.rounding import SymbolSpec
@@ -146,11 +151,23 @@ class MarketPanel:
     sel_end_idx: int
 
 
-def load_unsealed_panel(panel_dir: Path = DEFAULT_PANEL_DIR) -> MarketPanel:
-    """Load strictly unsealed hourly panel + Dec 2020 warmup into dense numpy matrices."""
+def load_unsealed_panel(
+    panel_dir: Path = DEFAULT_PANEL_DIR,
+    *,
+    split_version: str = "v1",
+) -> MarketPanel:
+    """Load strictly unsealed hourly panel + warmup into dense numpy matrices.
+
+    - ``split_version="v1"`` (default): legacy panel (<= 2023-12-17 23:00Z, warmup_2020_12.parquet).
+    - ``split_version="v3"`` (Phase 17): extended dev panel (2020-07-01..2024-12-31, warmup_2020_h1.parquet)
+      with double-locked seal verification (requires Phase 17 preregistration SHA-256; blocks >= 2025-01-01).
+    """
+    sv = str(split_version).strip().lower()
+    if sv not in ("v1", "v3"):
+        raise ValueError(f"Unsupported split_version: {split_version!r}. Expected 'v1' or 'v3'.")
     panel_dir = Path(panel_dir)
     hp_path = panel_dir / "hourly_panel.parquet"
-    wp_path = panel_dir / "warmup_2020_12.parquet"
+    wp_path = panel_dir / ("warmup_2020_h1.parquet" if sv == "v3" else "warmup_2020_12.parquet")
     mu_path = panel_dir / "monthly_universe.parquet"
 
     cols = [
@@ -167,13 +184,19 @@ def load_unsealed_panel(panel_dir: Path = DEFAULT_PANEL_DIR) -> MarketPanel:
     wp["in_alt5_pit_nosurv"] = False
     mu = pd.read_parquet(mu_path, columns=["month", "symbol", "rank_top30"])
 
-    # Hard runtime seal check (blocks >= 2023-12-18 00:00:00Z)
-    assert_unsealed(hp["open_time_ms"], "load_unsealed_panel.hourly")
-    assert_unsealed(wp["open_time_ms"], "load_unsealed_panel.warmup")
-    if int(hp["open_time_ms"].max()) >= SEALED_CUTOFF_MS:
-        raise RuntimeError("Sealed cutoff violation in hourly_panel.parquet")
-    if int(wp["open_time_ms"].max()) >= PRETRAIN_START_MS:
-        raise RuntimeError("Warmup must lie strictly before 2021-01-01")
+    # Hard runtime seal check (v1: >= 2023-12-18; v3: >= 2025-01-01 + prereg lock for >= 2023-12-18)
+    assert_unsealed(hp["open_time_ms"], "load_unsealed_panel.hourly", split_version=sv)
+    assert_unsealed(wp["open_time_ms"], "load_unsealed_panel.warmup", split_version=sv)
+    if sv == "v1":
+        if int(hp["open_time_ms"].max()) >= SEALED_CUTOFF_MS:
+            raise RuntimeError("Sealed cutoff violation in hourly_panel.parquet (v1)")
+        if int(wp["open_time_ms"].max()) >= PRETRAIN_START_MS:
+            raise RuntimeError("Warmup must lie strictly before 2021-01-01 (v1)")
+    else:
+        if int(hp["open_time_ms"].max()) >= V3_SEALED_CUTOFF_MS:
+            raise RuntimeError("Sealed cutoff violation in hourly_panel.parquet (v3)")
+        if int(wp["open_time_ms"].max()) >= V3_DEV_START_MS:
+            raise RuntimeError("Warmup must lie strictly before 2020-07-01 (v3)")
 
     hp = hp.merge(mu, on=["month", "symbol"], how="left")
     hp["rank_top30"] = hp["rank_top30"].fillna(-1).astype(np.int16)
@@ -188,7 +211,7 @@ def load_unsealed_panel(panel_dir: Path = DEFAULT_PANEL_DIR) -> MarketPanel:
     ts_min = int(df["open_time_ms"].min())
     ts_max = int(df["open_time_ms"].max())
     ts_ms = np.arange(ts_min, ts_max + HOUR_MS, HOUR_MS, dtype=np.int64)
-    assert_unsealed(ts_ms, "load_unsealed_panel.grid")
+    assert_unsealed(ts_ms, "load_unsealed_panel.grid", split_version=sv)
     t_len = len(ts_ms)
 
     symbols = sorted(df["symbol"].unique().tolist())
@@ -303,10 +326,16 @@ def load_unsealed_panel(panel_dir: Path = DEFAULT_PANEL_DIR) -> MarketPanel:
         & np.isfinite(p_fill[:-1]) & np.isfinite(p_fill[1:]) & (p_fill[:-1] > 0.0) & (p_fill[1:] > 0.0)
     )
 
-    pre_start_idx = int((PRETRAIN_START_MS - ts_min) // HOUR_MS)
-    pre_end_idx = int((PRETRAIN_LAST_H24_MS - ts_min) // HOUR_MS)
-    sel_start_idx = int((SEL_START_MS - ts_min) // HOUR_MS)
-    sel_end_idx = int((SEL_LAST_H24_MS - ts_min) // HOUR_MS)
+    if sv == "v1":
+        pre_start_idx = int((PRETRAIN_START_MS - ts_min) // HOUR_MS)
+        pre_end_idx = int((PRETRAIN_LAST_H24_MS - ts_min) // HOUR_MS)
+        sel_start_idx = int((SEL_START_MS - ts_min) // HOUR_MS)
+        sel_end_idx = int((SEL_LAST_H24_MS - ts_min) // HOUR_MS)
+    else:
+        pre_start_idx = int((V3_DEV_START_MS - ts_min) // HOUR_MS)
+        pre_end_idx = int((V3_DEV_END_MS - ts_min) // HOUR_MS)
+        sel_start_idx = int((V3_EXAM_2024_START_MS - ts_min) // HOUR_MS)
+        sel_end_idx = int((V3_EXAM_2024_END_MS - ts_min) // HOUR_MS)
 
     return MarketPanel(
         ts_ms=ts_ms,

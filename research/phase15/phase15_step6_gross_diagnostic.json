@@ -1,0 +1,10 @@
+{
+  "diagnostic": "BASIS_COST_SCALE=0 rerun of run_phase15_step6_basis.py (2026-12-27); net results restored afterwards from backup",
+  "pretrain_gross": {
+    "thr1.0": {"sharpe_ann": 12.823, "cum_return_pct": "+116.90%"},
+    "thr1.5": {"sharpe_ann": 11.913, "cum_return_pct": "+151.42%"},
+    "thr2.0": {"sharpe_ann": 8.808, "cum_return_pct": "+148.91%"}
+  },
+  "selection_gross_chosen_thr1.0": {"sharpe_ann": 11.684, "cum_return_pct": "+41.21%", "corr_with_k1v2_daily": 0.21246933415991837},
+  "interpretation": "Gross basis mean-reversion edge is strong, but locked daily-rebalance taker execution costs (~29bp/day implied) turn it deeply negative (net Sharpe -4.47, cum -42.78%). Cost accounting verified: spot 10bp + perp 5bp per side plus spreads on daily turnover. A hysteresis/maker execution redesign would be a new preregistered variant, out of Step 6 scope."
+}

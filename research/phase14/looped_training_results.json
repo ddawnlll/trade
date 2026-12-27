@@ -1,0 +1,388 @@
+{
+ "venue": "Modal L40S (workspace rippiten23), torch 2.5.1+cu124, src/trade mounted in container",
+ "pretrain": {
+  "gate_huber_lt": 0.362,
+  "seeds": {
+   "20261221": {
+    "best_val_huber": 0.34368345783408666,
+    "best_epoch": 18,
+    "epochs_ran": 24,
+    "peak_vram_mb": 8474.7,
+    "elapsed_s": 159.9,
+    "n_params": 9376390
+   },
+   "20261222": {
+    "best_val_huber": 0.3492349399837967,
+    "best_epoch": 25,
+    "epochs_ran": 25,
+    "peak_vram_mb": 8473.5,
+    "elapsed_s": 165.9,
+    "n_params": 9376390
+   },
+   "20261223": {
+    "best_val_huber": 0.3429292612359376,
+    "best_epoch": 20,
+    "epochs_ran": 25,
+    "peak_vram_mb": 8472.3,
+    "elapsed_s": 161.4,
+    "n_params": 9376390
+   }
+  },
+  "mean_best_val_huber": 0.3452826205054255,
+  "baseline_m9_m10_best_val_huber": 0.3619,
+  "relative_improvement_pct": -4.6
+ },
+ "sft": {
+  "anchor": "E6 daily signal (core feature 0); M8 checkpoint artifact absent in repo, deviation disclosed in report",
+  "gate_le": -0.0008,
+  "seeds": {
+   "20261221": {
+    "val0_llog": -0.0007404803764075041,
+    "best_val_llog": -0.0009328768937848508,
+    "best_epoch": 3,
+    "epochs_ran": 8,
+    "step0_err": 0.0,
+    "elapsed_s": 65.5
+   },
+   "20261222": {
+    "val0_llog": -0.0007404803764075041,
+    "best_val_llog": -0.0009135321015492082,
+    "best_epoch": 3,
+    "epochs_ran": 8,
+    "step0_err": 0.0,
+    "elapsed_s": 67.6
+   },
+   "20261223": {
+    "val0_llog": -0.0007404803764075041,
+    "best_val_llog": -0.0008310487028211355,
+    "best_epoch": 4,
+    "epochs_ran": 9,
+    "step0_err": 0.0,
+    "elapsed_s": 73.6
+   }
+  }
+ },
+ "rl_ppo": {
+  "seeds": {
+   "20261221": {
+    "val0_llog": -0.0009328768937848508,
+    "best_val_llog": -0.0009330195025540888,
+    "best_iter": 12
+   },
+   "20261222": {
+    "val0_llog": -0.0009135321015492082,
+    "best_val_llog": -0.0009135321015492082,
+    "best_iter": 0
+   },
+   "20261223": {
+    "val0_llog": -0.0008310487028211355,
+    "best_val_llog": -0.000847063260152936,
+    "best_iter": 6
+   }
+  },
+  "note": "PPO best-iter selected on internal-Val L_log incl iter0; gains ~0 (seed21 -1.4e-7, seed22 0, seed23 -1.6e-5)"
+ },
+ "assemble": {
+  "shape": [
+   1112,
+   133
+  ],
+  "finite_frac": 0.21755152269162115,
+  "rm_mean": 1.00095437209812,
+  "rm_min": 1.0000547965367634,
+  "rm_max": 1.001123050848643,
+  "n_params_mh": 9376390,
+  "n_params_rl": 9425796
+ },
+ "rl_histories_from_modal_logs": {
+  "20261221": [
+   {
+    "iter": 0,
+    "val_llog": -0.0009328768937848508
+   },
+   {
+    "iter": 1,
+    "loss": -0.00453982362523675,
+    "kl": 0.0061334529891610146,
+    "val_llog": -0.0008717947639524937
+   },
+   {
+    "iter": 2,
+    "loss": 0.002581425942480564,
+    "kl": 0.04737924039363861,
+    "val_llog": -0.0009027515770867467
+   },
+   {
+    "iter": 3,
+    "loss": 0.005501617211848497,
+    "kl": 0.002938230289146304,
+    "val_llog": -0.0008993421797640622
+   },
+   {
+    "iter": 4,
+    "loss": 0.003763785120099783,
+    "kl": 0.010624837130308151,
+    "val_llog": -0.0008456063224002719
+   },
+   {
+    "iter": 5,
+    "loss": -0.000970036257058382,
+    "kl": 0.025301076471805573,
+    "val_llog": -0.0007678289548493922
+   },
+   {
+    "iter": 6,
+    "loss": 0.009312726557254791,
+    "kl": 0.09672001004219055,
+    "val_llog": -0.0007506118854507804
+   },
+   {
+    "iter": 7,
+    "loss": 0.005593705922365189,
+    "kl": 0.0716947391629219,
+    "val_llog": -0.0007401130278594792
+   },
+   {
+    "iter": 8,
+    "loss": 0.0020058206282556057,
+    "kl": 0.04416649416089058,
+    "val_llog": -0.0007650910411030054
+   },
+   {
+    "iter": 9,
+    "loss": 0.002549482509493828,
+    "kl": 0.023555034771561623,
+    "val_llog": -0.0008201374439522624
+   },
+   {
+    "iter": 10,
+    "loss": -0.0004524755640886724,
+    "kl": 0.012266739271581173,
+    "val_llog": -0.0008835718035697937
+   },
+   {
+    "iter": 11,
+    "loss": 0.003416985971853137,
+    "kl": 0.006799330934882164,
+    "val_llog": -0.0009297857759520411
+   },
+   {
+    "iter": 12,
+    "loss": 0.0022739742416888475,
+    "kl": 0.02416311763226986,
+    "val_llog": -0.0009330195025540888
+   }
+  ],
+  "20261222": [
+   {
+    "iter": 0,
+    "val_llog": -0.0009135321015492082
+   },
+   {
+    "iter": 1,
+    "loss": -0.018855972215533257,
+    "kl": 0.013995165936648846,
+    "val_llog": -0.0008605541661381721
+   },
+   {
+    "iter": 2,
+    "loss": 0.002185220830142498,
+    "kl": 0.058933503925800323,
+    "val_llog": -0.0008396540069952607
+   },
+   {
+    "iter": 3,
+    "loss": 0.0005650882376357913,
+    "kl": 0.005004525184631348,
+    "val_llog": -0.0008466675062663853
+   },
+   {
+    "iter": 4,
+    "loss": 0.0024237860925495625,
+    "kl": 0.01352493092417717,
+    "val_llog": -0.0008537453832104802
+   },
+   {
+    "iter": 5,
+    "loss": 0.005570312030613422,
+    "kl": 0.07617129385471344,
+    "val_llog": -0.0008689687820151448
+   },
+   {
+    "iter": 6,
+    "loss": 0.002662437502294779,
+    "kl": 0.015131885185837746,
+    "val_llog": -0.0008714835857972503
+   },
+   {
+    "iter": 7,
+    "loss": 0.008638846687972546,
+    "kl": 0.07093122601509094,
+    "val_llog": -0.0008613001555204391
+   },
+   {
+    "iter": 8,
+    "loss": -0.007880064658820629,
+    "kl": 0.011503364890813828,
+    "val_llog": -0.000857505714520812
+   },
+   {
+    "iter": 9,
+    "loss": 0.0047918204218149185,
+    "kl": 0.061600908637046814,
+    "val_llog": -0.000864180619828403
+   },
+   {
+    "iter": 10,
+    "loss": 0.013591268099844456,
+    "kl": 0.18806442618370056,
+    "val_llog": -0.0008743996149860322
+   },
+   {
+    "iter": 11,
+    "loss": 0.01382565125823021,
+    "kl": 0.21446070075035095,
+    "val_llog": -0.0008773094741627574
+   },
+   {
+    "iter": 12,
+    "loss": 0.007396662142127752,
+    "kl": 0.13974414765834808,
+    "val_llog": -0.0008823329699225724
+   }
+  ],
+  "20261223": [
+   {
+    "iter": 0,
+    "val_llog": -0.0008310487028211355
+   },
+   {
+    "iter": 1,
+    "loss": 0.007507530506700277,
+    "kl": 0.002079846104606986,
+    "val_llog": -0.0007971306913532317
+   },
+   {
+    "iter": 2,
+    "loss": 0.002462402917444706,
+    "kl": 0.007605268154293299,
+    "val_llog": -0.0008049748139455914
+   },
+   {
+    "iter": 3,
+    "loss": 0.0030145656783133745,
+    "kl": 0.002197686582803726,
+    "val_llog": -0.0008262230549007654
+   },
+   {
+    "iter": 4,
+    "loss": 0.004633720964193344,
+    "kl": 0.0003693323233164847,
+    "val_llog": -0.0008424418629147112
+   },
+   {
+    "iter": 5,
+    "loss": 0.0027403670828789473,
+    "kl": 0.005709501449018717,
+    "val_llog": -0.0008460424724034965
+   },
+   {
+    "iter": 6,
+    "loss": 0.0022495933808386326,
+    "kl": 0.005050073843449354,
+    "val_llog": -0.000847063260152936
+   },
+   {
+    "iter": 7,
+    "loss": 0.006275557447224855,
+    "kl": 0.011056425049901009,
+    "val_llog": -0.0008468460873700678
+   },
+   {
+    "iter": 8,
+    "loss": 0.002616730984300375,
+    "kl": 0.009735222905874252,
+    "val_llog": -0.0008470125030726194
+   },
+   {
+    "iter": 9,
+    "loss": 0.0017076829681172967,
+    "kl": 0.010349791496992111,
+    "val_llog": -0.0008465247228741646
+   },
+   {
+    "iter": 10,
+    "loss": 0.0022636568173766136,
+    "kl": 0.006329035852104425,
+    "val_llog": -0.0008436912321485579
+   },
+   {
+    "iter": 11,
+    "loss": 0.004930474795401096,
+    "kl": 0.002184792421758175,
+    "val_llog": -0.0008379953214898705
+   },
+   {
+    "iter": 12,
+    "loss": 0.0031621535308659077,
+    "kl": 0.00023345564841292799,
+    "val_llog": -0.0008314711740240455
+   }
+  ]
+ },
+ "pretrain_gap_ratios": {
+  "20261221": {
+   "best_epoch": 18,
+   "train_loss_at_best_epoch_combined": 0.34271262179721484,
+   "val_huber_at_best_epoch": 0.34368345783408666,
+   "val_over_train_at_best": 1.0028327991883714,
+   "train_loss_final_combined": 0.3164465002941363,
+   "val_huber_final": 0.34572891113031406,
+   "val_over_train_final": 1.092535107226529,
+   "note": "train loss includes +0.25*aux SmoothL1 term; val is MH Huber only. M9 reference gap ~2.7x was train-MH vs val-MH at early epochs."
+  },
+  "20261222": {
+   "best_epoch": 25,
+   "train_loss_at_best_epoch_combined": 0.30230376305002155,
+   "val_huber_at_best_epoch": 0.3492349399837967,
+   "val_over_train_at_best": 1.155245096720842,
+   "train_loss_final_combined": 0.30230376305002155,
+   "val_huber_final": 0.3492349399837967,
+   "val_over_train_final": 1.155245096720842,
+   "note": "train loss includes +0.25*aux SmoothL1 term; val is MH Huber only. M9 reference gap ~2.7x was train-MH vs val-MH at early epochs."
+  },
+  "20261223": {
+   "best_epoch": 20,
+   "train_loss_at_best_epoch_combined": 0.31948133806387585,
+   "val_huber_at_best_epoch": 0.3429292612359376,
+   "val_over_train_at_best": 1.0733937178120045,
+   "train_loss_final_combined": 0.3017298493421439,
+   "val_huber_final": 0.3463590421226068,
+   "val_over_train_final": 1.1479110962265322,
+   "note": "train loss includes +0.25*aux SmoothL1 term; val is MH Huber only. M9 reference gap ~2.7x was train-MH vs val-MH at early epochs."
+  }
+ },
+ "wd_grid": {
+  "seed_20261221_wd0.01": {
+   "best_val_huber": 0.3440440611297366,
+   "best_epoch": 17,
+   "epochs_ran": 23,
+   "elapsed_s": 147.0,
+   "peak_vram_mb": 8475.4
+  },
+  "seed_20261221_wd0.03": {
+   "best_val_huber": 0.34368345783408666,
+   "best_epoch": 18,
+   "epochs_ran": 24
+  },
+  "note": "wd=0.01 re-run overwrote the Modal-volume pretrain checkpoint for seed20261221 AFTER signals were already generated/downloaded; signals_phase14.npz unaffected. Difference +0.00036 (wd0.03 nominally better)."
+ },
+ "modal_billing": {
+  "rate_l40s_usd_per_hour": 1.99,
+  "source": "modal billing rates (measured 2026-12-26)",
+  "today_2026_12_26_per_app_metered_sum_usd_approx": 0.48,
+  "crash_loop_app_ap-cGhqub0tdkBNX28WTtxwnv_cost_usd": 0.0,
+  "workspace_summary_billed_cost_usd": 0.0,
+  "note": "Per-app rows from `modal billing report --for today --show-resources`; workspace summary shows billed $0.00 after credits/free storage offsets."
+ }
+}

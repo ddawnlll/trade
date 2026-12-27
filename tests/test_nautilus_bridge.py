@@ -2,7 +2,12 @@
 
 from __future__ import annotations
 
+import importlib.util
+
 import pytest
+
+if importlib.util.find_spec("nautilus_trader") is None:
+    pytest.skip("nautilus_trader not installed in this environment (see Phase 15 DATA_VERSION.md)", allow_module_level=True)
 
 from trade.config import AccountConfig, BacktestConfig, get_strategy_preset
 from trade.data.panel import load_unsealed_panel

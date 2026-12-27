@@ -87,17 +87,17 @@ def test_rt_src_09_paper_idempotency_and_funding(tmp_path: Path) -> None:
         }),
         encoding="utf-8",
     )
-    ev1 = eng.step(dry_run=False, now_ms=ref_ms)
+    ev1 = eng.step(dry_run=False, now_ms=ref_ms, allow_historical=True)
     assert ev1["idempotent_skip"] is False
     assert abs(ev1["funding_income_usdt"] - (-0.10)) < 1e-6
 
     # Re-running at same timestamp must idempotently skip
-    ev2 = eng.step(dry_run=False, now_ms=ref_ms)
+    ev2 = eng.step(dry_run=False, now_ms=ref_ms, allow_historical=True)
     assert ev2["idempotent_skip"] is True
     assert ev2["orders"] == []
 
     # Re-running 10 seconds later on the exact same closed 1h bar must also skip when live
-    ev3 = eng.step(dry_run=False, now_ms=ref_ms + 10_000)
+    ev3 = eng.step(dry_run=False, now_ms=ref_ms + 10_000, allow_historical=True)
     assert ev3["idempotent_skip"] is True
 
 
@@ -165,6 +165,13 @@ def test_rt_src_14_ns_timestamps_in_splits() -> None:
 
 
 def test_rt_src_15_transformer_cache_key_shape_tuple() -> None:
+    from trade.config import DEFAULT_T4_CHECKPOINT
+
+    if not DEFAULT_T4_CHECKPOINT.exists():
+        pytest.skip(
+            "Phase 6 T4 checkpoint artifact absent in this checkout (gitignored); "
+            "retrain via research/phase6/run_phase6b_transformer.py (see research/phase15/DATA_VERSION.md)"
+        )
     sig = T4ResidualSignal()
     assert sig._feat_cache_key is None
     # Verify shape/boundary key prevents id(panel) aliasing bugs

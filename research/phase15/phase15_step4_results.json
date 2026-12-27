@@ -1,0 +1,45 @@
+{
+ "pretrain_screen": {
+  "BASE": {
+   "net_pnl_usdt": 10036.809873368231,
+   "monthly_comp_return_pct": 3.321435999349398,
+   "ann_log_growth": 0.39209616845069223,
+   "net_sharpe": 1.7564033734901696,
+   "max_drawdown_pct": 18.658709934738326,
+   "p_dd30_12m": 0.0155,
+   "turnover_rt_per_yr": 22.180125746030235
+  },
+  "A1_thr_p50": {
+   "net_pnl_usdt": 12259.489767374314,
+   "monthly_comp_return_pct": 3.8337131112710754,
+   "ann_log_growth": 0.45144625364462315,
+   "net_sharpe": 1.987360061403933,
+   "max_drawdown_pct": 21.700685820245468,
+   "p_dd30_12m": 0.0236,
+   "turnover_rt_per_yr": 22.744535987429874
+  },
+  "A2_thr_p75": {
+   "net_pnl_usdt": 12728.871190209484,
+   "monthly_comp_return_pct": 3.9356328332405655,
+   "ann_log_growth": 0.46321927777553806,
+   "net_sharpe": 2.05267361019893,
+   "max_drawdown_pct": 18.627764475205165,
+   "p_dd30_12m": 0.0185,
+   "turnover_rt_per_yr": 22.704418009147666
+  }
+ },
+ "chosen": "A2_thr_p75",
+ "selection": {
+  "A2_thr_p75": {
+   "net_pnl_usdt": 6379.597179193388,
+   "monthly_comp_return_pct": 3.544094809314169,
+   "ann_log_growth": 0.41792847353266505,
+   "net_sharpe": 1.7726803683779042,
+   "max_drawdown_pct": 14.463746461957804,
+   "p_dd30_12m": 0.0059,
+   "turnover_rt_per_yr": 34.669000116560724
+  }
+ },
+ "step3_v2_selection_ann_log_growth": 0.41560783979341626,
+ "step4_done_criteria": true
+}

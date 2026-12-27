@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.trade.phase16.paper</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/shizuka208/src/trade/.venv/bin/python</string>
+        <string>/Users/shizuka208/src/trade/research/phase16/run_paper_daily.py</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/Users/shizuka208/src/trade</string>
+    <key>StartCalendarInterval</key>
+    <dict>
+        <!-- 01:05 UTC = 04:05 Europe/Istanbul (UTC+3, no DST) -->
+        <key>Hour</key>
+        <integer>4</integer>
+        <key>Minute</key>
+        <integer>5</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/Users/shizuka208/src/trade/data/paper/launchd_stdout.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/shizuka208/src/trade/data/paper/launchd_stderr.log</string>
+    <key>RunAtLoad</key>
+    <false/>
+</dict>
+</plist>

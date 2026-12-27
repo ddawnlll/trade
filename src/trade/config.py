@@ -23,6 +23,9 @@ DEFAULT_PHASE8_SIGNALS: Path = REPO_ROOT / "research" / "phase8" / "checkpoints"
 DEFAULT_PHASE9_SIGNALS: Path = REPO_ROOT / "research" / "phase9" / "checkpoints" / "signals_phase9.npz"
 DEFAULT_PHASE11_SIGNALS: Path = REPO_ROOT / "research" / "phase11" / "checkpoints" / "signals_phase11.npz"
 DEFAULT_PHASE12_SIGNALS: Path = REPO_ROOT / "research" / "phase12" / "checkpoints" / "signals_phase12.npz"
+DEFAULT_PHASE13_GATE_LOGREG: Path = REPO_ROOT / "research" / "phase13" / "checkpoints" / "gate_logreg.npz"
+DEFAULT_PHASE13_GATE_HGB: Path = REPO_ROOT / "research" / "phase13" / "checkpoints" / "gate_hgb.npz"
+DEFAULT_PHASE14_SIGNALS: Path = REPO_ROOT / "research" / "phase14" / "checkpoints" / "signals_phase14.npz"
 
 UniverseName = Literal["top30_pit", "alt5_pit_nosurv"]
 SliceName = Literal["pretrain", "selection"]
@@ -41,11 +44,13 @@ class StrategyConfig:
         "c1_carry72", "c2_carry168", "c3_ortho_n4_carry", "c4_ortho_m10b_carry",
         "h1_house_rule", "h2_house_lgbm", "h3_house_sft", "h4_house_ppo",
         "k1_c3_house_static", "k2_c3_intervals_ppo", "k3_c3_full_ppo", "k4_c3_full_ppo_nocppi",
+        "meta13_logreg", "meta13_hgb", "looped10m_sft", "looped10m_rl", "k1v2_adaptive_carry",
     ]
     sigma_target: float = 0.12
     g_max: float = 1.0
     lambda_cov: float = 0.10
     kappa_b: float = 4.0
+    exec_slice_frac: float = 1.0  # fraction of a non-forced rebalance delta executed per day (Phase 15 Step 3)
     sigma_ann_floor: float = 0.10
     checkpoint_path: Path | None = None
     scaler_path: Path | None = None
@@ -61,6 +66,8 @@ class StrategyConfig:
             raise ValueError(f"lambda_cov must be in [0, 1], got {self.lambda_cov}")
         if self.kappa_b < 0.0:
             raise ValueError(f"kappa_b must be >= 0, got {self.kappa_b}")
+        if not (0.0 < self.exec_slice_frac <= 1.0):
+            raise ValueError(f"exec_slice_frac must be in (0, 1], got {self.exec_slice_frac}")
 
 
 @dataclass(frozen=True)
@@ -110,6 +117,8 @@ class CostConfig:
     k_vol_slip: float = 0.05   # vol-scaled slippage coefficient
     cost_mult: float = 1.0     # 1.0 = taker_1x, 2.0 = taker_2x, etc.
     fixed_monthly_usdt: float = 0.0
+    size_slip_coef: float = 0.0       # order-size slippage coefficient (0 disables; Phase 15 Step 3)
+    size_slip_ref_usdt: float = 100_000.0  # reference notional for size-dependent slip scaling
 
     def __post_init__(self) -> None:
         if self.taker_fee < 0.0 or self.maker_fee < 0.0:
@@ -118,6 +127,10 @@ class CostConfig:
             raise ValueError("cost_mult must be > 0")
         if self.fixed_monthly_usdt < 0.0:
             raise ValueError("fixed_monthly_usdt must be >= 0")
+        if self.size_slip_coef < 0.0:
+            raise ValueError("size_slip_coef must be >= 0")
+        if self.size_slip_ref_usdt <= 0.0:
+            raise ValueError("size_slip_ref_usdt must be > 0")
 
 
 @dataclass(frozen=True)
@@ -515,6 +528,16 @@ _PRESETS: dict[str, StrategyConfig] = {
     "k4_c3_full_ppo_nocppi_2x": StrategyConfig(name="k4_c3_full_ppo_nocppi_2x", signal_family="k4_c3_full_ppo_nocppi", sigma_target=0.24, g_max=2.0, checkpoint_path=DEFAULT_PHASE12_SIGNALS, stop_config=StopConfig(sl_atr_mult=10.0, breakeven_r=99.0, trail_atr_mult=99.0, cooldown_h=24, cppi_dd_start=0.0, cppi_dd_limit=0.99, cppi_floor=1.0, net_cap=1.5), description="2x Phase 12 full C3 + H4_house_ppo hybrid without external CPPI."),
     "k4_c3_full_ppo_nocppi_5x": StrategyConfig(name="k4_c3_full_ppo_nocppi_5x", signal_family="k4_c3_full_ppo_nocppi", sigma_target=0.60, g_max=5.0, checkpoint_path=DEFAULT_PHASE12_SIGNALS, stop_config=StopConfig(sl_atr_mult=10.0, breakeven_r=99.0, trail_atr_mult=99.0, cooldown_h=24, cppi_dd_start=0.0, cppi_dd_limit=0.99, cppi_floor=1.0, net_cap=2.2), description="5x Phase 12 full C3 + H4_house_ppo hybrid without external CPPI."),
     "k4_c3_full_ppo_nocppi_7x": StrategyConfig(name="k4_c3_full_ppo_nocppi_7x", signal_family="k4_c3_full_ppo_nocppi", sigma_target=0.84, g_max=7.0, checkpoint_path=DEFAULT_PHASE12_SIGNALS, stop_config=StopConfig(sl_atr_mult=10.0, breakeven_r=99.0, trail_atr_mult=99.0, cooldown_h=24, cppi_dd_start=0.0, cppi_dd_limit=0.99, cppi_floor=1.0, net_cap=2.2), description="7x Phase 12 full C3 + H4_house_ppo hybrid without external CPPI."),
+    "meta13_logreg": StrategyConfig(name="meta13_logreg", signal_family="meta13_logreg", sigma_target=0.12, g_max=1.0, checkpoint_path=DEFAULT_PHASE13_GATE_LOGREG, stop_config=StopConfig(sl_atr_mult=10.0, breakeven_r=99.0, trail_atr_mult=99.0, cooldown_h=24, cppi_dd_start=0.08, cppi_dd_limit=0.35, cppi_floor=0.35, net_cap=1.0), description="1x Phase 13 K1 gated by logistic meta-model (episode win-prob abstention)."),
+    "meta13_logreg_2x": StrategyConfig(name="meta13_logreg_2x", signal_family="meta13_logreg", sigma_target=0.24, g_max=2.0, checkpoint_path=DEFAULT_PHASE13_GATE_LOGREG, stop_config=StopConfig(sl_atr_mult=10.0, breakeven_r=99.0, trail_atr_mult=99.0, cooldown_h=24, cppi_dd_start=0.08, cppi_dd_limit=0.35, cppi_floor=0.35, net_cap=1.5), description="2x Phase 13 K1 gated by logistic meta-model."),
+    "meta13_hgb": StrategyConfig(name="meta13_hgb", signal_family="meta13_hgb", sigma_target=0.12, g_max=1.0, checkpoint_path=DEFAULT_PHASE13_GATE_HGB, stop_config=StopConfig(sl_atr_mult=10.0, breakeven_r=99.0, trail_atr_mult=99.0, cooldown_h=24, cppi_dd_start=0.08, cppi_dd_limit=0.35, cppi_floor=0.35, net_cap=1.0), description="1x Phase 13 K1 gated by HistGBM meta-model (episode win-prob abstention)."),
+    "meta13_hgb_2x": StrategyConfig(name="meta13_hgb_2x", signal_family="meta13_hgb", sigma_target=0.24, g_max=2.0, checkpoint_path=DEFAULT_PHASE13_GATE_HGB, stop_config=StopConfig(sl_atr_mult=10.0, breakeven_r=99.0, trail_atr_mult=99.0, cooldown_h=24, cppi_dd_start=0.08, cppi_dd_limit=0.35, cppi_floor=0.35, net_cap=1.5), description="2x Phase 13 K1 gated by HistGBM meta-model."),
+    "looped10m_sft": StrategyConfig(name="looped10m_sft", signal_family="looped10m_sft", sigma_target=0.12, g_max=1.0, checkpoint_path=DEFAULT_PHASE14_SIGNALS, description="1x Phase 14 ~9.4M-param looped cross-asset Transformer SFT (Modal L40S)."),
+    "looped10m_sft_2x": StrategyConfig(name="looped10m_sft_2x", signal_family="looped10m_sft", sigma_target=0.24, g_max=2.0, checkpoint_path=DEFAULT_PHASE14_SIGNALS, description="2x Phase 14 ~9.4M-param looped cross-asset Transformer SFT."),
+    "looped10m_rl": StrategyConfig(name="looped10m_rl", signal_family="looped10m_rl", sigma_target=0.12, g_max=1.0, checkpoint_path=DEFAULT_PHASE14_SIGNALS, description="1x Phase 14 ~9.4M-param looped Transformer PPO post-trained (pretrain gate dependent)."),
+    "looped10m_rl_2x": StrategyConfig(name="looped10m_rl_2x", signal_family="looped10m_rl", sigma_target=0.24, g_max=2.0, checkpoint_path=DEFAULT_PHASE14_SIGNALS, description="2x Phase 14 ~9.4M-param looped Transformer PPO post-trained."),
+    "k1v2_band_slice_2x": StrategyConfig(name="k1v2_band_slice_2x", signal_family="k1_c3_house_static", sigma_target=0.24, g_max=2.0, kappa_b=12.0, exec_slice_frac=0.5, stop_config=StopConfig(sl_atr_mult=10.0, breakeven_r=99.0, trail_atr_mult=99.0, cooldown_h=24, cppi_dd_start=0.0, cppi_dd_limit=0.99, cppi_floor=1.0, net_cap=1.5), description="2x Phase 15 Step3 chosen: K1 signal, CPPI off, kappa_b=12 wide band, 50% sliced non-forced rebalances."),
+    "k1v2_adaptive_carry_2x": StrategyConfig(name="k1v2_adaptive_carry_2x", signal_family="k1v2_adaptive_carry", sigma_target=0.24, g_max=2.0, kappa_b=12.0, exec_slice_frac=0.5, stop_config=StopConfig(sl_atr_mult=10.0, breakeven_r=99.0, trail_atr_mult=99.0, cooldown_h=24, cppi_dd_start=0.0, cppi_dd_limit=0.99, cppi_floor=1.0, net_cap=1.5), description="2x Phase 15 Step4 chosen: funding-adaptive carry weight (thr p75=0.000957/day, boost 0.75) on Step3 V2 execution."),
 }
 
 

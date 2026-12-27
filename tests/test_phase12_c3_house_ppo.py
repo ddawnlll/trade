@@ -37,7 +37,8 @@ def test_deadband_cppi_monotonicity() -> None:
 
 
 def test_paper_rejects_phase12_presets() -> None:
-    for pname in ("k1_c3_house_static", "k2_c3_intervals_ppo", "k3_c3_full_ppo", "k4_c3_full_ppo_nocppi"):
+    # Phase 16 adds live paper support for static k1_c3_house_static; RL presets remain rejected.
+    for pname in ("k2_c3_intervals_ppo", "k3_c3_full_ppo", "k4_c3_full_ppo_nocppi"):
         with pytest.raises(NotImplementedError):
             PaperTradingEngine(get_strategy_preset(pname), AccountConfig(100.0, "alt5_pit_nosurv"))
 

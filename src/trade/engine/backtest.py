@@ -13,7 +13,7 @@ from trade.data.panel import MarketPanel, load_unsealed_panel
 from trade.engine.metrics import compute_performance_summary
 from trade.portfolio.covariance import estimate_shrunk_covariance_ann
 from trade.portfolio.rounding import round_portfolio_gmax
-from trade.portfolio.sizing import compute_no_trade_buffer, vol_norm_weights
+from trade.portfolio.sizing import apply_exec_slice, compute_no_trade_buffer, vol_norm_weights
 from trade.risk.breaker import DailyLossBreaker
 from trade.risk.costs import compute_exit_cost_components
 from trade.risk.margin import check_cross_margin_liquidation, symbol_mmr
@@ -24,10 +24,11 @@ from trade.risk.stops import (
 )
 from trade.signals.base import SignalModel
 from trade.signals.c3_house_ppo import C3HouseNPZSignal
-from trade.signals.carry_ortho import CrossSectionalCarrySignal, OrthogonalTrendCarrySignal
+from trade.signals.carry_ortho import AdaptiveCarryTrendSignal, CrossSectionalCarrySignal, OrthogonalTrendCarrySignal
 from trade.signals.daily_mtf import DailyMTFSignal
 from trade.signals.e6_tsmom import E6TSMOMSignal
 from trade.signals.house_rl_transformer import HouseNPZSignal, HouseRuleSignal
+from trade.signals.meta_gate import MetaGatedSignal
 from trade.signals.meta_linear import M5LinearSignal
 from trade.signals.n4_btcspill import N4BTCSpilloverSignal, S1E6BTCBlendSignal
 from trade.signals.transformer import T4ResidualSignal
@@ -83,6 +84,20 @@ def build_signal_model(cfg: StrategyConfig) -> SignalModel:
         tier = "1x" if cfg.g_max <= 1.05 else ("2x" if cfg.g_max <= 2.05 else ("5x" if cfg.g_max <= 5.05 else "7x"))
         prefix = {"k2_c3_intervals_ppo": "K2", "k3_c3_full_ppo": "K3", "k4_c3_full_ppo_nocppi": "K4"}[fam]
         return C3HouseNPZSignal(name=cfg.name, npz_path=str(cfg.checkpoint_path), tier=tier, prefix=prefix)
+    if fam == "k1v2_adaptive_carry":
+        return AdaptiveCarryTrendSignal(
+            N4BTCSpilloverSignal(), CrossSectionalCarrySignal(window_h=168),
+            fund_threshold_daily=0.000957, base_w_carry=0.50, boosted_w_carry=0.75, name=cfg.name,
+        )
+    if fam in ("meta13_logreg", "meta13_hgb"):
+        assert cfg.checkpoint_path is not None
+        base_k1 = OrthogonalTrendCarrySignal(N4BTCSpilloverSignal(), CrossSectionalCarrySignal(window_h=168), name=cfg.name)
+        return MetaGatedSignal(base_k1, npz_path=cfg.checkpoint_path, prob_key="prob", name=cfg.name)
+    if fam in ("looped10m_sft", "looped10m_rl"):
+        assert cfg.checkpoint_path is not None
+        sig_key = "sig_L10a_sft" if fam == "looped10m_sft" else "sig_L10b_rl"
+        rm_key = None if fam == "looped10m_sft" else "rm_L10b_rl"
+        return DailyMTFSignal(name=fam, npz_path=str(cfg.checkpoint_path), npz_key=sig_key, rm_key=rm_key)
     if fam == "t4_xf_res":
         assert cfg.checkpoint_path is not None and cfg.scaler_path is not None
         return T4ResidualSignal(checkpoint_path=cfg.checkpoint_path, scaler_path=cfg.scaler_path)
@@ -121,6 +136,14 @@ class BacktestEngine:
         *,
         record_fills: bool = False,
         atr_arr: np.ndarray | None = None,
+        start_idx_override: int | None = None,
+        end_idx_override: int | None = None,
+        vol_scale_30d: bool = False,
+        vol_scale_target: float = 0.24,
+        vol_scale_floor: float = 0.50,
+        vol_scale_cap: float = 1.00,
+        exclude_symbols: tuple[str, ...] | None = None,
+        record_sym_pnl: bool = False,
     ) -> BacktestResult:
         panel = self._get_panel(cfg)
         sig_model = signal_model if signal_model is not None else build_signal_model(cfg.strategy)
@@ -135,13 +158,25 @@ class BacktestEngine:
         is_top30 = cfg.account.universe == "top30_pit"
         univ_mask_all = panel.in_top30 if is_top30 else panel.in_alt5
         can_hold_all = panel.can_hold_next_top30 if is_top30 else panel.can_hold_next_alt5
+        if exclude_symbols:
+            excl_set = set(exclude_symbols)
+            excl_idxs = [panel.sym_to_idx[s] for s in excl_set if s in panel.sym_to_idx]
+            if excl_idxs:
+                univ_mask_all = univ_mask_all.copy()
+                can_hold_all = can_hold_all.copy()
+                univ_mask_all[:, excl_idxs] = False
+                can_hold_all[:, excl_idxs] = False
 
-        if cfg.slice_name == "pretrain":
+        if start_idx_override is not None and end_idx_override is not None:
+            s_idx, e_idx = int(start_idx_override), int(end_idx_override)
+        elif cfg.slice_name == "pretrain":
             s_idx, e_idx = panel.pretrain_start_idx, panel.pretrain_end_idx
         elif cfg.slice_name == "selection":
             s_idx, e_idx = panel.sel_start_idx, panel.sel_end_idx
         else:
             raise ValueError(f"Unsupported slice_name: {cfg.slice_name!r}")
+
+        sym_pnl_arr = np.zeros(len(panel.symbols), dtype=np.float64) if record_sym_pnl else None
 
         t_steps = e_idx - s_idx + 1
         n_sym = len(panel.symbols)
@@ -207,6 +242,9 @@ class BacktestEngine:
         g_max = float(cfg.strategy.g_max)
         lam_cov = float(cfg.strategy.lambda_cov)
         kappa_b = float(cfg.strategy.kappa_b)
+        exec_slice_frac = float(cfg.strategy.exec_slice_frac)
+        size_coef = float(cfg.cost.size_slip_coef)
+        size_ref = float(cfg.cost.size_slip_ref_usdt)
 
         def _liquidate_all(t_bar: int, mark_px: np.ndarray, eq_adv: float, eq_before: float) -> None:
             nonlocal equity, ruin, liquidations, tot_price_pnl, tot_slp, tot_traded_not, tot_abs_dw, n_trades, bankruptcy_shortfall
@@ -305,13 +343,16 @@ class BacktestEngine:
                             bs = float(panel.tier_base_slip_bps[t, g]) if math.isfinite(panel.tier_base_slip_bps[t, g]) else float(last_bs_bps[g])
                             s7 = float(panel.sigma_720[t, g]) if math.isfinite(panel.sigma_720[t, g]) else float(last_sig720[g])
                             _, ff, sf, slf = compute_exit_cost_components(
-                                hs, bs, s7, cost_m, stressed_stop=hit_sl, taker_fee=taker_fee, k_vol_slip=k_vol
+                                hs, bs, s7, cost_m, stressed_stop=hit_sl, taker_fee=taker_fee, k_vol_slip=k_vol,
+                                notional_usdt=not_st, size_coef=size_coef, size_ref_usdt=size_ref,
                             )
                             bar_pre_price_pnl += dp_st
                             bar_pre_funding_drag += fd_st
                             bar_pre_fee += not_st * ff
                             bar_pre_spr += not_st * sf
                             bar_pre_slp += not_st * slf
+                            if sym_pnl_arr is not None:
+                                sym_pnl_arr[g] += dp_st - fd_st - not_st * (ff + sf + slf)
                             tot_traded_not += not_st
                             if eq_before > 0.0:
                                 tot_abs_dw += not_st / eq_before
@@ -363,13 +404,19 @@ class BacktestEngine:
                     if not (math.isfinite(px_now) and px_now > 0.0):
                         px_now = float(last_fill_px[g])
                     if math.isfinite(last_fill_px[g]) and last_fill_px[g] > 0.0:
-                        bar_price_pnl += qty_exec[g] * (px_now - last_fill_px[g])
+                        _dp_mtm = qty_exec[g] * (px_now - last_fill_px[g])
+                        bar_price_pnl += _dp_mtm
+                        if sym_pnl_arr is not None:
+                            sym_pnl_arr[g] += _dp_mtm
                     if panel.funding_settles[t, g]:
                         fr = float(panel.funding_event_rate[t, g])
                         mc = float(panel.mark_close[t, g])
                         ref = mc if (math.isfinite(mc) and mc > 0.0) else px_now
                         if math.isfinite(fr) and math.isfinite(ref) and ref > 0.0:
-                            bar_funding_drag += qty_exec[g] * ref * fr
+                            _fd_mtm = qty_exec[g] * ref * fr
+                            bar_funding_drag += _fd_mtm
+                            if sym_pnl_arr is not None:
+                                sym_pnl_arr[g] -= _fd_mtm
 
             equity = eq_before + bar_price_pnl - bar_funding_drag - (bar_pre_fee + bar_pre_spr + bar_pre_slp)
             tot_price_pnl += bar_price_pnl
@@ -411,7 +458,8 @@ class BacktestEngine:
                 bs = float(panel.tier_base_slip_bps[t, g]) if math.isfinite(panel.tier_base_slip_bps[t, g]) else float(last_bs_bps[g])
                 s7 = float(panel.sigma_720[t, g]) if math.isfinite(panel.sigma_720[t, g]) else float(last_sig720[g])
                 _, ff, sf, slf = compute_exit_cost_components(
-                    hs, bs, s7, cost_m, stressed_stop=stressed, taker_fee=taker_fee, k_vol_slip=k_vol
+                    hs, bs, s7, cost_m, stressed_stop=stressed, taker_fee=taker_fee, k_vol_slip=k_vol,
+                    notional_usdt=notional, size_coef=size_coef, size_ref_usdt=size_ref,
                 )
                 bar_fee += notional * ff
                 bar_spr += notional * sf
@@ -509,7 +557,14 @@ class BacktestEngine:
                             bm_sum += bm_eff
                             sl_sum += sl_eff
                             cppi_cnt += 1
-                        sigma_tgt_eff = sigma_tgt * rm_eff * cppi_m
+                        vol_m = 1.0
+                        if vol_scale_30d and step_i >= 720:
+                            _rv_win = hourly_net_r[step_i - 720 : step_i]
+                            _rv_std = float(np.std(_rv_win, ddof=1))
+                            if math.isfinite(_rv_std) and _rv_std > 1e-12:
+                                _rv_ann = _rv_std * math.sqrt(8760.0)
+                                vol_m = float(np.clip(vol_scale_target / _rv_ann, vol_scale_floor, vol_scale_cap))
+                        sigma_tgt_eff = sigma_tgt * rm_eff * cppi_m * vol_m
                         w_tgt = vol_norm_weights(sig_vec, sig_out.sigma_ann, cov_ann, sigma_tgt_eff, g_max)
                         if stop_cfg is not None and stop_cfg.net_cap is not None:
                             w_tgt = enforce_net_beta_cap(w_tgt, stop_cfg.net_cap * cppi_m, g_max)
@@ -523,8 +578,11 @@ class BacktestEngine:
                                     stressed_stop=False,
                                     taker_fee=taker_fee,
                                     k_vol_slip=k_vol,
+                                    notional_usdt=float(abs(w_tgt[loc_i]) * equity),
+                                    size_coef=size_coef,
+                                    size_ref_usdt=size_ref,
                                 )[0]
-                                for g in e_idxs
+                                for loc_i, g in enumerate(e_idxs)
                             ],
                             dtype=np.float64,
                         )
@@ -535,6 +593,11 @@ class BacktestEngine:
                             | (w_tgt == 0.0)
                             | ((w_tgt * w_prev < 0.0) & (np.abs(w_tgt) > delta))
                         )
+                        if exec_slice_frac < 1.0:
+                            # Phase 15 Step 3: slice non-forced rebalance deltas over days;
+                            # forced exits (target 0) and sign flips execute in full today.
+                            forced_mask = (w_tgt == 0.0) | (w_tgt * w_prev < 0.0)
+                            w_tgt = apply_exec_slice(w_prev, w_tgt, exec_slice_frac, exec_mask & ~forced_mask)
                         for loc_i, g_i in enumerate(e_idxs):
                             g = int(g_i)
                             tgt_w_full[g] = w_tgt[loc_i]
@@ -610,10 +673,15 @@ class BacktestEngine:
                                 stressed_stop=False,
                                 taker_fee=taker_fee,
                                 k_vol_slip=k_vol,
+                                notional_usdt=trd_not,
+                                size_coef=size_coef,
+                                size_ref_usdt=size_ref,
                             )
                             bar_fee += trd_not * ff
                             bar_spr += trd_not * sf
                             bar_slp += trd_not * slf
+                            if sym_pnl_arr is not None:
+                                sym_pnl_arr[g] -= trd_not * (ff + sf + slf)
                             tot_traded_not += trd_not
                             if equity > 0.0:
                                 tot_abs_dw += trd_not / equity
@@ -710,6 +778,12 @@ class BacktestEngine:
             metrics["avg_band_mult"] = float(bm_sum / cppi_cnt) if cppi_cnt > 0 else 1.0
             metrics["avg_sl_atr_mult"] = float(sl_sum / cppi_cnt) if cppi_cnt > 0 else float(stop_cfg.sl_atr_mult)
             metrics["max_abs_net_hourly"] = float(max_abs_net_hourly)
+        if sym_pnl_arr is not None:
+            metrics["symbol_pnl_usdt"] = {
+                panel.symbols[i]: float(sym_pnl_arr[i])
+                for i in range(n_sym)
+                if abs(float(sym_pnl_arr[i])) > 1e-9
+            }
         return BacktestResult(
             strategy_name=cfg.strategy.name,
             slice_name=cfg.slice_name,

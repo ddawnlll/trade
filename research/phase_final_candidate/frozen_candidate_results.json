@@ -1,0 +1,102 @@
+{
+ "variants": {
+  "c3_ortho_n4_carry": {
+   "net_pnl_usdt": 3032.448756126558,
+   "monthly_comp_return_pct": 1.8869208431862017,
+   "ann_log_growth": 0.22432071766712178,
+   "net_sharpe": 1.7204252349203693,
+   "max_drawdown_pct": 10.34295999905126,
+   "p_dd30_12m": 0.0,
+   "liquidations": 0,
+   "ruin": false,
+   "ex_2023_03_ann_logg": 0.23708857706805656,
+   "ex_sol_logg": 0.1940033815870913,
+   "crash_tests": {
+    "peak_gross_ratio": 0.9229,
+    "peak_abs_net_ratio": 0.3501,
+    "g_max": 1.0,
+    "correlated_shock_loss_pct": -10.5,
+    "correlated_ruin": false,
+    "adversarial_shock_loss_pct": -27.69,
+    "adversarial_ruin": false
+   },
+   "turnover_rt_per_yr": 29.195512957824995,
+   "conservation_err_usdt": 4.4565240386873484e-11,
+   "n_trades": 8609
+  },
+  "c3_ortho_n4_carry_2x": {
+   "net_pnl_usdt": 6867.4426429512205,
+   "monthly_comp_return_pct": 3.7587997338014656,
+   "ann_log_growth": 0.4427854348478623,
+   "net_sharpe": 1.7726078854144791,
+   "max_drawdown_pct": 19.326436100327548,
+   "p_dd30_12m": 0.0219,
+   "liquidations": 0,
+   "ruin": false,
+   "ex_2023_03_ann_logg": 0.4687696267844828,
+   "ex_sol_logg": 0.38364390874615395,
+   "crash_tests": {
+    "peak_gross_ratio": 1.8289,
+    "peak_abs_net_ratio": 0.7089,
+    "g_max": 2.0,
+    "correlated_shock_loss_pct": -21.27,
+    "correlated_ruin": false,
+    "adversarial_shock_loss_pct": -54.87,
+    "adversarial_ruin": false
+   },
+   "turnover_rt_per_yr": 56.03801792744996,
+   "conservation_err_usdt": 2.546585164964199e-11,
+   "n_trades": 7076
+  },
+  "k1_c3_house_static": {
+   "net_pnl_usdt": 3214.535395357636,
+   "monthly_comp_return_pct": 1.9867467065508793,
+   "ann_log_growth": 0.23607221525391048,
+   "net_sharpe": 1.8080652514912463,
+   "max_drawdown_pct": 8.80245973769761,
+   "p_dd30_12m": 0.0,
+   "liquidations": 0,
+   "ruin": false,
+   "ex_2023_03_ann_logg": 0.24866655812377123,
+   "ex_sol_logg": 0.2069301511907004,
+   "crash_tests": {
+    "peak_gross_ratio": 0.9267,
+    "peak_abs_net_ratio": 0.357,
+    "g_max": 1.0,
+    "correlated_shock_loss_pct": -10.71,
+    "correlated_ruin": false,
+    "adversarial_shock_loss_pct": -27.8,
+    "adversarial_ruin": false
+   },
+   "turnover_rt_per_yr": 29.24286318623252,
+   "conservation_err_usdt": 2.2737367544323206e-12,
+   "n_trades": 8741
+  },
+  "k1_c3_house_static_2x": {
+   "net_pnl_usdt": 6967.851814195892,
+   "monthly_comp_return_pct": 3.80227346679487,
+   "ann_log_growth": 0.4478122425773188,
+   "net_sharpe": 1.8212843598976087,
+   "max_drawdown_pct": 15.697290617172133,
+   "p_dd30_12m": 0.0083,
+   "liquidations": 0,
+   "ruin": false,
+   "ex_2023_03_ann_logg": 0.47242021842460913,
+   "ex_sol_logg": 0.38314881286237706,
+   "crash_tests": {
+    "peak_gross_ratio": 1.621,
+    "peak_abs_net_ratio": 0.7117,
+    "g_max": 2.0,
+    "correlated_shock_loss_pct": -21.35,
+    "correlated_ruin": false,
+    "adversarial_shock_loss_pct": -48.63,
+    "adversarial_ruin": false
+   },
+   "turnover_rt_per_yr": 54.183663190666444,
+   "conservation_err_usdt": 7.275957614183426e-12,
+   "n_trades": 7279
+  }
+ },
+ "panel_max_open_time_ms": 1702854000000,
+ "generated_utc": "2026-12-26T20:17:48Z"
+}

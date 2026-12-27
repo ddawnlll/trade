@@ -21,7 +21,8 @@ def _make_klines(n: int = 760, last_open_ms: int = 1_705_000_000_000 - 7_200_000
     base = 100.0 * np.exp(0.0008 * idx + 0.002 * np.sin(idx / 7.0))
     open_t = (last_open_ms - (n - 1 - np.arange(n)) * 3_600_000).astype(np.int64)
     if gap_at is not None:
-        open_t[gap_at:] += 3_600_000
+        # 200-hour outage (>20% missing in 720h window) must be rejected by min_active_frac=0.80
+        open_t[gap_at:] += 200 * 3_600_000
     return pd.DataFrame({
         "open_time": open_t,
         "close_time": open_t + 3_599_999,
@@ -74,12 +75,12 @@ def test_paper_engine_dry_run_and_persist(tmp_path: Path) -> None:
         client=_FakePublicClient(),  # type: ignore[arg-type]
         state_dir=tmp_path,
     )
-    ev1 = eng.step(dry_run=True, now_ms=1_705_000_000_000)
+    ev1 = eng.step(dry_run=True, now_ms=1_705_000_000_000, allow_historical=True)
     assert ev1["mode"] == "PAPER_DRY_RUN"
     assert ev1["live_orders_disabled"] is True
     assert not eng.state_path.exists()
 
-    ev2 = eng.step(dry_run=False, now_ms=1_705_000_000_000)
+    ev2 = eng.step(dry_run=False, now_ms=1_705_000_000_000, allow_historical=True)
     assert ev2["mode"] == "PAPER_LIVE"
     assert eng.state_path.exists()
     assert eng.ledger_path.exists()
@@ -111,7 +112,7 @@ def test_paper_engine_rt_src_01_02_03_04(tmp_path: Path) -> None:
         }),
         encoding="utf-8",
     )
-    ev = eng.step(dry_run=True, now_ms=ref_ms)
+    ev = eng.step(dry_run=True, now_ms=ref_ms, allow_historical=True)
     # RT-SRC-03: stale XRPUSDT and gapped DOGEUSDT excluded cleanly
     assert "XRPUSDT" not in ev["universe_symbols"]
     assert "DOGEUSDT" not in ev["universe_symbols"]
@@ -134,7 +135,7 @@ def test_paper_engine_rt_src_01_02_03_04(tmp_path: Path) -> None:
         encoding="utf-8",
     )
     with pytest.raises(RuntimeError, match="missing valid mark price"):
-        eng.step(dry_run=True, now_ms=ref_ms)
+        eng.step(dry_run=True, now_ms=ref_ms, allow_historical=True)
 
 
 def test_binance_public_host_whitelist_rt_src_06() -> None:

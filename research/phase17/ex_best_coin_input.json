@@ -1,0 +1,47 @@
+{
+  "test_arm_by_year": {
+    "2022": {
+      "train_window": "train_r1",
+      "arm": "S_E2_on",
+      "carry_mode": "S",
+      "exec_mode": "E2",
+      "vol_mode": "on",
+      "s_q25": 0.00044219787691639694,
+      "s_q75": 0.0015051219981527095,
+      "train_sharpe_1x": 2.9864,
+      "train_p30": 0.0002,
+      "train_logg_2x": 0.6121,
+      "train_turnover": 24.85,
+      "selection_note": "tie_within_0p10_lowest_turnover_of_2"
+    },
+    "2023": {
+      "train_window": "train_r2",
+      "arm": "V2_E2_on",
+      "carry_mode": "V2",
+      "exec_mode": "E2",
+      "vol_mode": "on",
+      "s_q25": null,
+      "s_q75": null,
+      "train_sharpe_1x": 2.0357,
+      "train_p30": 0.0064,
+      "train_logg_2x": 0.3809,
+      "train_turnover": 24.72,
+      "selection_note": "tie_within_0p10_lowest_turnover_of_7"
+    },
+    "2024": {
+      "train_window": "train_r3",
+      "arm": "V2_E2_on",
+      "carry_mode": "V2",
+      "exec_mode": "E2",
+      "vol_mode": "on",
+      "s_q25": null,
+      "s_q75": null,
+      "train_sharpe_1x": 2.0652,
+      "train_p30": 0.0049,
+      "train_logg_2x": 0.3868,
+      "train_turnover": 27.27,
+      "selection_note": "tie_within_0p10_lowest_turnover_of_5"
+    }
+  },
+  "best_sym": "SOLUSDT"
+}

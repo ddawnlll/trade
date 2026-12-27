@@ -1,0 +1,34 @@
+{
+  "selected_arm": "H14_M10",
+  "pretrain_corr": 0.099,
+  "mix_grid": [
+    {
+      "w_cc": 0.1,
+      "w_k1": 0.9,
+      "sharpe": 1.6008,
+      "max_dd_pct": 14.9038,
+      "net_ret_pct": 76.2252
+    },
+    {
+      "w_cc": 0.2,
+      "w_k1": 0.8,
+      "sharpe": 1.6567,
+      "max_dd_pct": 13.3485,
+      "net_ret_pct": 69.4053
+    },
+    {
+      "w_cc": 0.3,
+      "w_k1": 0.7,
+      "sharpe": 1.728,
+      "max_dd_pct": 11.7717,
+      "net_ret_pct": 62.6892
+    }
+  ],
+  "selected_mix": {
+    "w_cc": 0.3,
+    "w_k1": 0.7,
+    "sharpe": 1.728,
+    "max_dd_pct": 11.7717,
+    "net_ret_pct": 62.6892
+  }
+}

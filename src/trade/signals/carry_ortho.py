@@ -184,3 +184,76 @@ class OrthogonalTrendCarrySignal:
         rm_raw = float(getattr(st, "risk_mult", 1.0))
         rm = rm_raw if math.isfinite(rm_raw) else 1.0
         return SignalOutput(st.idxs, out, st.sigma_ann, risk_mult=rm)
+
+
+class AdaptiveCarryTrendSignal:
+    """Phase 15 Step 4: funding-magnitude-adaptive Trend+Carry blend (single locked rule).
+
+    Daily carry weight is ``boosted_w_carry`` when the causal 168h funding magnitude
+    (mean |rolling-mean funding_per_h| x 24 across the universe) is at or above
+    ``fund_threshold_daily``; otherwise ``base_w_carry``. Direction/magnitude of the
+    underlying trend/carry signals are untouched — only the blend weight switches.
+    """
+
+    def __init__(
+        self,
+        trend_model: SignalModel,
+        carry_model: CrossSectionalCarrySignal,
+        *,
+        fund_threshold_daily: float,
+        base_w_carry: float = 0.50,
+        boosted_w_carry: float = 0.75,
+        window_h: int = 168,
+        top_k_small: int | None = 3,
+        small_univ_threshold: int = 5,
+        name: str = "adaptive_carry_trend",
+    ) -> None:
+        self.trend_model = trend_model
+        self.carry_model = carry_model
+        self.fund_threshold_daily = float(fund_threshold_daily)
+        self.base_w_carry = float(base_w_carry)
+        self.boosted_w_carry = float(boosted_w_carry)
+        self.window_h = int(window_h)
+        self.top_k_small = top_k_small
+        self.small_univ_threshold = int(small_univ_threshold)
+        self.name = name
+
+    def _carry_weight(self, panel: Any, t: int, u_idxs: np.ndarray) -> float:
+        lo = max(0, int(t) - self.window_h + 1)
+        seg = np.asarray(panel.funding_per_h[lo: int(t) + 1][:, u_idxs], dtype=np.float64)
+        if seg.size == 0 or int(np.isfinite(seg).sum()) < 24:
+            return self.base_w_carry
+        valid_cols = np.isfinite(seg).sum(axis=0) > 0
+        if not valid_cols.any():
+            return self.base_w_carry
+        with np.errstate(all="ignore"):
+            roll = np.nanmean(seg[:, valid_cols], axis=0)
+            mag = float(np.nanmean(np.abs(roll)) * 24.0)
+        if not math.isfinite(mag):
+            return self.base_w_carry
+        return self.boosted_w_carry if mag >= self.fund_threshold_daily else self.base_w_carry
+
+    def signal_at(self, panel: Any, t: int, u_idxs: np.ndarray, can_hold_all: np.ndarray) -> SignalOutput:
+        st = self.trend_model.signal_at(panel, t, u_idxs, can_hold_all)
+        if len(st.idxs) == 0:
+            return st
+        sc = self.carry_model.signal_at(panel, t, u_idxs, can_hold_all)
+        c_map = {int(g): float(v) for g, v in zip(sc.idxs, sc.signals)}
+        w_carry = self._carry_weight(panel, int(t), u_idxs)
+        out = np.empty(len(st.idxs), dtype=np.float64)
+        for k, g in enumerate(st.idxs):
+            vt = float(st.signals[k])
+            vc = c_map.get(int(g), 0.0)
+            out[k] = float(np.clip((1.0 - w_carry) * vt + w_carry * vc, -1.0, 1.0))
+        if (
+            self.top_k_small is not None
+            and len(u_idxs) <= self.small_univ_threshold
+            and len(out) > self.top_k_small
+        ):
+            order = np.argsort(-np.abs(out), kind="stable")
+            keep = np.zeros(len(out), dtype=bool)
+            keep[order[: self.top_k_small]] = True
+            out = np.where(keep, out, 0.0)
+        rm_raw = float(getattr(st, "risk_mult", 1.0))
+        rm = rm_raw if math.isfinite(rm_raw) else 1.0
+        return SignalOutput(st.idxs, out, st.sigma_ann, risk_mult=rm)

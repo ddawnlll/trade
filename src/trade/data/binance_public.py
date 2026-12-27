@@ -150,12 +150,16 @@ class BinancePublicClient:
         *,
         drop_unclosed: bool = True,
         now_ms: int | None = None,
+        start_time_ms: int | None = None,
+        end_time_ms: int | None = None,
     ) -> pd.DataFrame:
         """Fetch public klines and drop any in-progress unclosed bar."""
-        rows = self._get_json(
-            "/fapi/v1/klines",
-            params={"symbol": symbol.upper(), "interval": interval, "limit": int(limit)},
-        )
+        params: dict[str, Any] = {"symbol": symbol.upper(), "interval": interval, "limit": int(limit)}
+        if start_time_ms is not None:
+            params["startTime"] = int(start_time_ms)
+        if end_time_ms is not None:
+            params["endTime"] = int(end_time_ms)
+        rows = self._get_json("/fapi/v1/klines", params=params)
         cols = [
             "open_time", "open", "high", "low", "close", "volume",
             "close_time", "quote_volume", "trades",
@@ -169,36 +173,68 @@ class BinancePublicClient:
         for c in ("open", "high", "low", "close", "volume", "quote_volume", "trades", "taker_buy_volume", "taker_buy_quote_volume"):
             df[c] = pd.to_numeric(df[c], errors="coerce")
         df = df.sort_values("open_time").drop_duplicates(subset=["open_time"], keep="last").reset_index(drop=True)
+        if start_time_ms is not None:
+            df = df[df["open_time"] >= int(start_time_ms)].reset_index(drop=True)
+        if end_time_ms is not None:
+            df = df[df["open_time"] <= int(end_time_ms)].reset_index(drop=True)
         if drop_unclosed:
             ref_ms = int(time.time() * 1000) if now_ms is None else int(now_ms)
             df = df[df["close_time"] < ref_ms].reset_index(drop=True)
         return df
 
     def fetch_premium_klines(
-        self, symbol: str, interval: str = "1h", limit: int = 1000, *, now_ms: int | None = None
+        self,
+        symbol: str,
+        interval: str = "1h",
+        limit: int = 1000,
+        *,
+        now_ms: int | None = None,
+        start_time_ms: int | None = None,
+        end_time_ms: int | None = None,
     ) -> pd.DataFrame:
         """Fetch closed premium-index klines."""
-        rows = self._get_json(
-            "/fapi/v1/premiumIndexKlines",
-            params={"symbol": symbol.upper(), "interval": interval, "limit": int(limit)},
-        )
+        params: dict[str, Any] = {"symbol": symbol.upper(), "interval": interval, "limit": int(limit)}
+        if start_time_ms is not None:
+            params["startTime"] = int(start_time_ms)
+        if end_time_ms is not None:
+            params["endTime"] = int(end_time_ms)
+        rows = self._get_json("/fapi/v1/premiumIndexKlines", params=params)
+        if not rows:
+            return pd.DataFrame(columns=["open_time", "premium_close"])
         df = pd.DataFrame(rows).iloc[:, :7]
         df.columns = ["open_time", "premium_open", "premium_high", "premium_low", "premium_close", "ignore", "close_time"]
         df["open_time"] = df["open_time"].astype("int64")
         df["close_time"] = df["close_time"].astype("int64")
         df["premium_close"] = pd.to_numeric(df["premium_close"], errors="coerce")
+        if start_time_ms is not None:
+            df = df[df["open_time"] >= int(start_time_ms)]
+        if end_time_ms is not None:
+            df = df[df["open_time"] <= int(end_time_ms)]
         ref_ms = int(time.time() * 1000) if now_ms is None else int(now_ms)
         return df[df["close_time"] < ref_ms][["open_time", "premium_close"]].reset_index(drop=True)
 
-    def fetch_funding_rates(self, symbol: str, limit: int = 200) -> pd.DataFrame:
+    def fetch_funding_rates(
+        self,
+        symbol: str,
+        limit: int = 200,
+        *,
+        start_time_ms: int | None = None,
+        end_time_ms: int | None = None,
+    ) -> pd.DataFrame:
         """Fetch historical settled funding rates (sign: + = long pays short)."""
-        rows = self._get_json(
-            "/fapi/v1/fundingRate",
-            params={"symbol": symbol.upper(), "limit": int(limit)},
-        )
+        params: dict[str, Any] = {"symbol": symbol.upper(), "limit": int(limit)}
+        if start_time_ms is not None:
+            params["startTime"] = int(start_time_ms)
+        if end_time_ms is not None:
+            params["endTime"] = int(end_time_ms)
+        rows = self._get_json("/fapi/v1/fundingRate", params=params)
         df = pd.DataFrame(rows)
         if df.empty:
             return df
         df["fundingTime"] = df["fundingTime"].astype("int64")
         df["fundingRate"] = pd.to_numeric(df["fundingRate"], errors="coerce")
+        if start_time_ms is not None:
+            df = df[df["fundingTime"] >= int(start_time_ms)]
+        if end_time_ms is not None:
+            df = df[df["fundingTime"] <= int(end_time_ms)]
         return df.sort_values("fundingTime").reset_index(drop=True)

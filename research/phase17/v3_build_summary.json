@@ -1,0 +1,33 @@
+{
+  "generated_utc": "2026-12-27T15:05:21.210413+00:00",
+  "elapsed_s": 22.24,
+  "split_version": "v3",
+  "prereg_sha256": "a3deb4a85e463edd234ac30001d1c98164556625436db9493b1fed14d24ec0b0",
+  "sealed_cutoff_ms": 1735689600000,
+  "sealed_cutoff_utc": "2025-01-01T00:00:00+00:00",
+  "n_dev_months": 54,
+  "months_under_30_coins": {
+    "2020-07": 24,
+    "2020-08": 25
+  },
+  "n_member_pairs": 1609,
+  "n_warmup_pairs": 2145,
+  "n_panel_rows": 1460321,
+  "n_warmup_rows": 89132,
+  "n_unique_symbols_panel": 173,
+  "min_open_time_ms": 1593561600000,
+  "max_open_time_ms": 1735686000000,
+  "min_open_time_utc": "2020-07-01T00:00:00+00:00",
+  "max_open_time_utc": "2024-12-31T23:00:00+00:00",
+  "total_quarantined_funding_rows": 0,
+  "total_pbar_fallback_bars": 969,
+  "total_pbar_anomaly_patched": 26,
+  "missing_stream_counts": {
+    "klines_1h": 13,
+    "fundingRate": 28,
+    "markPriceKlines_1h": 13,
+    "premiumIndexKlines_1h": 13,
+    "klines_5m": 0
+  },
+  "peak_rss_mb": 1486.13
+}

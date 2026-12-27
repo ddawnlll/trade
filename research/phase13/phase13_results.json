@@ -1,0 +1,107 @@
+{
+ "generated_utc": "2026-12-26T18:38:04Z",
+ "feature_names": [
+  "s_base",
+  "abs_s",
+  "flip_flag",
+  "prev20_mean_netr",
+  "funding_per_h",
+  "premium_close",
+  "sigma_720",
+  "tier_half_spread_bps",
+  "hour_of_day",
+  "core_s_E6",
+  "core_s_BTC_E6",
+  "core_s_ofi_z",
+  "core_s_prem_slope",
+  "core_s_crowd_damp",
+  "core_s_vol_regime"
+ ],
+ "recon_pretrain": {
+  "episode_net_sum": 4423.387458823502,
+  "engine_net_pnl": 3964.5243389255065,
+  "diff": 458.8631198979956,
+  "n_episodes": 1918,
+  "n_open_at_end": 29
+ },
+ "recon_selection": {
+  "episode_net_sum": 3602.0840421664807,
+  "engine_net_pnl": 3214.535395357636,
+  "diff": 387.54864680884475,
+  "n_episodes": 1542,
+  "n_open_at_end": 29
+ },
+ "anchors": {
+  "pretrain": {
+   "net_pnl_usdt": 3964.5243389255065,
+   "monthly_comp_return_pct": 1.5823806343958857,
+   "ann_log_growth": 0.18839898197626162,
+   "net_sharpe": 1.557176537359301,
+   "max_drawdown_pct": 9.588750602841179,
+   "ruin": 0.0,
+   "p_dd30_12m": NaN,
+   "conservation_err_usdt": 6.002665031701326e-11,
+   "n_trades": 12954.0,
+   "ok": true
+  },
+  "selection": {
+   "net_pnl_usdt": 3214.535395357636,
+   "monthly_comp_return_pct": 1.9867467065508793,
+   "ann_log_growth": 0.23607221525391048,
+   "net_sharpe": 1.8080652514912463,
+   "max_drawdown_pct": 8.80245973769761,
+   "ruin": 0.0,
+   "p_dd30_12m": NaN,
+   "conservation_err_usdt": 2.2737367544323206e-12,
+   "n_trades": 8741.0,
+   "ok": true
+  },
+  "selection2x": {
+   "net_pnl_usdt": 6967.851814195892,
+   "monthly_comp_return_pct": 3.80227346679487,
+   "ann_log_growth": 0.4478122425773188,
+   "net_sharpe": 1.8212843598976087,
+   "max_drawdown_pct": 15.697290617172133,
+   "ruin": 0.0,
+   "p_dd30_12m": NaN,
+   "conservation_err_usdt": 7.275957614183426e-12,
+   "n_trades": 7279.0,
+   "ok": true
+  }
+ },
+ "dataset": {
+  "n_pretrain_episodes_closed": 1889,
+  "n_train": 1511,
+  "n_val": 377
+ },
+ "meta_val": {
+  "logreg": {
+   "thr": 0.5,
+   "val_spearman": 0.003908301339842178,
+   "gate_frac_val": 0.007957559681697613,
+   "killed_at_val": true,
+   "train_logloss": 0.6311466459032894,
+   "val_logloss": 0.6372262144424828,
+   "val_brier": 0.2228202247553529,
+   "val_auc": 0.5088455578512396,
+   "val_gated_net_sum": 19.471862372944585,
+   "val_anchor_net_sum": -867.2492234062016
+  },
+  "hgb": {
+   "thr": 0.4,
+   "val_spearman": -0.018665803525159553,
+   "gate_frac_val": 0.32625994694960214,
+   "killed_at_val": true,
+   "train_logloss": 0.08520349420581716,
+   "val_logloss": 0.8084967283417742,
+   "val_brier": 0.27594012759554437,
+   "val_auc": 0.5086518595041323,
+   "val_gated_net_sum": -308.8384946082891,
+   "val_anchor_net_sum": -867.2492234062016
+  }
+ },
+ "gate_survivors": {},
+ "pretrain_screen": {},
+ "selection_gated": {},
+ "elapsed_s": 30.9
+}
