@@ -1,0 +1,15 @@
+[Unit]
+Description=Trade Telegram messages, commands and agent watchdog
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=quant
+ExecStart=/usr/bin/python3 -I /home/quant/.local/share/trade-agent/agent_loop.py telegram
+Restart=always
+RestartSec=30
+MemoryMax=300M
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,7 @@
+[Unit]
+Description=Trade daily paper and agent report
+
+[Service]
+Type=oneshot
+User=quant
+ExecStart=/usr/bin/python3 -I /home/quant/.local/share/trade-agent/agent_loop.py report
