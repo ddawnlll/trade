@@ -1,6 +1,6 @@
 # Modal L40S Smoke & Src-Check Log — Phase 13/14 infrastructure
 
-- **Workspace/profile:** `rippiten23` (Modal CLI 1.7.1, `measured`)
+- **Workspace/profile:** `(gizlendi)` (Modal CLI 1.7.1, `measured`)
 - **GPU:** NVIDIA L40S, 44.44 GB VRAM, capability 8.9 (`measured`)
 - **Image:** `debian_slim python3.12 + torch==2.5.1+cu124, numpy, pandas, scikit-learn` (`im-EjClfAjMAa9lho7VozkuQq`)
 - **Smoke OK:** app `ap-Y9pcxPbJdlPFobGv7vtQ74`, wall 5.2s; repeat in src-check run wall 7.4s, matmul 5×(16×2048×2048) = 0.105–0.121s

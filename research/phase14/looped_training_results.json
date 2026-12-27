@@ -1,5 +1,5 @@
 {
- "venue": "Modal L40S (workspace rippiten23), torch 2.5.1+cu124, src/trade mounted in container",
+ "venue": "Modal L40S, torch 2.5.1+cu124, src/trade mounted in container",
  "pretrain": {
   "gate_huber_lt": 0.362,
   "seeds": {
