@@ -93,3 +93,34 @@ def test_telegram_pairs_once_and_ignores_strangers(tmp_path: Path, monkeypatch: 
     assert al.PAUSE.exists()
     al.handle(7, "/devam")
     assert not al.PAUSE.exists()
+
+
+def test_free_text_goes_to_the_model_only_for_the_owner(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(al, "CHAT", tmp_path / "CHAT")
+    al.CHAT.write_text("7")
+    monkeypatch.setattr(al, "converse", lambda t: f"model:{t}")
+    monkeypatch.setattr(al, "status_text", lambda: "durum")
+    assert al.handle(7, "nasıl gidiyor") == "model:nasıl gidiyor"
+    assert al.handle(7, "/durum") == "durum"
+    assert al.handle(8, "nasıl gidiyor") is None
+
+
+@pytest.mark.parametrize(("quip", "kept"), [("allah yok xD", True), ("Sharpe 9 oldu xD", False), ("", False)])
+def test_progress_facts_are_verbatim_and_jokes_carry_no_numbers(monkeypatch: pytest.MonkeyPatch, quip: str, kept: bool) -> None:
+    sent: list[str] = []
+    monkeypatch.setattr(al, "notify", sent.append)
+    monkeypatch.setattr(al, "llm", lambda *a, **k: quip)
+    al.tell("289 geçti, 0 hata")
+    assert sent[0].startswith("289 geçti, 0 hata") and (len(sent[0]) > 17) is kept
+
+
+def test_progress_is_sent_even_when_the_model_is_down(monkeypatch: pytest.MonkeyPatch) -> None:
+    sent: list[str] = []
+    monkeypatch.setattr(al, "notify", sent.append)
+
+    def down(*a: Any, **k: Any) -> str:
+        raise RuntimeError("model: HTTPError 500")
+
+    monkeypatch.setattr(al, "llm", down)
+    al.tell("x")
+    assert sent == ["x"]

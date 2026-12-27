@@ -5,6 +5,7 @@ Wants=network-online.target
 
 [Service]
 User=quant
+Environment=PATH=/home/quant/local/bin:/home/quant/.local/bin:/usr/local/bin:/usr/bin:/bin
 ExecStart=/usr/bin/python3 -I /home/quant/.local/share/trade-agent/agent_loop.py telegram
 Restart=always
 RestartSec=30
