@@ -1,16 +1,15 @@
 [Unit]
-Description=Trade Telegram messages, commands and agent watchdog
+Description=Telegram and GitHub bridge for Hermes (trade)
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 User=quant
 Environment=PATH=/home/quant/local/bin:/home/quant/.local/bin:/usr/local/bin:/usr/bin:/bin
-ExecStart=/usr/bin/python3 -I /home/quant/.local/share/trade-agent/agent_loop.py telegram
+ExecStart=/usr/bin/python3 -I /home/quant/.local/share/trade-agent/hermes_bridge.py telegram
 Restart=always
 RestartSec=30
-MemoryMax=2G
-OOMPolicy=continue
+MemoryMax=500M
 UMask=0077
 
 [Install]
