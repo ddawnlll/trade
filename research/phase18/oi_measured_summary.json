@@ -1,0 +1,30 @@
+{
+  "n_coin_months": 58,
+  "status_counts": {
+    "partial": 11,
+    "empty": 5,
+    "ok": 42
+  },
+  "days_in_month_total": 1783,
+  "days_ok_total": 1514,
+  "days_http_404_total": 269,
+  "days_error_total": 0,
+  "n_rows_total": 415111,
+  "expected_rows_total": 513504,
+  "n_missing_rows_total": 98393,
+  "n_zero_values_total": 350,
+  "n_duplicate_rows_removed_total": 17554,
+  "n_sealed_rows_dropped_total": 0,
+  "parquet_bytes_total": 22559740,
+  "max_create_time_ms": 1727229300000,
+  "sealed_cutoff_ms": 1735689600000,
+  "nan_total_by_column": {
+    "sum_open_interest": 0,
+    "sum_open_interest_value": 0,
+    "count_toptrader_long_short_ratio": 21198,
+    "sum_toptrader_long_short_ratio": 21199,
+    "count_long_short_ratio": 1040,
+    "sum_taker_long_short_vol_ratio": 21138
+  },
+  "max_create_time_utc": "2024-09-25T01:55:00+00:00"
+}
