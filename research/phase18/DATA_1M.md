@@ -81,7 +81,8 @@ Durum: TAM (8.058 coin-ay indirildi, doğrulandı; panel karşılaştırması ta
   eksik dakikalar içerir, tam saat sayılmadı). 1m tarafında eksik saat: 2.
 - Alan bazında (`compare_hourly` toleransı: fiyat/hacimde
   `|a-b| <= |panel|*1e-7 + 1e-9`, trades tam eşitlik):
-  - `close`, `trades`: %99,9999+ (close'da 1, trades'de 325 saat fark — aşağıda).
+  - `close`: %99,9999 (1 saat fark); `trades`: %99,977 (325 saat fark — tamamı
+    aşağıdaki 383 saatlik hacim kümesinin içinde).
   - `open`: 169 saat fark (%99,988). 168'i açıklandı: saatin ilk dakikası
     işlemsiz (trades=0) ve panel/native 1h `open`ı ilk işlemin fiyatını
     kullanırken 1m toplamı ilk (işlemsiz) dakikanın taşınan kotasyonunu alır;
