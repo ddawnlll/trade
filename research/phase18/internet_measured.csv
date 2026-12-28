@@ -1,0 +1,11 @@
+source,family,series,window_start,window_end,n_rows,first_event,last_event,vintage_date,parquet_bytes,from_cache,model_allowed,calendar_days,missing_calendar_days,exam_n,exam_days,seal_clean
+coinmetrics_onchain,onchain,onchain_adractcnt,2009-01-03,2024-12-31,5842,2009-01-03,2024-12-31,,84588,false,false,5842,0,1096,1096,true
+defillama_stablecoins,stablecoin,stablecoin_supply_total,2017-11-27,2024-12-31,2590,2017-11-29,2024-12-31,,42672,false,false,2590,0,1096,1096,true
+fear_greed,sentiment,fear_greed_value,2018-02-01,2024-12-31,2522,2018-02-01,2024-12-31,,29717,false,true,2526,4,1095,1096,true
+fred_macro,macro,macro_cpi,2020-01-01,2024-12-31,59,2020-01-01,2024-11-01,2024-12-31,5478,false,true,1767,1708,35,1096,true
+fred_macro,macro,macro_dgs10,2020-01-01,2024-12-31,1251,2020-01-02,2024-12-31,,17948,false,true,1826,575,749,1096,true
+fred_macro,macro,macro_t10y2y,2020-01-01,2024-12-31,1251,2020-01-02,2024-12-31,,17607,false,true,1826,575,749,1096,true
+fred_macro,macro,macro_unrate,2020-01-01,2024-12-31,59,2020-01-01,2024-11-01,2024-12-31,5152,false,true,1767,1708,35,1096,true
+fred_macro,macro,macro_vix,2020-01-01,2024-12-31,1277,2020-01-02,2024-12-31,,20329,false,true,1826,549,772,1096,true
+wikipedia_attention,attention,attention_pageviews,2015-07-01,2024-12-31,3472,2015-07-01,2024-12-31,,49671,false,true,3472,0,1096,1096,true
+wikipedia_attention,attention,attention_pageviews,2015-07-01,2024-12-31,3472,2015-07-01,2024-12-31,,47015,false,true,3472,0,1096,1096,true

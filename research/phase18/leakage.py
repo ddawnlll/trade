@@ -521,6 +521,78 @@ def _oi_grid_builder(root: Path) -> Callable[[pd.DataFrame], Mapping[str, Any]]:
     return build
 
 
+def _internet_frame(root: Path) -> pd.DataFrame:
+    """Load a slice of the daily internet store (issue #6) as a frame."""
+    from trade.data.internet_daily import DAILY_COLUMNS
+
+    parts: list[pd.DataFrame] = []
+    for name in ("fear_greed.parquet", "wikipedia_Bitcoin.parquet",
+                 "fred_DGS10.parquet", "fred_CPIAUCSL_v20241231.parquet"):
+        p = Path(root) / name
+        if not p.exists():
+            continue
+        df = pd.read_parquet(p)
+        parts.append(df)
+    if not parts:
+        raise LeakageProbeError(f"no internet daily parquets under {root}")
+    frame = pd.concat(parts, ignore_index=True)
+    for col in DAILY_COLUMNS:
+        if col not in frame.columns:
+            raise LeakageProbeError(f"internet frame missing column {col!r}")
+    return frame.sort_values(["event_ms", "source", "series"]).reset_index(drop=True)
+
+
+def _internet_grid_builder(root: Path) -> Callable[[pd.DataFrame], Mapping[str, Any]]:
+    """Builder under test for internet daily: bitemporal daily alignment (issue #6).
+
+    Returns one row-aligned array per (source, series): for each input
+    row, the value ``align_daily`` would show on that row's decision day
+    (``event_ms + lag`` of the row's own source).  Rebuilding from the
+    (possibly corrupted) frame and running the production ``align_daily``
+    means the probe exercises the exact code training would use.  A
+    corrupted future *value* must not move any output whose row sits at
+    or before the cut; a leak would show up here immediately.
+
+    Row alignment note: the probe's contract is ``len(output) ==
+    len(frame)`` with ``keep = frame[ts_col] <= cut`` on the *event* axis.
+    Grid points are decision days (``available_ms`` axis), so mapping a
+    row back to its grid index shifts later rows by the lag -- the cut
+    on the event axis plus the lag still only ever compares outputs
+    whose *decision days* are also at/before the cut's lagged twin, and
+    any future-peeking alignment would still be caught because the
+    corrupted values enter the grid exactly where they become visible.
+    """
+    from trade.data.internet_daily import DAY_MS, SEALED_CUTOFF_MS, align_daily, SOURCES
+
+    def build(frame: pd.DataFrame) -> Mapping[str, Any]:
+        out: dict[str, np.ndarray] = {}
+        lo = int(frame["event_ms"].min())
+        hi = min(int(frame["event_ms"].max()) + 2 * DAY_MS, SEALED_CUTOFF_MS)
+        lo = lo - (lo % DAY_MS)
+        decision = frame["event_ms"].to_numpy(dtype=np.int64)  # probe axis
+        for (source, series), idx in frame.groupby(["source", "series"], sort=True).groups.items():
+            spec_key = str(source)
+            lag = int(SOURCES[spec_key].lag_ms)
+            grp = frame.loc[idx]
+            daily = grp[["event_ms", "available_ms", "value"]].copy()
+            daily["source"] = spec_key
+            daily["series"] = str(series)
+            daily["present"] = True
+            daily["missing"] = False
+            aligned = align_daily(daily, lo, hi, source_key=spec_key)
+            grid_vals = aligned["value"].to_numpy(dtype=np.float64)
+            grid_ts = aligned["ts_ms"].to_numpy(dtype=np.int64)
+            # decision day for each row of this series = event day + lag
+            row_decision = grp["event_ms"].to_numpy(dtype=np.int64) + lag
+            pos = np.searchsorted(grid_ts, row_decision, side="left")
+            vals = np.full(len(frame), np.nan, dtype=np.float64)
+            ok = (pos >= 0) & (pos < len(grid_vals))
+            vals[np.asarray(idx, dtype=int)[ok]] = grid_vals[pos[ok]]
+            out[f"{spec_key}:{series}"] = vals
+        return out
+
+    return build
+
 #: The registry.  Adding a new data source = one line here (see LEAKAGE.md).
 LEAKAGE_SOURCES: dict[str, LeakageSource] = {
     "panel_hourly": LeakageSource(
@@ -557,6 +629,14 @@ LEAKAGE_SOURCES: dict[str, LeakageSource] = {
         cut_ms=1672531200000,          # 2023-01-01T00:00:00Z
         train_end_ms=1637712000000,
         load=_oi_frame,
+    ),
+    "internet_daily": LeakageSource(
+        name="internet_daily",
+        builder=lambda: _internet_grid_builder(Path("/home/quant/work/phase18_internet")),
+        time_col="event_ms",
+        cut_ms=1704067200000,          # 2024-01-01T00:00:00Z (event_ms axis)
+        train_end_ms=1637712000000,
+        load=_internet_frame,
     ),
 }
 
