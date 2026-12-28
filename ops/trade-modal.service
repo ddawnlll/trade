@@ -1,12 +1,12 @@
 [Unit]
-Description=Telegram and GitHub bridge for Hermes (trade)
+Description=Runs the tests and calculations of the trade agents on Modal (CPU only)
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 User=quant
 Environment=PATH=/home/quant/local/bin:/home/quant/.local/bin:/usr/local/bin:/usr/bin:/bin
-ExecStart=/usr/bin/python3 -I /home/quant/.local/share/trade-agent/hermes_bridge.py telegram
+ExecStart=/home/quant/.local/share/pipx/venvs/modal/bin/python -I /home/quant/.local/share/trade-agent/modal_run.py serve
 Restart=always
 RestartSec=30
 MemoryMax=500M
