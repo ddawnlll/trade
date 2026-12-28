@@ -116,7 +116,7 @@ def test_progress_is_sent_even_when_the_model_is_down(monkeypatch: pytest.Monkey
 @pytest.fixture
 def office(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> list[tuple[list[str], str | None]]:
     """State in a temporary folder and a fake GitHub that records every command."""
-    for name in ("RULES_FILE", "PAUSE", "CHAT", "TOOLS", "JOBS", "OUT", "BOARD", "GATE", "OUTBOX"):
+    for name in ("RULES_FILE", "PAUSE", "CHAT", "TOOLS", "JOBS", "OUT", "BOARD", "GATE", "OUTBOX", "APPROVED", "NO_AUTO"):
         monkeypatch.setattr(al, name, tmp_path / name)
     for folder in (al.TOOLS, al.JOBS, al.OUT):
         folder.mkdir()
@@ -125,10 +125,13 @@ def office(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> list[tuple[list[s
     pr = {"number": 25, "title": "Data", "state": "OPEN", "url": "u/pull/25", "headRefName": "agent/issue-3", "headRefOid": "abc", "isCrossRepository": False, "isDraft": False, "mergeable": "MERGEABLE", "statusCheckRollup": [], "author": {"login": al.OWNER}}
     issue = {"number": 5, "title": "t", "state": "OPEN", "body": "b", "labels": [{"name": "agent-ready"}, {"name": "P1"}], "author": {"login": al.OWNER}, "url": "u/issues/5"}
     monkeypatch.setattr(al, "PR", pr, raising=False)
+    monkeypatch.setattr(al, "MAIN", "success", raising=False)
     monkeypatch.setattr(al, "ISSUE", issue, raising=False)
 
     def fake_sh(cmd: list[str], *, inp: str | None = None, **kw: Any) -> str:
         calls.append((cmd, inp))
+        if cmd[1:3] == ["run", "list"]:
+            return al.json.dumps([{"conclusion": al.MAIN}])
         if cmd[1:3] == ["pr", "merge"]:
             pr.update(state="MERGED", mergeCommit={"oid": "fff"})
         if cmd[1:3] == ["api", f"repos/{al.REPO}/git/matching-refs/tags/{al.VERSION}"]:
@@ -138,6 +141,7 @@ def office(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> list[tuple[list[s
         return "https://github.com/x/issues/30\n"
 
     monkeypatch.setattr(al, "sh", fake_sh)
+    monkeypatch.setattr(al, "tell", lambda text, buttons=None: None)
     return calls
 
 
@@ -286,6 +290,7 @@ def test_finished_issue_gets_a_ready_pr_that_names_the_issue_and_every_item(desk
     assert "--draft" not in cmd and "Minute data (#5)" in cmd
     for part in ("Solves issue #5", "Closes #5", "2 of 2 acceptance items done", "1 of 2 issues closed", "| ✅ | Item 1 | measured 1 |", "`a.py`"):
         assert part in body
+    assert list(al.read_json(al.APPROVED, {})) == ["40"]
     assert "2/2 madde" in said[0][0] and "✅ Birinci madde" in said[0][0] and said[0][1]
 
 
@@ -294,6 +299,7 @@ def test_unfinished_issue_is_only_a_draft_without_a_merge_button(desk: Any) -> N
     hand_over({"a.py": "y = 2\n"}, _proof(True, False))
     cmd, body = next(x for x in github if x[0][1:3] == ["pr", "create"])
     assert "--draft" in cmd and "Closes #5" not in body and "1 of 2 acceptance items done" in body
+    assert not al.APPROVED.exists()
     assert "⬜ İkinci madde" in said[0][0] and said[0][1] is None
 
 
@@ -335,3 +341,52 @@ def test_hostile_issue_title_cannot_run_a_command(office: Any, tmp_path: Path, m
     script = next(al.JOBS.glob("sync-*.sh"))
     subprocess.run(["sh", str(script), "true"], capture_output=True)
     assert not (tmp_path / "owned").exists()
+
+
+GREEN = [{"conclusion": "SUCCESS"}]
+
+
+def test_finished_green_pr_merges_by_itself_once(office: Any) -> None:
+    al.APPROVED.write_text('{"25": "abc"}')
+    al.auto_merge()
+    assert not _did(office, "pr", "merge") and al.read_json(al.APPROVED, {})  # no test result yet: wait
+    al.PR.update(statusCheckRollup=GREEN)
+    al.auto_merge()
+    al.auto_merge()
+    assert sum(c[1:3] == ["pr", "merge"] for c, _ in office) == 1 and al.read_json(al.APPROVED, {}) == {}
+
+
+@pytest.mark.parametrize("change", [{"isDraft": True}, {"headRefOid": "new"}, {"state": "CLOSED"}, {"mergeable": "CONFLICTING"}, {"mergeable": "UNKNOWN"},
+                                    {"statusCheckRollup": [{"conclusion": "FAILURE"}]}, {"statusCheckRollup": [{"conclusion": "", "status": "IN_PROGRESS"}]}, {"headRefName": "tool"}])
+def test_auto_merge_never_takes_anything_unfinished(office: Any, change: dict[str, Any]) -> None:
+    al.APPROVED.write_text('{"25": "abc"}')
+    al.PR.update({"statusCheckRollup": GREEN} | change)
+    al.auto_merge()
+    assert not _did(office, "pr", "merge")
+
+
+def test_auto_merge_stops_for_the_owner_and_for_a_broken_main(office: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    al.APPROVED.write_text('{"25": "abc"}')
+    al.PR.update(statusCheckRollup=GREEN)
+    al.carry_out('EYLEM: {"do":"auto_merge","on":false}')
+    al.auto_merge()
+    al.carry_out('EYLEM: {"do":"auto_merge","on":true}')
+    al.PAUSE.touch()
+    al.auto_merge()
+    assert not office
+    al.PAUSE.unlink()
+    monkeypatch.setattr(al, "MAIN", "failure")
+    al.auto_merge()
+    assert not _did(office, "pr", "merge")
+
+
+def test_failed_pr_goes_back_to_its_card(office: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    al.APPROVED.write_text('{"25": "abc"}')
+    al.PR.update(statusCheckRollup=[{"conclusion": "FAILURE"}])
+    card = {"id": "t_3", "key": "issue-3", "status": "review"}
+    monkeypatch.setattr(al, "cards", lambda: [card])
+    al.auto_merge()
+    assert not list(al.JOBS.glob("back-*")) and al.read_json(al.APPROVED, {})
+    card["status"] = "blocked"
+    al.auto_merge()
+    assert "kanban unblock t_3" in next(al.JOBS.glob("back-*")).read_text(encoding="utf-8") and al.read_json(al.APPROVED, {}) == {}
