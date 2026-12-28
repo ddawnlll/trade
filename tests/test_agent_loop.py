@@ -243,3 +243,24 @@ def test_timeout_kills_grandchildren_in_other_sessions() -> None:
             return
         al.time.sleep(0.1)
     raise AssertionError("grandchild survived")
+
+
+def test_planted_links_are_neither_read_nor_written_through(tmp_path: Path) -> None:
+    secret = tmp_path / "secret"
+    secret.write_text("key")
+    (tmp_path / "report.md").symlink_to(secret)
+    assert al.read_out(tmp_path / "report.md") == ""
+    al.put(tmp_path / "report.md", "new")
+    assert secret.read_text() == "key" and al.read_out(tmp_path / "report.md") == "new"
+
+
+def test_chat_answer_is_cleaned_and_actions_are_checked(monkeypatch: pytest.MonkeyPatch, office: Any) -> None:
+    monkeypatch.setattr(al, "hermes_reply", lambda text: 'Olur hocam.\nEYLEM: {"do":"pr_merge","number":25}')
+    text, buttons = al.converse("25 birleştir")
+    assert text.startswith("Olur hocam.") and buttons[0]["callback_data"] == "merge:25:abc" and not _did(office, "pr", "merge")
+
+    def down(text: str) -> str:
+        raise RuntimeError("chat: x")
+
+    monkeypatch.setattr(al, "hermes_reply", down)
+    assert "cevap veremedim" in al.converse("selam")
