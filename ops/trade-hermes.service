@@ -1,7 +1,7 @@
 # System unit (not a user unit): IPAddressDeny needs it. It blocks private networks; pasta in hermes_bridge.py isolates localhost.
 # Needs the Debian packages bubblewrap, passt and rsync.
 [Unit]
-Description=Hermes for the trade project (sandboxed; task board, workers and chat)
+Description=Hermes for the trade project (sandboxed; Telegram bot, task board and workers)
 After=network-online.target
 Wants=network-online.target
 

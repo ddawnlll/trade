@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -66,33 +67,12 @@ def test_public_text_cannot_ping_close_or_leak() -> None:
     assert "@bob" not in out and "closes #5" not in out and "Fixes ddawnlll/trade#6" not in out and "ghp_" not in out
 
 
-def test_telegram_pairs_once_and_ignores_strangers(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    for name in ("CHAT", "CODE", "PAUSE", "JOBS"):
-        monkeypatch.setattr(al, name, tmp_path / name)
-    al.CODE.write_text("secret-code")
-    assert al.handle(1, "/start") is None and al.handle(1, "/start wrong") is None
-    assert "Bağlandı" in al.handle(7, "/start secret-code")
-    assert al.handle(1, "/start secret-code") is None and al.handle(1, "/dur") is None and not al.PAUSE.exists()
-    al.handle(7, "/dur")
-    assert al.PAUSE.exists()
-    al.handle(7, "/devam")
-    assert not al.PAUSE.exists()
-
-
-def test_free_text_goes_to_the_model_only_for_the_owner(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(al, "CHAT", tmp_path / "CHAT")
-    al.CHAT.write_text("7")
-    monkeypatch.setattr(al, "converse", lambda t: f"model:{t}")
-    monkeypatch.setattr(al, "status_text", lambda: "durum")
-    assert al.handle(7, "nasıl gidiyor") == "model:nasıl gidiyor"
-    assert al.handle(7, "/durum") == "durum"
-    assert al.handle(8, "nasıl gidiyor") is None
 
 
 @pytest.mark.parametrize(("quip", "kept"), [("allah yok xD", True), ("Sharpe 9 oldu xD", False), ("", False)])
 def test_progress_facts_are_verbatim_and_jokes_carry_no_numbers(monkeypatch: pytest.MonkeyPatch, quip: str, kept: bool) -> None:
     sent: list[str] = []
-    monkeypatch.setattr(al, "notify", lambda text, buttons=None: sent.append(text))
+    monkeypatch.setattr(al, "notify", sent.append)
     monkeypatch.setattr(al, "llm", lambda *a, **k: quip)
     al.tell("289 geçti, 0 hata")
     assert sent[0].startswith("289 geçti, 0 hata") and (len(sent[0]) > 17) is kept
@@ -100,7 +80,7 @@ def test_progress_facts_are_verbatim_and_jokes_carry_no_numbers(monkeypatch: pyt
 
 def test_progress_is_sent_even_when_the_model_is_down(monkeypatch: pytest.MonkeyPatch) -> None:
     sent: list[str] = []
-    monkeypatch.setattr(al, "notify", lambda text, buttons=None: sent.append(text))
+    monkeypatch.setattr(al, "notify", sent.append)
 
     def down(*a: Any, **k: Any) -> str:
         raise RuntimeError("model: HTTPError 500")
@@ -118,7 +98,7 @@ def office(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> list[tuple[list[s
     """State in a temporary folder and a fake GitHub that records every command."""
     for name in ("RULES_FILE", "PAUSE", "CHAT", "TOOLS", "JOBS", "OUT", "BOARD", "GATE", "OUTBOX", "APPROVED", "NO_AUTO"):
         monkeypatch.setattr(al, name, tmp_path / name)
-    for folder in (al.TOOLS, al.JOBS, al.OUT):
+    for folder in (al.TOOLS, al.JOBS, al.OUT, al.OUT / "act"):
         folder.mkdir()
     al.WAKE.clear()
     calls: list[tuple[list[str], str | None]] = []
@@ -141,52 +121,43 @@ def office(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> list[tuple[list[s
         return "https://github.com/x/issues/30\n"
 
     monkeypatch.setattr(al, "sh", fake_sh)
-    monkeypatch.setattr(al, "tell", lambda text, buttons=None: None)
+    monkeypatch.setattr(al, "tell", lambda text: None)
     return calls
+
+
+def _ask(raw: str) -> str:
+    """What Hermes gets back from tools/yonet."""
+    (al.OUT / "act/1.req").write_text(raw, encoding="utf-8")
+    al.requests()
+    return (al.OUT / "act/1.res").read_text(encoding="utf-8")
 
 
 def _did(calls: list[tuple[list[str], str | None]], *words: str) -> bool:
     return any(list(words) == c[1 : 1 + len(words)] for c, _ in calls)
 
 
-def test_chat_can_open_an_issue_that_the_agent_will_pick(office: Any) -> None:
-    text, _ = al.carry_out('Tamam hocam\nEYLEM: {"do":"issue_create","title":"T","body":"B","priority":"P0","deps":[3]}')
-    assert text.startswith("Tamam hocam") and "EYLEM" not in text and "Issue açıldı (P0)" in text
-    cmd, body = office[-1]
-    assert "agent-ready,P0" in cmd and al.dependencies(body) == [3]
 
 
-def test_chat_never_merges_or_closes_by_itself(office: Any) -> None:
-    text, buttons = al.carry_out('EYLEM: {"do":"pr_merge","number":25}\nEYLEM: {"do":"pr_close","number":25}\nEYLEM: {"do":"issue_close","number":5}')
-    assert [b["callback_data"] for b in buttons] == ["merge:25:abc", "close_pr:25:abc", "close_issue:5"] and text.count("onay senin") == 3
-    assert not _did(office, "pr", "merge") and not _did(office, "pr", "close") and not _did(office, "issue", "close")
-
-
-def test_button_merges_exactly_the_shown_commit_and_numbers_the_version(office: Any) -> None:
-    assert "değişti" in al.press("merge:25:old") and not _did(office, "pr", "merge")
-    assert "v0.18.11" in al.press("merge:25:abc")
+def test_merges_exactly_the_shown_commit_and_numbers_the_version(office: Any) -> None:
+    assert "değişti" in al.merge(25, "old") and not _did(office, "pr", "merge")
+    assert "v0.18.11" in al.merge(25, "abc")
     merged = next(c for c, _ in office if c[1:3] == ["pr", "merge"])
     assert merged[merged.index("--match-head-commit") + 1] == "abc" and al.WAKE.is_set()
 
 
 @pytest.mark.parametrize("change", [{"isDraft": True}, {"mergeable": "CONFLICTING"}, {"statusCheckRollup": [{"conclusion": "FAILURE"}]}, {"statusCheckRollup": [{"conclusion": "", "status": "IN_PROGRESS"}]}])
-def test_button_refuses_conflicts_and_unfinished_or_failed_checks(office: Any, change: dict[str, Any]) -> None:
+def test_merge_refuses_conflicts_and_unfinished_or_failed_checks(office: Any, change: dict[str, Any]) -> None:
     al.PR.update(change)
-    assert "birleştirmedim" in al.press("merge:25:abc") and not _did(office, "pr", "merge")
+    assert "birleştirmedim" in al.merge(25, "abc") and not _did(office, "pr", "merge")
 
 
 @pytest.mark.parametrize("change", [{"isCrossRepository": True}, {"state": "CLOSED"}, {"author": {"login": "stranger"}}])
-def test_button_refuses_foreign_or_closed_prs(office: Any, change: dict[str, Any]) -> None:
+def test_merge_refuses_foreign_or_closed_prs(office: Any, change: dict[str, Any]) -> None:
     al.PR.update(change)
     with pytest.raises(ValueError):
-        al.press("merge:25:abc")
+        al.merge(25, "abc")
 
 
-
-@pytest.mark.parametrize("raw", ["{bozuk", "[1]", '{"do":"rm -rf"}', '{"do":"rule_remove","index":9}', '{"do":"issue_note"}', '{"do":"rule_add","text":"ghp_' + "a" * 36 + '"}'])
-def test_bad_actions_change_nothing(office: Any, raw: str) -> None:
-    text, buttons = al.carry_out("EYLEM: " + raw)
-    assert "✅" not in text and not buttons and al.owner_rules() == ""
 
 
 
@@ -202,27 +173,26 @@ def test_planted_links_are_neither_read_nor_written_through(tmp_path: Path) -> N
     assert secret.read_text() == "key" and al.read_out(tmp_path / "report.md") == "new"
 
 
-def test_chat_answer_is_cleaned_and_actions_are_checked(monkeypatch: pytest.MonkeyPatch, office: Any) -> None:
-    monkeypatch.setattr(al, "hermes_reply", lambda text: 'Olur hocam.\nEYLEM: {"do":"pr_merge","number":25}')
-    text, buttons = al.converse("25 birleştir")
-    assert text.startswith("Olur hocam.") and buttons[0]["callback_data"] == "merge:25:abc" and not _did(office, "pr", "merge")
-
-    def down(text: str) -> str:
-        raise RuntimeError("chat: x")
-
-    monkeypatch.setattr(al, "hermes_reply", down)
-    assert "cevap veremedim" in al.converse("selam")
-
 
 def test_standing_rule_reaches_the_workers(office: Any) -> None:
-    al.carry_out('EYLEM: {"do":"rule_add","text":"PR metni İngilizce"}')
+    _ask('{"do":"rule_add","text":"PR metni İngilizce"}')
     assert "PR metni İngilizce" in (al.TOOLS / "RULES.md").read_text(encoding="utf-8")
-    al.carry_out('EYLEM: {"do":"rule_remove","index":1}')
+    _ask('{"do":"rule_remove","index":1}')
     assert "PR metni İngilizce" not in (al.TOOLS / "RULES.md").read_text(encoding="utf-8")
 
 
 BODY = "x\n\n## Bitti sayılması\n- [ ] Birinci madde\n- [ ] İkinci madde\n\n**Bağımlılık:** #1"
 PAGE = "# Minute data\n## Summary\nGood.\n```mermaid\nflowchart LR\nA-->B\n```\n"
+
+
+def _claim(n: int, source: str) -> None:
+    """The board as Hermes writes it when a worker takes the card of issue n."""
+    with al.contextlib.closing(al.sqlite3.connect(al.BOARD)) as db:
+        db.execute("create table if not exists tasks (id text, title text, status text, idempotency_key text, started_at int, created_at int)")
+        db.execute("create table if not exists task_events (id integer primary key, task_id text, kind text, payload text)")
+        db.execute("insert into tasks values (?, 'x', 'running', ?, 0, 0)", (f"t_{n}", f"issue-{n}"))
+        db.execute("insert into task_events (task_id, kind, payload) values (?, 'claimed', ?)", (f"t_{n}", al.json.dumps({"source_status": source} if source else {})))
+        db.commit()
 
 
 @pytest.fixture
@@ -237,6 +207,13 @@ def desk(office: Any, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Any:
     run(origin, "commit", "-qm", "x")
     run(tmp_path, "clone", "-q", str(origin), str(work))
     run(tmp_path, "clone", "-q", str(origin), str(al.GATE))  # stands in for GATE/repo
+    (origin / "b.txt").write_text("main moved on\n")  # like the server: main is ahead and git has no name configured
+    run(origin, "add", "-A")
+    run(origin, "commit", "-qm", "later")
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", "/dev/null")
+    monkeypatch.setenv("GIT_CONFIG_COUNT", "1")
+    monkeypatch.setenv("GIT_CONFIG_KEY_0", "user.useConfigOnly")
+    monkeypatch.setenv("GIT_CONFIG_VALUE_0", "true")
     (tmp_path / "g").mkdir()
     al.GATE.rename(tmp_path / "g/repo")
     monkeypatch.setattr(al, "GATE", tmp_path / "g")
@@ -259,7 +236,8 @@ def desk(office: Any, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Any:
         return '[{"state":"CLOSED"},{"state":"OPEN"}]' if cmd[1:3] == ["issue", "list"] else fake(cmd, inp=inp)
 
     monkeypatch.setattr(al, "sh", mixed)
-    monkeypatch.setattr(al, "tell", lambda text, buttons=None: said.append((text, buttons)))
+    monkeypatch.setattr(al, "tell", said.append)
+    _claim(5, "review")
 
     def hand_over(files: dict[str, str], proof: Any, page: str = PAGE) -> str:
         for name, text in files.items():
@@ -291,16 +269,16 @@ def test_finished_issue_gets_a_ready_pr_that_names_the_issue_and_every_item(desk
     for part in ("Solves issue #5", "Closes #5", "2 of 2 acceptance items done", "1 of 2 issues closed", "| ✅ | Item 1 | measured 1 |", "`a.py`"):
         assert part in body
     assert list(al.read_json(al.APPROVED, {})) == ["40"]
-    assert "2/2 madde" in said[0][0] and "✅ Birinci madde" in said[0][0] and said[0][1]
+    assert "2/2 madde" in said[0] and "✅ Birinci madde" in said[0]
 
 
-def test_unfinished_issue_is_only_a_draft_without_a_merge_button(desk: Any) -> None:
+def test_unfinished_issue_is_only_a_draft(desk: Any) -> None:
     hand_over, github, said = desk
     hand_over({"a.py": "y = 2\n"}, _proof(True, False))
     cmd, body = next(x for x in github if x[0][1:3] == ["pr", "create"])
     assert "--draft" in cmd and "Closes #5" not in body and "1 of 2 acceptance items done" in body
     assert not al.APPROVED.exists()
-    assert "⬜ İkinci madde" in said[0][0] and said[0][1] is None
+    assert "⬜ İkinci madde" in said[0]
 
 
 @pytest.mark.parametrize(("files", "proof", "page"), [
@@ -316,6 +294,48 @@ def test_gate_refuses_missing_proof_and_forbidden_changes(desk: Any, files: dict
     hand_over, github, said = desk
     assert hand_over(files, proof, page).startswith("REFUSED") and not said
     assert not any(c[1:3] in (["pr", "create"], ["pr", "edit"]) for c, _ in github)
+
+
+def test_finished_work_is_taken_only_from_the_reviewer(desk: Any) -> None:
+    hand_over, github, _ = desk
+    _claim(5, "")  # the developer has the card again
+    assert "only the reviewer" in hand_over({"src/a.py": "x = 2\n"}, _proof(True, True)) and not any(c[1:3] == ["pr", "create"] for c, _ in github)
+    assert hand_over({"src/a.py": "x = 3\n"}, _proof(True, False)).startswith("OK")  # a draft is never merged
+
+
+def test_open_pull_request_is_updated(desk: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    hand_over, github, _ = desk
+    before = al.sh
+    monkeypatch.setattr(al, "sh", lambda cmd, **k: '[{"url":"https://github.com/ddawnlll/trade/pull/26","isCrossRepository":false,"isDraft":true}]' if cmd[1:3] == ["pr", "list"] else before(cmd, **k))
+    assert hand_over({"src/a.py": "x = 2\n"}, _proof(True, True)).startswith("OK https://github.com/ddawnlll/trade/pull/26")
+    body = next(al.json.loads(i) for c, i in github if c[1:4] == ["api", "-X", "PATCH"] and c[4].endswith("/pulls/26"))
+    assert "#5" in body["title"] and "Closes #5" in body["body"] and any(c[1:3] == ["pr", "ready"] for c, _ in github)
+
+
+def test_closed_issue_ends_its_worker_and_lost_work_gets_a_card(office: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    _claim(1, "")
+    _claim(2, "")
+    with al.contextlib.closing(al.sqlite3.connect(al.BOARD)) as db:
+        db.execute("update tasks set status = 'done' where id = 't_2'")
+        db.commit()
+    rows = [_issue(1, "agent-ready", state="CLOSED"), _issue(2, "agent-ready")]
+    (al.OUT / "is/1").mkdir(parents=True)
+    (al.OUT / "is/1/items.json").write_text(al.json.dumps(_proof(True)))
+    monkeypatch.setattr(al, "sh", lambda cmd, **k: al.json.dumps(rows if cmd[1] == "issue" else []))
+    al.reconcile()
+    script = next(al.JOBS.glob("sync-*.sh")).read_text(encoding="utf-8")
+    assert "Item 1: done. measured 1" in script and script.index("reclaim t_1") < script.index("complete t_1") and "--idempotency-key issue-2-pr" in script and "tools/pr 2" in (al.TOOLS / "issue-2.md").read_text(encoding="utf-8")
+
+
+def test_workers_python_sends_work_to_modal_and_keeps_snippets_here(tmp_path: Path) -> None:
+    kod = tmp_path / "kod/issue-7"
+    kod.mkdir(parents=True)
+    script = al.PYTHON.replace("/home/quant/kod/", f"{tmp_path}/kod/").replace("/home/quant/tools/kos", "echo MODAL").replace(f"{al.VENV}/bin/python", "echo HERE").replace("ulimit -v 3000000; ", "")
+    def where(cwd: Path, *a: str) -> str:
+        return subprocess.run(["sh", "-c", script.replace("exec echo", "echo"), "python", *a], cwd=cwd, capture_output=True, text=True).stdout.split()[0]
+    for a in (["-m", "pytest", "-q"], ["scripts/x.py"], ["-u", "x.py", "-c"], [f"{tmp_path}/kod/issue-7/x.py"], ["-X", "dev", "x.py"]):
+        assert where(kod, *a) == "MODAL", a
+    assert where(tmp_path, "x.py") == "HERE"
 
 
 def test_cards_follow_issues_dependencies_and_closing(office: Any, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -368,9 +388,9 @@ def test_auto_merge_never_takes_anything_unfinished(office: Any, change: dict[st
 def test_auto_merge_stops_for_the_owner_and_for_a_broken_main(office: Any, monkeypatch: pytest.MonkeyPatch) -> None:
     al.APPROVED.write_text('{"25": "abc"}')
     al.PR.update(statusCheckRollup=GREEN)
-    al.carry_out('EYLEM: {"do":"auto_merge","on":false}')
+    _ask('{"do":"auto_merge","on":false}')
     al.auto_merge()
-    al.carry_out('EYLEM: {"do":"auto_merge","on":true}')
+    _ask('{"do":"auto_merge","on":true}')
     al.PAUSE.touch()
     al.auto_merge()
     assert not office
@@ -390,3 +410,89 @@ def test_failed_pr_goes_back_to_its_card(office: Any, monkeypatch: pytest.Monkey
     card["status"] = "blocked"
     al.auto_merge()
     assert "kanban unblock t_3" in next(al.JOBS.glob("back-*")).read_text(encoding="utf-8") and al.read_json(al.APPROVED, {}) == {}
+
+
+def test_real_conflict_is_reported_as_one_and_other_errors_are_not(desk: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    hand_over, _, _ = desk
+    assert "conflicts with main" in hand_over({"b.txt": "other\n"}, _proof(True, True))
+    real = al.git
+    monkeypatch.setattr(al, "git", lambda repo, *a, **k: (_ for _ in ()).throw(RuntimeError("disk")) if a[:1] == ("merge",) else real(repo, *a, **k))
+    assert "conflicts" not in hand_over({"c.txt": "x\n"}, _proof(True, True))
+
+
+def test_hermes_can_open_an_issue_and_the_owner_is_told(office: Any) -> None:
+    assert "Issue açıldı (P0)" in _ask('{"do":"issue_create","title":"T","body":"B","priority":"P0","deps":[3]}')
+    cmd, body = office[-1]
+    assert "agent-ready,P0" in cmd and al.dependencies(body) == [3]
+    assert any("Issue açıldı" in f.read_text(encoding="utf-8") for f in al.OUTBOX.glob("*.txt"))
+
+
+@pytest.mark.parametrize("raw", ["{bozuk", "[1]", '{"do":"rm -rf"}', '{"do":"rule_remove","index":9}', '{"do":"issue_note"}', '{"do":"rule_add","text":"ghp_' + "a" * 36 + '"}', '{"do":"pr_close","number":25}'])
+def test_bad_requests_change_nothing(office: Any, raw: str) -> None:
+    assert "✅" not in _ask(raw) and al.owner_rules() == "" and not al.OUTBOX.exists() and not _did(office, "pr", "close")
+
+
+def test_hermes_can_merge_only_a_reviewed_commit(office: Any) -> None:
+    assert "denetimden" in _ask('{"do":"pr_merge","number":25}') and not _did(office, "pr", "merge")
+    al.APPROVED.write_text('{"25": "abc"}')
+    assert "birleşti" in _ask('{"do":"pr_merge","number":25}')
+
+
+def test_workers_follow_the_model_chosen_in_the_chat(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(al, "HOME_DIR", tmp_path)
+    work = tmp_path / "profiles/muhendis/config.yaml"
+    work.parent.mkdir(parents=True)
+    work.write_text(al.CHAT_CONFIG.replace("MAXTURNS", "250"))
+    (tmp_path / "config.yaml").write_text("agent:\n  reasoning_effort: high\n  max_turns: 40\nmodel:\n  default: glm-5.3\n  provider: opencode-go\nmemory:\n  x: 1\n")
+    al.follow_model()
+    got = work.read_text()
+    assert "default: glm-5.3" in got and "muse" not in got and "reasoning_effort: high" in got and "max_turns: 250" in got and got.count("model:") == 1
+
+
+def test_helper_scripts_are_valid_shell(tmp_path: Path) -> None:
+    for text in (al.BASLA, al.PR, al.YONET, al.PYTHON, al.SANDBOX_MAIN):
+        assert subprocess.run(["sh", "-n", "-c", text], capture_output=True).returncode == 0
+    compile(al.KOS, "kos", "exec")
+    script = al.YONET.replace("/home/quant/out/act", str(tmp_path)).replace("-gt 28", "-gt 0")
+    for arg, want in (("isler", {"do": "isler"}), ('{"do":"pr_merge","number":2}', {"do": "pr_merge", "number": 2})):
+        subprocess.run(["sh", "-c", script, "yonet", arg], capture_output=True)
+        req = next(tmp_path.glob("*.req"))
+        assert al.json.loads(req.read_text()) == want
+        req.unlink()
+
+
+def test_kos_sends_the_work_folder_and_brings_changes_back(tmp_path: Path) -> None:
+    import io
+    import tarfile
+    import threading
+    import time
+
+    root = str(tmp_path.resolve())
+    repo, run = Path(root, "kod/issue-7"), Path(root, "run")
+    (repo / "sub").mkdir(parents=True)
+    run.mkdir()
+    subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+    for name in ("a.py", "sub/ü b.py", "x.log", ".gitignore"):
+        (repo / name).write_text("*.log" if name == ".gitignore" else "1")
+    depth = len(root.split("/"))
+    script = al.KOS.replace("/home/quant/out/run", str(run)).replace("part[:4] != [\"\", \"home\", \"quant\", \"kod\"]", "False")
+    script = script.replace("len(part) < 5", "False").replace("part[:5]", f"part[:{depth + 2}]").replace("part[5:]", f"part[{depth + 2}:]").replace("part[4]", f"part[{depth + 1}]")
+    seen: dict[str, Any] = {}
+
+    def container() -> None:
+        while not (req := next(run.glob("*.req"), None)):
+            time.sleep(0.05)
+        seen.update(al.json.loads(req.read_text()))
+        with tarfile.open(req.with_suffix(".tar.gz")) as t:
+            seen["files"] = sorted(t.getnames())
+        with tarfile.open(req.with_suffix(".back"), "w:gz") as t:
+            info = tarfile.TarInfo("out.json")
+            info.size = 2
+            t.addfile(info, io.BytesIO(b"{}"))
+        req.with_suffix(".res").write_text(al.json.dumps({"code": 3, "text": "done", "changed": ["out.json"], "note": "", "seconds": 1, "usd": 0.001}))
+
+    thread = threading.Thread(target=container, daemon=True)
+    thread.start()
+    r = subprocess.run([sys.executable, "-c", script, "--big", "python", "a.py"], cwd=repo, capture_output=True, text=True, timeout=30)
+    assert r.returncode == 3 and r.stdout == "done\n" and (repo / "out.json").read_text() == "{}"
+    assert seen["files"] == [".gitignore", "a.py", "sub/ü b.py"] and (seen["name"], seen["cmd"], seen["size"]) == ("issue-7", ["python", "a.py"], "big")

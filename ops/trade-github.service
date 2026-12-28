@@ -1,0 +1,16 @@
+[Unit]
+Description=GitHub side of Hermes (trade)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=quant
+Environment=PATH=/home/quant/local/bin:/home/quant/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 -I /home/quant/.local/share/trade-agent/hermes_bridge.py github
+Restart=always
+RestartSec=30
+MemoryMax=500M
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
