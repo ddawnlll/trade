@@ -10,6 +10,7 @@ from trade.signals.cross_asset_mtf import CrossAssetTradingTransformer
 from trade.signals.daily_mtf import DailyMomentumTransformer, DailyMTFSignal
 from trade.signals.e6_tsmom import E6TSMOMSignal
 from trade.signals.house_rl_transformer import HouseCrossAssetTransformer, HouseNPZSignal, HouseRuleSignal
+from trade.signals.k2_100m import K2Body, K2Config, K2DecisionLayer, K2Model, build_k2_model
 from trade.signals.large_rl_transformer import LargeCrossAssetTradingTransformer
 from trade.signals.looped_transformer import LoopedCrossAssetTradingTransformer
 from trade.signals.meta_gate import MetaGatedSignal
@@ -28,6 +29,10 @@ __all__ = [
     "HouseCrossAssetTransformer",
     "HouseNPZSignal",
     "HouseRuleSignal",
+    "K2Body",
+    "K2Config",
+    "K2DecisionLayer",
+    "K2Model",
     "LargeCrossAssetTradingTransformer",
     "AdaptiveCarryTrendSignal",
     "LinearMetaFactorPolicy",
@@ -39,5 +44,6 @@ __all__ = [
     "SignalModel",
     "SignalOutput",
     "T4ResidualSignal",
+    "build_k2_model",
     "build_signal_model",
 ]
