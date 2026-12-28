@@ -885,19 +885,33 @@ def test_real_pilot_store_is_sealed_and_matches_measured_table() -> None:
     _need(STORE)
     if not MEASURED_CSV.exists():
         pytest.skip(f"measured pilot table missing: {MEASURED_CSV}")
+    # The measured table and its summary pin the #5 pilot scope (58
+    # coin-months). The whole local store was later extended to the full
+    # archive for the #9 OI branch, so "every file in the store" (and hence
+    # the store-wide max timestamp) no longer has to equal the pilot table's
+    # max. What's still pinned: every pilot file is present, sealed-past,
+    # and matches the table exactly -- and every other file in the store is
+    # sealed-past too (the seal check itself is unweakened).
+    measured = pd.read_csv(MEASURED_CSV, dtype={"symbol": str, "month": str})
+    assert len(measured) == 58
+    pilot_files = {
+        oi.month_parquet_path(STORE, row.symbol, row.month)
+        for row in measured.itertuples(index=False)
+        if int(row.n_rows) > 0
+    }
     month_files = [f for f in STORE.rglob("*.parquet") if f.parent != STORE]
     assert len(month_files) > 40
-    max_seen = 0
+    assert pilot_files <= set(month_files)
+    pilot_max_seen = 0
     for f in month_files:
         df = pd.read_parquet(f, columns=["create_time_ms"])
         if len(df):
             mx = int(df["create_time_ms"].max())
-            max_seen = max(max_seen, mx)
             assert mx < SEALED_CUTOFF_MS, f
-    assert 0 < max_seen < SEALED_CUTOFF_MS
-    measured = pd.read_csv(MEASURED_CSV, dtype={"symbol": str, "month": str})
-    assert len(measured) == 58
-    assert int(measured["last_ms"].dropna().max()) == max_seen
+            if f in pilot_files:
+                pilot_max_seen = max(pilot_max_seen, mx)
+    assert 0 < pilot_max_seen < SEALED_CUTOFF_MS
+    assert int(measured["last_ms"].dropna().max()) == pilot_max_seen
     assert int(measured["n_rows"].sum()) > 400_000
     assert set(measured["status"]) <= {"ok", "partial", "empty", "cached"}
     assert int((measured["status"] == "empty").sum()) >= 3  # pre-archive months + ICP hole

@@ -1,0 +1,609 @@
+{
+  "issue": 9,
+  "protocol": "exam.ROUNDS (3 rounds, 7-day gap); inner selection last 6mo of train; frozen K1 v2 engine/costs; LightGBM signal only",
+  "baseline": {
+    "preset": "k1v2_adaptive_carry_2x",
+    "stitched_sharpe_1x": 1.4880458191662016,
+    "stitched_sharpe_2x_cost": 1.1688686800909127,
+    "reference_sharpe_phase17": 1.4880458191662016,
+    "per_year_sharpe_1x": {
+      "2022": 0.8260689357810436,
+      "2023": 2.1003078378065805,
+      "2024": 1.4898512072544245
+    }
+  },
+  "n_trials": 6,
+  "branches": {
+    "no_oi": {
+      "use_oi": false,
+      "rounds": {
+        "2022": {
+          "round": 1,
+          "test_year": 2022,
+          "use_oi": false,
+          "sharpe_1x": -2.2453704868768267,
+          "sharpe_2x_cost": -2.397250496085754,
+          "max_dd_pct_1x": 36.22759486381384,
+          "monthly_comp_pct_1x": -3.5641242239621396,
+          "n_hours": 8760,
+          "liquidations_1x": 0,
+          "detail": {
+            "best_iterations": [
+              3,
+              1,
+              1
+            ],
+            "chosen_signal_maps": [
+              {
+                "thresh": 0.05,
+                "scale": 0.05
+              },
+              {
+                "thresh": 0.05,
+                "scale": 0.05
+              },
+              {
+                "thresh": 0.05,
+                "scale": 0.05
+              }
+            ],
+            "inner_ic": {
+              "ic": -0.002636023968511466,
+              "hit_rate": 0.5017415215398717,
+              "n": 5455
+            },
+            "test_ic": {
+              "ic": -0.023423937141151072,
+              "hit_rate": 0.46017699115044247,
+              "n": 10762
+            },
+            "signal_frac_test": 0.9497000461467466,
+            "n_train_rows_first_seed": 10387,
+            "n_val_rows_first_seed": 5455,
+            "feature_names": [
+              "s_E6",
+              "s_BTC_E6",
+              "s_ETH_E6",
+              "s_mkt_breadth",
+              "s_ofi_z",
+              "s_prem_slope",
+              "s_crowd_damp",
+              "s_vol_regime",
+              "r_24h_norm",
+              "vol_ratio",
+              "funding_scaled",
+              "btc_r24_norm",
+              "c2_carry168_cs",
+              "atr24_norm",
+              "squeeze_z72",
+              "fund_cs_z",
+              "m1_log_ret",
+              "m1_rv",
+              "m1_log_quote_vol",
+              "m1_trades_log",
+              "m1_taker_buy_ratio",
+              "m1_range",
+              "m1_close_mom_7d",
+              "m1_vol_spike",
+              "m1_minute_ret_std",
+              "m1_max_minute_abs_ret",
+              "m1_intraday_skew",
+              "m1_n_minutes_log"
+            ],
+            "n_features": 28,
+            "train_fit_days": 541,
+            "inner_val_days": 183,
+            "sealed_cutoff_ms": 1735689600000
+          },
+          "branch": "no_oi",
+          "round_index": 1,
+          "n_trials": 1,
+          "trial_kind": "lgbm_run_round",
+          "npz": "no_oi_r1.npz",
+          "seed_peaks_mb": [
+            1731,
+            1726,
+            1795
+          ],
+          "engine_peak_mb": 2043,
+          "trial": 1
+        },
+        "2023": {
+          "round": 2,
+          "test_year": 2023,
+          "use_oi": false,
+          "sharpe_1x": -0.18005966205939772,
+          "sharpe_2x_cost": -0.2850182847219118,
+          "max_dd_pct_1x": 2.7189138103902444,
+          "monthly_comp_pct_1x": -0.03283481356641804,
+          "n_hours": 8760,
+          "liquidations_1x": 0,
+          "detail": {
+            "best_iterations": [
+              2,
+              2,
+              1
+            ],
+            "chosen_signal_maps": [
+              {
+                "thresh": 0.05,
+                "scale": 0.05
+              },
+              {
+                "thresh": 0.0,
+                "scale": 0.05
+              },
+              {
+                "thresh": 0.0,
+                "scale": 0.2
+              }
+            ],
+            "inner_ic": {
+              "ic": -0.027901268778411394,
+              "hit_rate": 0.5078110641426209,
+              "n": 5459
+            },
+            "test_ic": {
+              "ic": -0.028490345824937157,
+              "hit_rate": 0.4817410549612689,
+              "n": 10869
+            },
+            "signal_frac_test": 0.011141552511415525,
+            "n_train_rows_first_seed": 21144,
+            "n_val_rows_first_seed": 5459,
+            "feature_names": [
+              "s_E6",
+              "s_BTC_E6",
+              "s_ETH_E6",
+              "s_mkt_breadth",
+              "s_ofi_z",
+              "s_prem_slope",
+              "s_crowd_damp",
+              "s_vol_regime",
+              "r_24h_norm",
+              "vol_ratio",
+              "funding_scaled",
+              "btc_r24_norm",
+              "c2_carry168_cs",
+              "atr24_norm",
+              "squeeze_z72",
+              "fund_cs_z",
+              "m1_log_ret",
+              "m1_rv",
+              "m1_log_quote_vol",
+              "m1_trades_log",
+              "m1_taker_buy_ratio",
+              "m1_range",
+              "m1_close_mom_7d",
+              "m1_vol_spike",
+              "m1_minute_ret_std",
+              "m1_max_minute_abs_ret",
+              "m1_intraday_skew",
+              "m1_n_minutes_log"
+            ],
+            "n_features": 28,
+            "train_fit_days": 906,
+            "inner_val_days": 183,
+            "sealed_cutoff_ms": 1735689600000
+          },
+          "branch": "no_oi",
+          "round_index": 2,
+          "n_trials": 1,
+          "trial_kind": "lgbm_run_round",
+          "npz": "no_oi_r2.npz",
+          "seed_peaks_mb": [
+            1734,
+            1734,
+            1820
+          ],
+          "engine_peak_mb": 2040,
+          "trial": 2
+        },
+        "2024": {
+          "round": 3,
+          "test_year": 2024,
+          "use_oi": false,
+          "sharpe_1x": -1.0570214890702712,
+          "sharpe_2x_cost": -1.4191993079389662,
+          "max_dd_pct_1x": 34.61878289511324,
+          "monthly_comp_pct_1x": -2.2213700933392366,
+          "n_hours": 8784,
+          "liquidations_1x": 0,
+          "detail": {
+            "best_iterations": [
+              1,
+              1,
+              1
+            ],
+            "chosen_signal_maps": [
+              {
+                "thresh": 0.0,
+                "scale": 0.2
+              },
+              {
+                "thresh": 0.0,
+                "scale": 0.2
+              },
+              {
+                "thresh": 0.0,
+                "scale": 0.4
+              }
+            ],
+            "inner_ic": {
+              "ic": -0.09769186060638126,
+              "hit_rate": 0.4703171091445428,
+              "n": 5440
+            },
+            "test_ic": {
+              "ic": -0.010171193123465675,
+              "hit_rate": 0.5187782596659593,
+              "n": 10848
+            },
+            "signal_frac_test": 1.0,
+            "n_train_rows_first_seed": 32031,
+            "n_val_rows_first_seed": 5440,
+            "feature_names": [
+              "s_E6",
+              "s_BTC_E6",
+              "s_ETH_E6",
+              "s_mkt_breadth",
+              "s_ofi_z",
+              "s_prem_slope",
+              "s_crowd_damp",
+              "s_vol_regime",
+              "r_24h_norm",
+              "vol_ratio",
+              "funding_scaled",
+              "btc_r24_norm",
+              "c2_carry168_cs",
+              "atr24_norm",
+              "squeeze_z72",
+              "fund_cs_z",
+              "m1_log_ret",
+              "m1_rv",
+              "m1_log_quote_vol",
+              "m1_trades_log",
+              "m1_taker_buy_ratio",
+              "m1_range",
+              "m1_close_mom_7d",
+              "m1_vol_spike",
+              "m1_minute_ret_std",
+              "m1_max_minute_abs_ret",
+              "m1_intraday_skew",
+              "m1_n_minutes_log"
+            ],
+            "n_features": 28,
+            "train_fit_days": 1271,
+            "inner_val_days": 183,
+            "sealed_cutoff_ms": 1735689600000
+          },
+          "branch": "no_oi",
+          "round_index": 3,
+          "n_trials": 1,
+          "trial_kind": "lgbm_run_round",
+          "npz": "no_oi_r3.npz",
+          "seed_peaks_mb": [
+            1819,
+            1827,
+            1827
+          ],
+          "engine_peak_mb": 1961,
+          "trial": 3
+        }
+      },
+      "stitched": {
+        "sharpe_1x": -1.2938142506589512,
+        "max_dd_pct": 55.65636294025198,
+        "monthly_comp_pct": -1.9504615358973854,
+        "t_hours": 26304
+      }
+    },
+    "with_oi": {
+      "use_oi": true,
+      "rounds": {
+        "2022": {
+          "round": 1,
+          "test_year": 2022,
+          "use_oi": true,
+          "sharpe_1x": -1.9586597641588235,
+          "sharpe_2x_cost": -2.009810300882946,
+          "max_dd_pct_1x": 36.037979525972716,
+          "monthly_comp_pct_1x": -3.5342118265654476,
+          "n_hours": 8760,
+          "liquidations_1x": 0,
+          "detail": {
+            "best_iterations": [
+              1,
+              1,
+              1
+            ],
+            "chosen_signal_maps": [
+              {
+                "thresh": 0.0,
+                "scale": 0.05
+              },
+              {
+                "thresh": 0.0,
+                "scale": 0.05
+              },
+              {
+                "thresh": 0.0,
+                "scale": 0.05
+              }
+            ],
+            "inner_ic": {
+              "ic": -0.03456117300612596,
+              "hit_rate": 0.5017415215398717,
+              "n": 5455
+            },
+            "test_ic": {
+              "ic": -0.0133638907611589,
+              "hit_rate": 0.46017699115044247,
+              "n": 10762
+            },
+            "signal_frac_test": 1.0,
+            "n_train_rows_first_seed": 10387,
+            "n_val_rows_first_seed": 5455,
+            "feature_names": [
+              "s_E6",
+              "s_BTC_E6",
+              "s_ETH_E6",
+              "s_mkt_breadth",
+              "s_ofi_z",
+              "s_prem_slope",
+              "s_crowd_damp",
+              "s_vol_regime",
+              "r_24h_norm",
+              "vol_ratio",
+              "funding_scaled",
+              "btc_r24_norm",
+              "c2_carry168_cs",
+              "atr24_norm",
+              "squeeze_z72",
+              "fund_cs_z",
+              "m1_log_ret",
+              "m1_rv",
+              "m1_log_quote_vol",
+              "m1_trades_log",
+              "m1_taker_buy_ratio",
+              "m1_range",
+              "m1_close_mom_7d",
+              "m1_vol_spike",
+              "m1_minute_ret_std",
+              "m1_max_minute_abs_ret",
+              "m1_intraday_skew",
+              "m1_n_minutes_log",
+              "oi_log_sum_oi_value",
+              "oi_change_1d",
+              "oi_log_sum_oi",
+              "oi_toptrader_ls_mean",
+              "oi_count_ls_mean",
+              "oi_taker_ls_mean",
+              "oi_slots_log"
+            ],
+            "n_features": 35,
+            "train_fit_days": 541,
+            "inner_val_days": 183,
+            "sealed_cutoff_ms": 1735689600000
+          },
+          "branch": "with_oi",
+          "round_index": 1,
+          "n_trials": 1,
+          "trial_kind": "lgbm_run_round",
+          "npz": "with_oi_r1.npz",
+          "seed_peaks_mb": [
+            1836,
+            1837,
+            1838
+          ],
+          "engine_peak_mb": 2044,
+          "trial": 4
+        },
+        "2023": {
+          "round": 2,
+          "test_year": 2023,
+          "use_oi": true,
+          "sharpe_1x": 0.3948778358380515,
+          "sharpe_2x_cost": -0.6156101500369218,
+          "max_dd_pct_1x": 17.594488616490235,
+          "monthly_comp_pct_1x": 0.5688305033205499,
+          "n_hours": 8760,
+          "liquidations_1x": 0,
+          "detail": {
+            "best_iterations": [
+              1,
+              1,
+              1
+            ],
+            "chosen_signal_maps": [
+              {
+                "thresh": 0.0,
+                "scale": 0.2
+              },
+              {
+                "thresh": 0.0,
+                "scale": 0.2
+              },
+              {
+                "thresh": 0.0,
+                "scale": 0.05
+              }
+            ],
+            "inner_ic": {
+              "ic": -0.09484026236169232,
+              "hit_rate": 0.4881455614776695,
+              "n": 5459
+            },
+            "test_ic": {
+              "ic": -0.009819742735355913,
+              "hit_rate": 0.5100516414607156,
+              "n": 10869
+            },
+            "signal_frac_test": 1.0,
+            "n_train_rows_first_seed": 21144,
+            "n_val_rows_first_seed": 5459,
+            "feature_names": [
+              "s_E6",
+              "s_BTC_E6",
+              "s_ETH_E6",
+              "s_mkt_breadth",
+              "s_ofi_z",
+              "s_prem_slope",
+              "s_crowd_damp",
+              "s_vol_regime",
+              "r_24h_norm",
+              "vol_ratio",
+              "funding_scaled",
+              "btc_r24_norm",
+              "c2_carry168_cs",
+              "atr24_norm",
+              "squeeze_z72",
+              "fund_cs_z",
+              "m1_log_ret",
+              "m1_rv",
+              "m1_log_quote_vol",
+              "m1_trades_log",
+              "m1_taker_buy_ratio",
+              "m1_range",
+              "m1_close_mom_7d",
+              "m1_vol_spike",
+              "m1_minute_ret_std",
+              "m1_max_minute_abs_ret",
+              "m1_intraday_skew",
+              "m1_n_minutes_log",
+              "oi_log_sum_oi_value",
+              "oi_change_1d",
+              "oi_log_sum_oi",
+              "oi_toptrader_ls_mean",
+              "oi_count_ls_mean",
+              "oi_taker_ls_mean",
+              "oi_slots_log"
+            ],
+            "n_features": 35,
+            "train_fit_days": 906,
+            "inner_val_days": 183,
+            "sealed_cutoff_ms": 1735689600000
+          },
+          "branch": "with_oi",
+          "round_index": 2,
+          "n_trials": 1,
+          "trial_kind": "lgbm_run_round",
+          "npz": "with_oi_r2.npz",
+          "seed_peaks_mb": [
+            1842,
+            1842,
+            1840
+          ],
+          "engine_peak_mb": 1955,
+          "trial": 5
+        },
+        "2024": {
+          "round": 3,
+          "test_year": 2024,
+          "use_oi": true,
+          "sharpe_1x": -1.408117888132429,
+          "sharpe_2x_cost": -2.230025505410037,
+          "max_dd_pct_1x": 40.65945454300771,
+          "monthly_comp_pct_1x": -3.0130835284421176,
+          "n_hours": 8784,
+          "liquidations_1x": 0,
+          "detail": {
+            "best_iterations": [
+              1,
+              3,
+              11
+            ],
+            "chosen_signal_maps": [
+              {
+                "thresh": 0.0,
+                "scale": 0.2
+              },
+              {
+                "thresh": 0.05,
+                "scale": 0.05
+              },
+              {
+                "thresh": 0.0,
+                "scale": 0.05
+              }
+            ],
+            "inner_ic": {
+              "ic": 0.02616037169947532,
+              "hit_rate": 0.5110619469026548,
+              "n": 5440
+            },
+            "test_ic": {
+              "ic": -0.002756236813267712,
+              "hit_rate": 0.5167481775399095,
+              "n": 10848
+            },
+            "signal_frac_test": 1.0,
+            "n_train_rows_first_seed": 32031,
+            "n_val_rows_first_seed": 5440,
+            "feature_names": [
+              "s_E6",
+              "s_BTC_E6",
+              "s_ETH_E6",
+              "s_mkt_breadth",
+              "s_ofi_z",
+              "s_prem_slope",
+              "s_crowd_damp",
+              "s_vol_regime",
+              "r_24h_norm",
+              "vol_ratio",
+              "funding_scaled",
+              "btc_r24_norm",
+              "c2_carry168_cs",
+              "atr24_norm",
+              "squeeze_z72",
+              "fund_cs_z",
+              "m1_log_ret",
+              "m1_rv",
+              "m1_log_quote_vol",
+              "m1_trades_log",
+              "m1_taker_buy_ratio",
+              "m1_range",
+              "m1_close_mom_7d",
+              "m1_vol_spike",
+              "m1_minute_ret_std",
+              "m1_max_minute_abs_ret",
+              "m1_intraday_skew",
+              "m1_n_minutes_log",
+              "oi_log_sum_oi_value",
+              "oi_change_1d",
+              "oi_log_sum_oi",
+              "oi_toptrader_ls_mean",
+              "oi_count_ls_mean",
+              "oi_taker_ls_mean",
+              "oi_slots_log"
+            ],
+            "n_features": 35,
+            "train_fit_days": 1271,
+            "inner_val_days": 183,
+            "sealed_cutoff_ms": 1735689600000
+          },
+          "branch": "with_oi",
+          "round_index": 3,
+          "n_trials": 1,
+          "trial_kind": "lgbm_run_round",
+          "npz": "with_oi_r3.npz",
+          "seed_peaks_mb": [
+            1847,
+            1847,
+            1847
+          ],
+          "engine_peak_mb": 2045,
+          "trial": 6
+        }
+      },
+      "stitched": {
+        "sharpe_1x": -0.9172164354475594,
+        "max_dd_pct": 56.28681894895558,
+        "monthly_comp_pct": -2.0105746019946857,
+        "t_hours": 26304
+      }
+    }
+  },
+  "n_lgbm_fits": 18,
+  "hourly_npz": "lgbm_hourly.npz (gitignored *.npz; regenerate with research/phase18/run_lgbm_rounds.py; keys: k1v2_{2022,2023,2024}_{1x,2x}, lgbm_{no_oi,with_oi}_{2022,2023,2024}_{1x,2x})"
+}
