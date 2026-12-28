@@ -1,0 +1,189 @@
+{
+ "all_seal_clean": true,
+ "exam_days": 1096,
+ "exam_window": [
+  "2022-01-01",
+  "2024-12-31"
+ ],
+ "issue": 6,
+ "notes": [
+  "Fear/greed calendar holes 2018-04-14..16 and 2024-10-26 are absent from the publisher payload itself (verified against the raw response); stored as absent, never zero-filled.",
+  "T10Y2Y contains 4 explicit 0.0 values (real observations, kept).",
+  "CoinMetrics window 2009-01-03..2024-12-31 followed 59 pages of 100 rows; stored for coverage only, model-blocked (CC BY-NC).",
+  "CPIAUCSL/UNRATE are ALFRED first vintages (vintage_date=2024-12-31), monthly, 59 rows each in the 2020-01-01..2024-12-31 window."
+ ],
+ "series": [
+  {
+   "exam_n": 1096,
+   "file": "coinmetrics_btc_AdrActCnt.parquet",
+   "first_event": "2009-01-03",
+   "lag_days": [
+    2
+   ],
+   "last_event": "2024-12-31",
+   "missing_calendar_days": 0,
+   "missing_calendar_n": 0,
+   "model_allowed": false,
+   "n_rows": 5842,
+   "parquet_bytes": 84588,
+   "series": "onchain_adractcnt",
+   "source": "coinmetrics_onchain",
+   "vintage_date": null
+  },
+  {
+   "exam_n": 1096,
+   "file": "defillama_stablecoin.parquet",
+   "first_event": "2017-11-29",
+   "lag_days": [
+    1
+   ],
+   "last_event": "2024-12-31",
+   "missing_calendar_days": 0,
+   "missing_calendar_n": 0,
+   "model_allowed": false,
+   "n_rows": 2590,
+   "parquet_bytes": 42672,
+   "series": "stablecoin_supply_total",
+   "source": "defillama_stablecoins",
+   "vintage_date": null
+  },
+  {
+   "exam_n": 1095,
+   "file": "fear_greed.parquet",
+   "first_event": "2018-02-01",
+   "lag_days": [
+    1
+   ],
+   "last_event": "2024-12-31",
+   "missing_calendar_days": 4,
+   "missing_calendar_n": 4,
+   "model_allowed": true,
+   "n_rows": 2522,
+   "parquet_bytes": 29717,
+   "series": "fear_greed_value",
+   "source": "fear_greed",
+   "vintage_date": null
+  },
+  {
+   "exam_n": 35,
+   "file": "fred_CPIAUCSL_v20241231.parquet",
+   "first_event": "2020-01-01",
+   "lag_days": [
+    7
+   ],
+   "last_event": "2024-11-01",
+   "missing_calendar_days": 1708,
+   "missing_calendar_n": 1708,
+   "model_allowed": true,
+   "n_rows": 59,
+   "parquet_bytes": 5478,
+   "series": "macro_cpi",
+   "source": "fred_macro",
+   "vintage_date": "2024-12-31"
+  },
+  {
+   "exam_n": 749,
+   "file": "fred_DGS10.parquet",
+   "first_event": "2020-01-02",
+   "lag_days": [
+    7
+   ],
+   "last_event": "2024-12-31",
+   "missing_calendar_days": 575,
+   "missing_calendar_n": 575,
+   "model_allowed": true,
+   "n_rows": 1251,
+   "parquet_bytes": 17948,
+   "series": "macro_dgs10",
+   "source": "fred_macro",
+   "vintage_date": null
+  },
+  {
+   "exam_n": 749,
+   "file": "fred_T10Y2Y.parquet",
+   "first_event": "2020-01-02",
+   "lag_days": [
+    7
+   ],
+   "last_event": "2024-12-31",
+   "missing_calendar_days": 575,
+   "missing_calendar_n": 575,
+   "model_allowed": true,
+   "n_rows": 1251,
+   "parquet_bytes": 17607,
+   "series": "macro_t10y2y",
+   "source": "fred_macro",
+   "vintage_date": null
+  },
+  {
+   "exam_n": 35,
+   "file": "fred_UNRATE_v20241231.parquet",
+   "first_event": "2020-01-01",
+   "lag_days": [
+    7
+   ],
+   "last_event": "2024-11-01",
+   "missing_calendar_days": 1708,
+   "missing_calendar_n": 1708,
+   "model_allowed": true,
+   "n_rows": 59,
+   "parquet_bytes": 5152,
+   "series": "macro_unrate",
+   "source": "fred_macro",
+   "vintage_date": "2024-12-31"
+  },
+  {
+   "exam_n": 772,
+   "file": "fred_VIXCLS.parquet",
+   "first_event": "2020-01-02",
+   "lag_days": [
+    7
+   ],
+   "last_event": "2024-12-31",
+   "missing_calendar_days": 549,
+   "missing_calendar_n": 549,
+   "model_allowed": true,
+   "n_rows": 1277,
+   "parquet_bytes": 20329,
+   "series": "macro_vix",
+   "source": "fred_macro",
+   "vintage_date": null
+  },
+  {
+   "exam_n": 1096,
+   "file": "wikipedia_Bitcoin.parquet",
+   "first_event": "2015-07-01",
+   "lag_days": [
+    1
+   ],
+   "last_event": "2024-12-31",
+   "missing_calendar_days": 0,
+   "missing_calendar_n": 0,
+   "model_allowed": true,
+   "n_rows": 3472,
+   "parquet_bytes": 49671,
+   "series": "attention_pageviews",
+   "source": "wikipedia_attention",
+   "vintage_date": null
+  },
+  {
+   "exam_n": 1096,
+   "file": "wikipedia_Ethereum.parquet",
+   "first_event": "2015-07-01",
+   "lag_days": [
+    1
+   ],
+   "last_event": "2024-12-31",
+   "missing_calendar_days": 0,
+   "missing_calendar_n": 0,
+   "model_allowed": true,
+   "n_rows": 3472,
+   "parquet_bytes": 47015,
+   "series": "attention_pageviews",
+   "source": "wikipedia_attention",
+   "vintage_date": null
+  }
+ ],
+ "store_files": 10,
+ "total_parquet_bytes": 320177
+}

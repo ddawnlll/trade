@@ -245,6 +245,13 @@ def test_registry_covers_each_data_source_kind() -> None:
         assert callable(src.builder)
         assert src.time_col == "ts_ms"
         assert src.cut_ms < leakage.SEALED_CUTOFF_MS
+    # internet_daily is the one exception: its grid is bitemporal, so the
+    # probe's time axis is the series (event) day, not a decision stamp.
+    assert "internet_daily" in LEAKAGE_SOURCES
+    src = LEAKAGE_SOURCES["internet_daily"]
+    assert callable(src.builder)
+    assert src.time_col == "event_ms"
+    assert src.cut_ms < leakage.SEALED_CUTOFF_MS
 
 
 def test_panel_features_future_invariant_v1() -> None:
@@ -382,3 +389,65 @@ def test_oi_align_to_grid_never_shows_value_early() -> None:
     assert np.isnan(got[0])                          # nothing visible at its own stamp
     assert got[1] == 1.0 and got[2] == 2.0 and got[3] == 3.0
     assert (grid["obs_time_ms"].to_numpy()[:4] == np.array([-1, t0, t0 + step, t0 + 2 * step])).all()
+
+
+def test_internet_align_never_shows_value_early() -> None:
+    """Daily internet alignment (issue #6): future corruption cannot move the past.
+
+    Builds a small synthetic bitemporal frame (fear/greed: 1-day lag) and
+    runs the production ``align_daily`` through the leakage probe: values
+    after the cut are mangled, every grid point at/before the cut must
+    stay bit-identical, and the mangled future must actually move.
+    """
+    from trade.data import internet_daily as itd
+    from trade.data.internet_daily import DAY_MS as _DAY
+
+    t0 = itd.date_ms("2024-01-01")
+    parsed = pd.DataFrame({
+        "date": ["2024-01-01", "2024-01-02", "2024-01-03", "2024-01-04", "2024-01-05"],
+        "event_ms": [t0 + i * _DAY for i in range(5)],
+        "value": [10.0, 20.0, 30.0, 40.0, 50.0],
+    })
+    daily = itd.make_daily_frame("fear_greed", "fear_greed_value", parsed)
+    frame = daily.rename(columns={"event_ms": "event_ms"}).copy()
+    frame["ts_ms"] = frame["event_ms"]  # probe axis = event day
+
+    def build(f: pd.DataFrame) -> dict[str, np.ndarray]:
+        # Row-aligned: each row shows the value align_daily would show on
+        # that row's decision day (event day + 1-day fear/greed lag).
+        g = itd.align_daily(f, t0, t0 + 7 * _DAY, source_key="fear_greed")
+        grid_vals = g["value"].to_numpy(dtype=np.float64)
+        grid_ts = g["ts_ms"].to_numpy(dtype=np.int64)
+        row_decision = f["event_ms"].to_numpy(dtype=np.int64) + _DAY
+        pos = np.searchsorted(grid_ts, row_decision, side="left")
+        out = np.full(len(f), np.nan, dtype=np.float64)
+        ok = (pos >= 0) & (pos < len(grid_vals))
+        out[ok] = grid_vals[pos[ok]]
+        return {"grid_value": out}
+
+    cut = t0 + 2 * _DAY  # 2024-01-03 (event axis)
+    res = future_perturbation_invariance(frame, build, ts_col="ts_ms", cut_ms=cut, source="internet_daily_synth")
+    assert res.invariant is True, res.detail
+    assert res.n_rows_after == 2
+    clean = build(frame)["grid_value"]
+    # Row for event 2024-01-03 (index 2): decision day 2024-01-04 shows the
+    # 2024-01-03 value (30) -- its own value enters only at event+lag,
+    # never on its own event day.
+    assert clean[2] == 30.0
+    # Row for event 2024-01-01 (index 0): decision day 2024-01-02 shows 10.
+    assert clean[0] == 10.0
+
+
+def test_internet_registered_source_is_future_invariant_when_store_present() -> None:
+    """The registered internet_daily probe on the real measured store (skips cleanly)."""
+    src = LEAKAGE_SOURCES["internet_daily"]
+    root = Path("/home/quant/work/phase18_internet")
+    if not (root / "fear_greed.parquet").exists():
+        pytest.skip(f"internet store absent under {root}; synthetic probe above covers the alignment")
+    frame = src.load(root)  # type: ignore[operator]
+    build = src.builder()
+    res = future_perturbation_invariance(
+        frame, build, ts_col=src.time_col, cut_ms=src.cut_ms, source=src.name
+    )
+    assert res.invariant is True, res.detail
+    assert res.n_rows_after > 0
