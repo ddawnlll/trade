@@ -22,7 +22,7 @@ from trade.config import (
     RiskConfig,
     StrategyConfig,
 )
-from trade.data.binance_public import BinancePublicClient
+from trade.data.binance_public import BinanceGeoBlockedError, BinancePublicClient
 from trade.portfolio.covariance import HOURS_PER_YEAR, SIGMA_ANN_FLOOR_DEFAULT, estimate_shrunk_covariance_ann
 from trade.portfolio.rounding import SymbolSpec, round_portfolio_gmax
 from trade.portfolio.sizing import apply_exec_slice, compute_no_trade_buffer, vol_norm_weights
@@ -495,8 +495,13 @@ def _fetch_0105_1m_open(
     ref_ms: int,
     *,
     min_start_ms: int | None = None,
+    fetch_errors: dict[str, str] | None = None,
 ) -> float | None:
-    """Fetch open price of the exact 01:05 UTC 1m candle for late runs."""
+    """Fetch open price of the exact 01:05 UTC 1m candle for late runs.
+
+    A fetch failure is recorded in ``fetch_errors`` (issue #19: never swallowed);
+    a genuinely absent candle is not an error.
+    """
     target_open_ms = int(ref_ms) + LATE_PRICE_OFFSET_MS
     if min_start_ms is not None and target_open_ms < int(min_start_ms):
         return None
@@ -511,7 +516,9 @@ def _fetch_0105_1m_open(
             start_time_ms=target_open_ms,
             end_time_ms=target_open_ms + MINUTE_MS - 1,
         )
-    except Exception:
+    except Exception as exc:
+        if fetch_errors is not None:
+            fetch_errors[f"late_0105:{sym}"] = type(exc).__name__
         return None
     if df is None or len(df) == 0 or "open_time" not in df.columns or "open" not in df.columns:
         return None
@@ -528,8 +535,13 @@ def _build_tickers_asof_0100_utc(
     ref_ms: int,
     *,
     min_start_ms: int | None = None,
+    fetch_errors: dict[str, str] | None = None,
 ) -> pd.DataFrame:
-    """Build causal 24h quoteVolume table strictly ending at 01:00 UTC (ref_ms) from 1h klines."""
+    """Build causal 24h quoteVolume table strictly ending at 01:00 UTC (ref_ms) from 1h klines.
+
+    A per-symbol fetch failure is recorded in ``fetch_errors`` when given
+    (issue #19: never swallowed) and that symbol is skipped, as before.
+    """
     win_start = int(ref_ms) - 24 * HOUR_MS
     if min_start_ms is not None:
         win_start = max(win_start, int(min_start_ms))
@@ -547,7 +559,9 @@ def _build_tickers_asof_0100_utc(
                 start_time_ms=win_start,
                 end_time_ms=win_end,
             )
-        except Exception:
+        except Exception as exc:
+            if fetch_errors is not None:
+                fetch_errors[f"late_tickers:{sym}"] = type(exc).__name__
             continue
         if df is None or len(df) == 0 or "quote_volume" not in df.columns:
             continue
@@ -712,11 +726,23 @@ class PaperTradingEngine:
                 "orders": [],
             }
 
-        specs = self.client.fetch_exchange_info()
-        if late_run:
+        fetch_fatal: dict[str, str] | None = None
+        carried_fetch_errors: dict[str, str] = {}
+        try:
+            specs = self.client.fetch_exchange_info()
+        except BinanceGeoBlockedError:
+            specs = {}
+            fetch_fatal = {"exchange_info": "BinanceGeoBlockedError"}
+        except Exception as exc:
+            specs = {}
+            fetch_fatal = {"exchange_info": type(exc).__name__}
+        if fetch_fatal is None and late_run:
             # Late run (> 01:15 UTC): select universe strictly from 24h quoteVolume ending at 01:00 UTC,
             # and fetch 01:05 UTC 1m open prices instead of wall-clock bookTicker / 24hr tickers.
-            tickers = _build_tickers_asof_0100_utc(self.client, specs, ref_ms, min_start_ms=min_start_ms)
+            _late_errors: dict[str, str] = {}
+            tickers = _build_tickers_asof_0100_utc(
+                self.client, specs, ref_ms, min_start_ms=min_start_ms, fetch_errors=_late_errors
+            )
             universe, rank_map = _select_live_universe(tickers, specs, self.account)
             fetch_syms = list(universe)
             if self.strategy.signal_family in ("n4_btcspill", "s1_e6_btc", "k1_c3_house_static", "k1v2_adaptive_carry") and "BTCUSDT" not in fetch_syms:
@@ -728,7 +754,9 @@ class PaperTradingEngine:
             books = {}
             missing_late_syms: list[str] = []
             for sym in fetch_syms:
-                px_0105 = _fetch_0105_1m_open(self.client, sym, ref_ms, min_start_ms=min_start_ms)
+                px_0105 = _fetch_0105_1m_open(
+                    self.client, sym, ref_ms, min_start_ms=min_start_ms, fetch_errors=_late_errors
+                )
                 if px_0105 is not None:
                     books[sym] = (px_0105, px_0105, px_0105)
                 else:
@@ -773,7 +801,7 @@ class PaperTradingEngine:
                     "liquidated": False,
                     "breaker_halted": bool(breaker.halted_today),
                     "margin_eq_over_mm": None,
-                    "fetch_errors": {"late_0105_missing": ",".join(missing_late_syms[:20])},
+                    "fetch_errors": {**_late_errors, "late_0105_missing": ",".join(missing_late_syms[:20])} if _late_errors else {"late_0105_missing": ",".join(missing_late_syms[:20])},
                     "positions": positions,
                     "orders": [],
                 }
@@ -788,16 +816,85 @@ class PaperTradingEngine:
                     with self.ledger_path.open("a", encoding="utf-8") as fh:
                         fh.write(json.dumps(skip_event) + "\n")
                 return skip_event
-        else:
-            tickers = self.client.fetch_24h_tickers()
-            books = self.client.fetch_book_tickers()
-            universe, rank_map = _select_live_universe(tickers, specs, self.account)
-            fetch_syms = list(universe)
-            if self.strategy.signal_family in ("n4_btcspill", "s1_e6_btc", "k1_c3_house_static", "k1v2_adaptive_carry") and "BTCUSDT" not in fetch_syms:
-                fetch_syms.append("BTCUSDT")
-            for held_sym in positions:
-                if held_sym not in fetch_syms:
-                    fetch_syms.append(held_sym)
+            # Late errors must also reach every event built below on the
+            # success path (issue #19: never swallowed).
+            carried_fetch_errors.update(_late_errors)
+        elif fetch_fatal is None:
+            try:
+                tickers = self.client.fetch_24h_tickers()
+            except BinanceGeoBlockedError:
+                fetch_fatal = {"tickers_24h": "BinanceGeoBlockedError"}
+                tickers = None
+            except Exception as exc:
+                fetch_fatal = {"tickers_24h": type(exc).__name__}
+                tickers = None
+            if fetch_fatal is None:
+                try:
+                    books = self.client.fetch_book_tickers()
+                except BinanceGeoBlockedError:
+                    fetch_fatal = {"book_tickers": "BinanceGeoBlockedError"}
+                    books = {}
+                except Exception as exc:
+                    fetch_fatal = {"book_tickers": type(exc).__name__}
+                    books = {}
+            else:
+                books = {}
+            if fetch_fatal is None:
+                universe, rank_map = _select_live_universe(tickers, specs, self.account)
+                fetch_syms = list(universe)
+                if self.strategy.signal_family in ("n4_btcspill", "s1_e6_btc", "k1_c3_house_static", "k1v2_adaptive_carry") and "BTCUSDT" not in fetch_syms:
+                    fetch_syms.append("BTCUSDT")
+                for held_sym in positions:
+                    if held_sym not in fetch_syms:
+                        fetch_syms.append(held_sym)
+
+        if fetch_fatal is not None:
+            # Top-level fetch failed (e.g. HTTP 451 geo-block): never run a
+            # half-blind step and never swallow the error (issue #19).
+            today_str = datetime.fromtimestamp(ref_ms / 1000.0, tz=timezone.utc).date().isoformat()
+            skip_event = {
+                "ts_utc": datetime.fromtimestamp(ref_ms / 1000.0, tz=timezone.utc).isoformat(),
+                "wall_ts_utc": wall_ts_utc,
+                "late_run": bool(late_run),
+                "skipped_fetch_fatal": True,
+                "mode": "PAPER_DRY_RUN" if dry_run else "PAPER_LIVE",
+                "idempotent_skip": False,
+                "reason": "top-level market-data fetch failed",
+                "live_orders_disabled": LIVE_ORDERS_DISABLED,
+                "profile": self.profile,
+                "strategy": self.strategy.name,
+                "universe": self.account.universe,
+                "universe_symbols": [],
+                "equity_before_usdt": round(equity, 4),
+                "equity_after_usdt": round(equity, 4),
+                "drawdown_frac": round(max(0.0, 1.0 - equity / max(peak_eq_state, 1e-12)), 6),
+                "funding_income_usdt": 0.0,
+                "gross_after_ratio": 0.0,
+                "est_cost_usdt": 0.0,
+                "modeled_fee_usdt": 0.0,
+                "modeled_spread_usdt": 0.0,
+                "modeled_slippage_usdt": 0.0,
+                "orderbook_spread_bps_median": None,
+                "orderbook_spread_bps_mean": None,
+                "missed_days": [today_str],
+                "liquidated": False,
+                "breaker_halted": bool(breaker.halted_today),
+                "margin_eq_over_mm": None,
+                "fetch_errors": fetch_fatal,
+                "positions": positions,
+                "orders": [],
+            }
+            if not dry_run:
+                self.state_dir.mkdir(parents=True, exist_ok=True)
+                missed_hist = list(state.get("missed_days_history", []) or [])
+                if today_str not in missed_hist:
+                    missed_hist.append(today_str)
+                state_upd = dict(state)
+                state_upd["missed_days_history"] = missed_hist
+                _atomic_write_text(self.state_path, json.dumps(state_upd, indent=2))
+                with self.ledger_path.open("a", encoding="utf-8") as fh:
+                    fh.write(json.dumps(skip_event) + "\n")
+            return skip_event
 
         kline_start = max(min_start_ms, ref_ms - 800 * HOUR_MS) if min_start_ms is not None else None
         prem_start = max(min_start_ms, ref_ms - 200 * HOUR_MS) if min_start_ms is not None else None
@@ -817,7 +914,7 @@ class PaperTradingEngine:
         klines_map: dict[str, pd.DataFrame] = {}
         funding_map: dict[str, pd.DataFrame] = {}
         universe_fph_map: dict[str, np.ndarray] = {}
-        fetch_errors: dict[str, str] = {}
+        fetch_errors: dict[str, str] = dict(carried_fetch_errors)
 
         default_last_open = ((ref_ms - HOUR_MS) // HOUR_MS) * HOUR_MS
         default_grid_168 = np.arange(default_last_open - 167 * HOUR_MS, default_last_open + HOUR_MS, HOUR_MS, dtype=np.int64)
