@@ -228,3 +228,18 @@ def test_pr_page_is_english_visual_and_takes_facts_from_the_runner() -> None:
     assert title == "Minute data" and "306 passed · 5 skipped · 0 files failed" in body and "Part of #3" in body
     assert f"blob/f00/{fig}?raw=true" in body and "evil.example" not in body and "```mermaid" in body and "| `a.py` | +9 | −1 |" in body
     assert al.good_pr_text(page) and not al.good_pr_text("# Dakikalık veri\nçok güzel ğğğ üüü şşş ııı\n```mermaid") and not al.good_pr_text("# Title\nonly text")
+
+
+def test_timeout_kills_grandchildren_in_other_sessions() -> None:
+    code = "import subprocess,sys;p=subprocess.Popen(['sleep','60'],start_new_session=True);print(p.pid,flush=True);p.wait()"
+    p = subprocess.Popen([al.sys.executable, "-c", code], stdout=subprocess.PIPE, text=True)
+    assert p.stdout
+    child = int(p.stdout.readline())
+    al.kill_tree(p.pid)
+    p.wait(timeout=10)
+    for _ in range(50):
+        state = subprocess.run(["ps", "-o", "stat=", "-p", str(child)], capture_output=True, text=True).stdout.strip()
+        if not state or state.startswith("Z"):
+            return
+        al.time.sleep(0.1)
+    raise AssertionError("grandchild survived")

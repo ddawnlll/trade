@@ -15,6 +15,7 @@ import os
 import re
 import secrets
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -42,7 +43,7 @@ VERSION = "v0.18."  # every merge made from Telegram gets the next number as a g
 BLOCKING = ("FAILURE", "ERROR", "CANCELLED", "TIMED_OUT", "ACTION_REQUIRED", "STARTUP_FAILURE")
 MAX_ROUNDS = 3
 MAX_TASKS_PER_DAY = 12
-MIN_FREE_GB = 12
+MIN_FREE_GB = 8
 DEV_SECONDS, AUDIT_SECONDS, TEST_SECONDS = 5400, 1500, 2700  # one 431-day replay test takes ~15 min on the server
 MAX_DIFF_LINES, MAX_FILE_BYTES = 4000, 1_000_000
 COOLDOWN_S = 24 * 3600
@@ -199,6 +200,26 @@ def pick(issues: list[dict[str, Any]], open_heads: set[str], cooldown: dict[str,
 # ---------------------------------------------------------------- sandbox
 
 
+def kill_tree(root: int) -> None:
+    """Kill a process and everything below it, children first.
+
+    Killing only `pasta` is not enough: AppArmor blocks the death signal it should pass to bwrap, so the
+    sandbox used to live on without internet (this is how 2,204 downloads of issue #3 became errors).
+    """
+    kids: dict[int, list[int]] = {}
+    for line in sh(["ps", "-eo", "pid=,ppid="]).splitlines():
+        pid, ppid = map(int, line.split())
+        kids.setdefault(ppid, []).append(pid)
+    order = [root]
+    for pid in order:
+        order += kids.get(pid, [])
+    for pid in reversed(order):
+        try:
+            os.kill(pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+
+
 def sandbox(repo: Path, out: Path, cmd: list[str], *, llm: bool, repo_rw: bool, timeout: float) -> tuple[int, str]:
     work = "/home/quant/work"
     a = ["bwrap", "--die-with-parent", "--unshare-pid", "--unshare-ipc", "--new-session", "--ro-bind", "/usr", "/usr", "--ro-bind", "/etc", "/etc"]
@@ -238,7 +259,7 @@ def sandbox(repo: Path, out: Path, cmd: list[str], *, llm: bool, repo_rw: bool, 
         text, _ = p.communicate(timeout=timeout)
         return p.returncode, text
     except subprocess.TimeoutExpired:
-        p.kill()
+        kill_tree(p.pid)
         text, _ = p.communicate()
         return 124, text
 
@@ -335,12 +356,20 @@ def good_pr_text(text: str) -> bool:
     return bool(re.search(r"^# \S", text, re.M)) and ("```mermaid" in text or "](research/phase18/figures/" in text) and len(re.findall(r"[çğışöüÇĞİŞÖÜ]", text)) < 10
 
 
+GREY = "#8b949e"  # readable on both the light and the dark GitHub background
+CHART_COLOURS = "%%" + json.dumps({"init": {"theme": "base", "themeVariables": {
+    "pie1": "#2da44e", "pie2": "#d29922", "pie3": "#8250df", "pieTitleTextColor": GREY, "pieLegendTextColor": GREY, "pieSectionTextColor": "#ffffff",
+    "pieStrokeColor": GREY, "pieOuterStrokeColor": GREY,
+    "xyChart": {"backgroundColor": "transparent", "plotColorPalette": "#2f81f7", "titleColor": GREY, **{f"{a}Axis{k}Color": GREY for a in "xy" for k in ("Label", "Title", "Line", "Tick")}},
+}}})[1:-1].replace('"init": ', "{init: ", 1) + "}%%"
 PR_TEXT = """Write /home/quant/out/pr.md, the pull request page, in plain English for a busy owner who has not read the code:
 line 1 `# <short English title>`, then `## Summary` (2-3 sentences: what it gives and why it matters), `## Results` (a table of measured
 numbers), `## How it works`, `## Tested`, `## Left to do`. Short sentences, no walls of text, at most 60 lines. Make it visual: at least one
 ```mermaid block (a flowchart of the change, or `xychart-beta` for numbers), and when there is data worth seeing, up to 3 matplotlib PNGs
 (under 300 KB each) saved in the repo as research/phase18/figures/issue-<number>-<name>.png and shown with ![what it shows](that path).
-Every number and plotted value must be measured, never illustrative. Label axes and units."""
+Every number and plotted value must be measured, never illustrative. Label axes and units. GitHub's default chart colours are nearly
+black in dark mode, so start every pie or xychart-beta block with this line, unchanged, and use green for good and amber for a problem:
+"""+CHART_COLOURS
 
 
 def work_on(issue: dict[str, Any], revise: str = "") -> str:
@@ -382,7 +411,8 @@ def work_on(issue: dict[str, Any], revise: str = "") -> str:
         (out / "pr.md").unlink(missing_ok=True)
         rc, text = ask(repo, out, task + f"""
 You are the DEVELOPER. Implement the issue with the smallest correct change and add tests for it. If it is too large for one PR,
-finish one useful, tested part. For a bug, first show a failing test. Read README.md and research/phase18/DESIGN.md first.
+finish one useful, tested part. You are stopped after {DEV_SECONDS // 60} minutes in total, including downloads: finish and write the reports
+before that, and leave the rest of a long download for the next task. For a bug, first show a failing test. Read README.md and research/phase18/DESIGN.md first.
 At the end write /home/quant/out/report.md in plain Turkish: line 1 exactly `STATUS: DONE`, `STATUS: PARTIAL` or `STATUS: BLOCKED`
 (DONE only if every acceptance item is met), then what changed, how it was tested with real numbers, and what is left.
 While working, append one short Turkish line to /home/quant/out/progress.txt at each real milestone or measured result (at most 8 lines):
