@@ -1,0 +1,25 @@
+# System unit (not a user unit): IPAddressDeny needs it. It blocks private networks; pasta in hermes_bridge.py isolates localhost.
+# Needs the Debian packages bubblewrap, passt and rsync.
+[Unit]
+Description=Hermes for the trade project (sandboxed; task board, workers and chat)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=quant
+Environment=PATH=/home/quant/local/bin:/home/quant/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 -I /home/quant/.local/share/trade-agent/hermes_bridge.py hermes
+Restart=always
+RestartSec=30
+IPAddressDeny=10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 169.254.0.0/16 fe80::/10 fc00::/7
+MemoryMax=6G
+OOMPolicy=continue
+MemorySwapMax=512M
+CPUQuota=300%
+TasksMax=600
+Nice=10
+IOSchedulingClass=idle
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
