@@ -1,0 +1,32 @@
+{
+  "preset": "k1v2_adaptive_carry_2x",
+  "account_usdt": 10000.0,
+  "universe": "top30_pit",
+  "panel_split_version": "v3",
+  "per_year": {
+    "2022": {
+      "sharpe_1x": 0.8260689357810436,
+      "sharpe_2x_cost": 0.5517811983505504,
+      "n_hours": 8760
+    },
+    "2023": {
+      "sharpe_1x": 2.1003078378065805,
+      "sharpe_2x_cost": 1.742898506569132,
+      "n_hours": 8760
+    },
+    "2024": {
+      "sharpe_1x": 1.4898512072544245,
+      "sharpe_2x_cost": 1.1663669141083326,
+      "n_hours": 8784
+    }
+  },
+  "stitched_1x_sharpe": 1.4880458191662016,
+  "stitched_2x_cost_sharpe": 1.1688686800909127,
+  "reference_sharpe_phase17": 1.4880458191662016,
+  "sharpe_diff_vs_reference": 0.0,
+  "within_tolerance_0p0001": true,
+  "stitched_1x_max_dd_pct": 19.352914963130395,
+  "stitched_1x_monthly_comp_pct": 2.8602933463196756,
+  "liquidations_1x": 0,
+  "sealed_cutoff": "2025-01-01 00:00:00Z (no data >= cutoff was read)"
+}
