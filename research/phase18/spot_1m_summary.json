@@ -1,0 +1,180 @@
+{
+ "issue": 4,
+ "source": "Modal volume trade-phase18-data:/spot_1m; reports copied to /home/quant/data/phase18_spot_1m_full",
+ "period": {
+  "first_month": "2017-08",
+  "last_month": "2024-12",
+  "n_months": 89
+ },
+ "totals": {
+  "coin_months": 12824,
+  "spot_symbols": 316,
+  "futures_symbols": 334,
+  "candles": 554377192,
+  "expected_minutes_upper_bound": 562511520,
+  "missing_minutes": 8134328,
+  "coverage_pct": 98.554,
+  "parquet_bytes": 18188554273,
+  "measured_zip_bytes": 16750208448,
+  "measured_zip_files": 12824,
+  "median_candles_per_coin_month": 44560,
+  "coin_months_with_missing_minutes": 2203
+ },
+ "seal": {
+  "cutoff_ms": 1735689600000,
+  "cutoff_utc": "2025-01-01T00:00:00Z",
+  "min_open_time_ms": 1502942400000,
+  "min_open_time_utc": "2017-08-17T04:00:00Z",
+  "max_open_time_ms": 1735689540000,
+  "max_open_time_utc": "2024-12-31T23:59:00Z",
+  "sealed_rows": 0,
+  "files_checked": 12824,
+  "status_counts": {
+   "cached": 12824
+  }
+ },
+ "rounds": {
+  "cutoffs_ms": {
+   "tur1_test2022": 1640390400000,
+   "tur2_test2023": 1671926400000,
+   "tur3_test2024": 1703462400000
+  },
+  "training_candles": {
+   "tur1_test2022": 160057424,
+   "tur2_test2023": 274266839,
+   "tur3_test2024": 402656632
+  },
+  "rule": "rows with open_time_ms < cutoff; train ends 2021/2022/2023-12-24 inclusive (7-day gap)"
+ },
+ "mapping": {
+  "mapped_exact": 309,
+  "mapped_stripped_1000": 7,
+  "no_spot": 18,
+  "mapped_spot_symbols": 316,
+  "stripped_1000": {
+   "1000BONKUSDT": "BONKUSDT",
+   "1000BTTCUSDT": "BTTCUSDT",
+   "1000FLOKIUSDT": "FLOKIUSDT",
+   "1000LUNCUSDT": "LUNCUSDT",
+   "1000PEPEUSDT": "PEPEUSDT",
+   "1000SHIBUSDT": "SHIBUSDT",
+   "1000XECUSDT": "XECUSDT"
+  },
+  "no_spot_symbols": [
+   "1000RATSUSDT",
+   "BIGTIMEUSDT",
+   "BRETTUSDT",
+   "BSVUSDT",
+   "DODOXUSDT",
+   "ETHWUSDT",
+   "KASUSDT",
+   "LUNA2USDT",
+   "MAVIAUSDT",
+   "MEWUSDT",
+   "MYROUSDT",
+   "NEIROETHUSDT",
+   "ONDOUSDT",
+   "ORBSUSDT",
+   "POPCATUSDT",
+   "TOKENUSDT",
+   "UXLINKUSDT",
+   "ZETAUSDT"
+  ]
+ },
+ "vision_class_counts": {
+  "bad": 1357,
+  "non_usdt_quote": 1601,
+  "keep": 750,
+  "leveraged": 43,
+  "stablecoin": 30
+ },
+ "by_year": [
+  {
+   "year": "2017",
+   "spot_symbols": 5,
+   "coin_months": 15,
+   "candles": 560671,
+   "missing_minutes": 100289,
+   "expected_minutes": 660960,
+   "parquet_bytes": 22121006,
+   "coverage_pct": 84.827
+  },
+  {
+   "year": "2018",
+   "spot_symbols": 17,
+   "coin_months": 151,
+   "candles": 6293814,
+   "missing_minutes": 344586,
+   "expected_minutes": 6638400,
+   "parquet_bytes": 270749645,
+   "coverage_pct": 94.809
+  },
+  {
+   "year": "2019",
+   "spot_symbols": 63,
+   "coin_months": 516,
+   "candles": 21357090,
+   "missing_minutes": 1292670,
+   "expected_minutes": 22649760,
+   "parquet_bytes": 642826917,
+   "coverage_pct": 94.293
+  },
+  {
+   "year": "2020",
+   "spot_symbols": 134,
+   "coin_months": 1113,
+   "candles": 47324213,
+   "missing_minutes": 1594027,
+   "expected_minutes": 48918240,
+   "parquet_bytes": 1503366983,
+   "coverage_pct": 96.741
+  },
+  {
+   "year": "2021",
+   "spot_symbols": 205,
+   "coin_months": 2015,
+   "candles": 86572976,
+   "missing_minutes": 1763824,
+   "expected_minutes": 88336800,
+   "parquet_bytes": 3519970865,
+   "coverage_pct": 98.003
+  },
+  {
+   "year": "2022",
+   "spot_symbols": 232,
+   "coin_months": 2628,
+   "candles": 114426075,
+   "missing_minutes": 701925,
+   "expected_minutes": 115128000,
+   "parquet_bytes": 3365877619,
+   "coverage_pct": 99.39
+  },
+  {
+   "year": "2023",
+   "spot_symbols": 267,
+   "coin_months": 2963,
+   "candles": 128769353,
+   "missing_minutes": 1062487,
+   "expected_minutes": 129831840,
+   "parquet_bytes": 3732087880,
+   "coverage_pct": 99.182
+  },
+  {
+   "year": "2024",
+   "spot_symbols": 305,
+   "coin_months": 3423,
+   "candles": 149073000,
+   "missing_minutes": 1274520,
+   "expected_minutes": 150347520,
+   "parquet_bytes": 5131553358,
+   "coverage_pct": 99.152
+  }
+ ],
+ "source_reports_sha256": {
+  "coverage.csv": "a8382892b737f45a4f6c55055d8c9a913c66def2f18f8fcc78e7ef851aacbc24",
+  "mapping.csv": "0caa99375de9d72f8d813f7b711bab1d7e14fede4c935f4ca5ea96eede6d7f30",
+  "measure.json": "bce1957ef04f5ad32ff80bd6a690e198e5b39e3fc10016fcb07a36af0438fe5b",
+  "download_summary.json": "e424a0178185c33f2176f36d5c06200cf63d872d64731b15f76779ce609a2eab",
+  "round_training_counts.json": "adae25b9cd1666db539b793c3b0dcf547cef4a54e2d4a43c3c1ed5960f6ab170"
+ }
+}
