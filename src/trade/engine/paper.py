@@ -41,9 +41,12 @@ LATE_PRICE_OFFSET_MS: int = 5 * MINUTE_MS  # 01:05 UTC 1m kline open matches P_b
 
 # Sealed Final slice ends 2026-11-30 23:59:59 UTC. All live paper queries are strictly >= 2026-12-01 00:00 UTC.
 LIVE_MIN_START_MS: int = int(datetime(2026, 12, 1, 0, 0, tzinfo=timezone.utc).timestamp() * 1000)
-# Binance returns the OLDEST `limit` rows from startTime, so this must exceed the 240h funding window
-# even for hourly-settling coins (1000 is the endpoint maximum).
+# Binance returns the OLDEST `limit` rows from startTime, so funding is read in
+# 1000-row pages (the endpoint maximum) across the whole accrual window.
 FUNDING_FETCH_LIMIT: int = 1000
+# Carry-signal lookback. Accrual reaches further back to last_step_ms after an
+# outage, so settlements older than this window are never dropped (#20).
+FUNDING_CARRY_WINDOW_MS: int = 240 * HOUR_MS
 # First permitted live paper step: 2027-01-04 01:05 UTC (evaluates closed 2027-01-04 00:00 UTC bar at ref_ms=01:00 UTC).
 FIRST_LIVE_STEP_MS: int = int(datetime(2027, 1, 4, 1, 5, tzinfo=timezone.utc).timestamp() * 1000)
 
@@ -443,6 +446,49 @@ def _call_client_fetch(
     return fn(*args, **kwargs)
 
 
+def _fetch_funding_paged(
+    client: Any,
+    sym: str,
+    *,
+    start_time_ms: int | None,
+    end_time_ms: int | None,
+) -> pd.DataFrame | None:
+    """Fetch every funding settlement in [start, end] via 1000-row pages.
+
+    Binance returns the OLDEST ``limit`` rows of a window, so a single capped
+    request silently drops the most recent (or, with a short window, the
+    oldest) settlements. Page by advancing ``startTime`` past the last row of
+    each full page until a short page arrives. Clients without start/end
+    support (legacy fakes) get exactly one call, as before.
+    """
+    if start_time_ms is None and end_time_ms is None:
+        return _call_client_fetch(client.fetch_funding_rates, sym, limit=FUNDING_FETCH_LIMIT)
+    frames: list[pd.DataFrame] = []
+    cursor = int(start_time_ms) if start_time_ms is not None else None
+    end_ms = int(end_time_ms) if end_time_ms is not None else None
+    for _ in range(10_000):  # hard bound: a stuck page can never loop forever
+        page = _call_client_fetch(
+            client.fetch_funding_rates,
+            sym,
+            limit=FUNDING_FETCH_LIMIT,
+            start_time_ms=cursor,
+            end_time_ms=end_time_ms,
+        )
+        if page is None or len(page) == 0 or "fundingTime" not in page.columns:
+            break
+        frames.append(page)
+        if len(page) < FUNDING_FETCH_LIMIT:
+            break
+        last_ms = int(page["fundingTime"].max())
+        if end_ms is not None and last_ms >= end_ms:
+            break
+        cursor = last_ms + 1  # settlements are >=1h apart; +1ms cannot skip one
+    if not frames:
+        return pd.DataFrame(columns=["fundingTime", "fundingRate"])
+    out = pd.concat(frames, ignore_index=True)
+    return out.sort_values("fundingTime").drop_duplicates(subset=["fundingTime"], keep="last").reset_index(drop=True)
+
+
 def _fetch_0105_1m_open(
     client: Any,
     sym: str,
@@ -755,7 +801,17 @@ class PaperTradingEngine:
 
         kline_start = max(min_start_ms, ref_ms - 800 * HOUR_MS) if min_start_ms is not None else None
         prem_start = max(min_start_ms, ref_ms - 200 * HOUR_MS) if min_start_ms is not None else None
-        fund_start = max(min_start_ms, ref_ms - 240 * HOUR_MS) if min_start_ms is not None else None
+        # Funding window (#20): carry lookback is 240h, but accrual must reach
+        # back to the last processed step so an outage longer than 240h does
+        # not drop settlements between last_step_ms and ref_ms - 240h.
+        fund_start_carry = max(min_start_ms, ref_ms - FUNDING_CARRY_WINDOW_MS) if min_start_ms is not None else None
+        if last_step_ms is not None:
+            fund_start_accrual = int(last_step_ms) + 1
+            if min_start_ms is not None:
+                fund_start_accrual = max(fund_start_accrual, int(min_start_ms))
+            fund_start = min(fund_start_carry, fund_start_accrual) if fund_start_carry is not None else fund_start_accrual
+        else:
+            fund_start = fund_start_carry
 
         stats: dict[str, dict[str, Any]] = {}
         klines_map: dict[str, pd.DataFrame] = {}
@@ -785,10 +841,9 @@ class PaperTradingEngine:
                 st = _compute_coin_stats(df_k, ref_ms=ref_ms)
                 if need_carry:
                     try:
-                        fdf = _call_client_fetch(
-                            self.client.fetch_funding_rates,
+                        fdf = _fetch_funding_paged(
+                            self.client,
                             sym,
-                            limit=FUNDING_FETCH_LIMIT,
                             start_time_ms=fund_start,
                             end_time_ms=ref_ms,
                         )
@@ -837,10 +892,9 @@ class PaperTradingEngine:
             if not hasattr(self.client, "fetch_funding_rates"):
                 return None
             try:
-                fdf_h = _call_client_fetch(
-                    self.client.fetch_funding_rates,
+                fdf_h = _fetch_funding_paged(
+                    self.client,
                     sym,
-                    limit=FUNDING_FETCH_LIMIT,
                     start_time_ms=fund_start,
                     end_time_ms=ref_ms,
                 )
