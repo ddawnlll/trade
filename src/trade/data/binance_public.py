@@ -37,6 +37,60 @@ _ALLOWED_PATHS: frozenset[str] = frozenset(
 
 _STABLE_BASES: frozenset[str] = frozenset({"USDC", "BUSD", "TUSD", "USDP", "FDUSD", "DAI", "USD1"})
 
+# Retry-After handling (issue #19): Binance answers 429 (rate limit) and 418
+# (IP auto-ban) with a Retry-After header; honouring it stops a ban/escalation.
+# Waits are capped so a hostile or broken header cannot stall a daily paper step.
+MAX_RETRY_AFTER_S: float = 120.0
+_RATE_LIMIT_STATUSES: frozenset[int] = frozenset({418, 429})
+
+
+class BinanceGeoBlockedError(requests.HTTPError):
+    """HTTP 451: the service is unavailable from this region. Never retried.
+
+    A geo-block will not clear by waiting, and re-asking only risks looking
+    like evasion. It is a subclass of ``requests.HTTPError`` so existing
+    callers that catch HTTP errors keep working.
+    """
+
+
+def _retry_after_seconds(headers: Any) -> float | None:
+    """Parse a ``Retry-After`` header (delay-seconds or HTTP-date) to seconds.
+
+    Returns ``None`` when the header is missing or unusable. Negative or
+    non-numeric values never produce a wait.
+    """
+    if headers is None:
+        return None
+    try:
+        raw = headers.get("Retry-After")  # type: ignore[attr-defined]
+    except Exception:
+        return None
+    if raw is None:
+        return None
+    text = str(raw).strip()
+    if not text:
+        return None
+    try:
+        secs = float(text)
+    except ValueError:
+        # HTTP-date form of Retry-After.
+        try:
+            from email.utils import parsedate_to_datetime
+
+            when = parsedate_to_datetime(text)
+        except Exception:
+            return None
+        if when is None:
+            return None
+        from datetime import datetime, timezone
+
+        if when.tzinfo is None:
+            when = when.replace(tzinfo=timezone.utc)
+        secs = (when - datetime.now(timezone.utc)).total_seconds()
+    if not math.isfinite(secs) or secs < 0:
+        return None
+    return secs
+
 
 class BinancePublicClient:
     """Read-only HTTP GET client for public Binance USDT-M perpetual market data."""
@@ -62,14 +116,38 @@ class BinancePublicClient:
                 resp = self._session.get(url, params=params, timeout=self.timeout_s, allow_redirects=False)
                 if 300 <= resp.status_code < 400:
                     raise PermissionError(f"Redirect blocked for security on {url!r}: HTTP {resp.status_code}")
+                if resp.status_code == 451:
+                    # Region block: fail fast, never retry (issue #19).
+                    raise BinanceGeoBlockedError(
+                        f"HTTP 451 geo-blocked on {url!r}: service unavailable from this region"
+                    )
                 resp.raise_for_status()
                 return resp.json()
+            except BinanceGeoBlockedError:
+                raise
             except Exception as exc:
                 last_err = exc
                 if attempt + 1 < self.max_retries:
-                    time.sleep(0.5 * (2**attempt))
+                    wait = self._wait_seconds(exc, attempt)
+                    if wait > 0:
+                        time.sleep(wait)
         assert last_err is not None
         raise last_err
+
+    def _wait_seconds(self, exc: Exception, attempt: int) -> float:
+        """Seconds to wait before the next attempt for a failed request.
+
+        418/429 honour ``Retry-After`` (capped at ``MAX_RETRY_AFTER_S``);
+        everything else keeps the short exponential backoff.
+        """
+        backoff = 0.5 * (2**attempt)
+        resp = getattr(exc, "response", None)
+        status = getattr(resp, "status_code", None)
+        if isinstance(status, int) and status in _RATE_LIMIT_STATUSES:
+            retry_after = _retry_after_seconds(getattr(resp, "headers", None))
+            if retry_after is not None:
+                return min(retry_after, MAX_RETRY_AFTER_S)
+        return backoff
 
     def fetch_exchange_info(self) -> dict[str, SymbolSpec]:
         """Return pure-crypto live TRADING USDT-M PERPETUAL symbol specs."""

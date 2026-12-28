@@ -135,24 +135,80 @@ def archive_url(sym: str, ym: str) -> str:
     return VISION_MONTHLY_1M_URL.format(sym=sym, ym=ym)
 
 
+def _retry_after_seconds(headers: Any) -> float | None:
+    """Parse ``Retry-After`` (delay-seconds or HTTP-date) from mapping-like headers.
+
+    Returns ``None`` when missing/unusable; negative values never produce a wait.
+    """
+    if headers is None:
+        return None
+    try:
+        raw = headers.get("Retry-After")
+    except Exception:
+        return None
+    if raw is None:
+        return None
+    text = str(raw).strip()
+    if not text:
+        return None
+    try:
+        secs = float(text)
+    except ValueError:
+        try:
+            from email.utils import parsedate_to_datetime
+
+            when = parsedate_to_datetime(text)
+        except Exception:
+            return None
+        if when is None:
+            return None
+        from datetime import datetime, timezone
+
+        if when.tzinfo is None:
+            when = when.replace(tzinfo=timezone.utc)
+        secs = (when - datetime.now(timezone.utc)).total_seconds()
+    if secs != secs or secs in (float("inf"), float("-inf")) or secs < 0:
+        return None
+    return secs
+
+
+MAX_RETRY_AFTER_S: float = 120.0
+_RATE_LIMIT_STATUSES: frozenset[int] = frozenset({418, 429})
+GEO_BLOCK_STATUS: int = 451
+
+
 def fetch_bytes(url: str, *, timeout_s: float = 30.0, retries: int = 3) -> tuple[bytes | None, int]:
-    """GET ``url`` with bounded retries. Returns (body, http_status); 404 is not retried."""
+    """GET ``url`` with bounded retries. Returns (body, http_status).
+
+    404 and 451 (geo-block) are never retried. 418/429 honour ``Retry-After``
+    capped at ``MAX_RETRY_AFTER_S``; other failures use a short linear backoff.
+    """
     import time
     import urllib.error
 
+    tries = max(1, int(retries))
     last_code = 0
-    for attempt in range(retries):
+    for attempt in range(tries):
         req = Request(url, headers={"User-Agent": "trade-phase18-1m/1.0"})
         try:
             with urlopen(req, timeout=timeout_s) as resp:  # noqa: S310 - fixed https host
                 return resp.read(), int(resp.status)
         except urllib.error.HTTPError as exc:
-            if exc.code == 404:
-                return None, 404
-            last_code = int(exc.code)
+            code = int(exc.code)
+            if code in (404, GEO_BLOCK_STATUS):
+                return None, code
+            last_code = code
+            if attempt + 1 < tries:
+                wait: float | None = None
+                if code in _RATE_LIMIT_STATUSES:
+                    ra = _retry_after_seconds(getattr(exc, "headers", None) or getattr(exc, "hdrs", None))
+                    if ra is not None:
+                        wait = min(ra, MAX_RETRY_AFTER_S)
+                time.sleep(wait if wait is not None else 0.4 * (attempt + 1))
+            continue
         except Exception:
             last_code = -1
-        if attempt + 1 < retries:
+        if attempt + 1 < tries:
             time.sleep(0.4 * (attempt + 1))
     return None, last_code
 
