@@ -1,0 +1,1394 @@
+{
+  "audit_kept_correct": 82,
+  "audit_kept_n": 100,
+  "audit_kept_precision": 0.82,
+  "audit_rejected_correct": 99,
+  "audit_rejected_correct_rate": 0.99,
+  "audit_rejected_n": 100,
+  "coins_in_universe": 255,
+  "cost_estimate": {
+    "cost_big_usd": 14.270652633250291,
+    "cost_normal_usd": 5.0821280764556285,
+    "full_stream_hours": 16.056667919243594,
+    "full_stream_seconds": 57804.00450927694,
+    "manifest": {
+      "by_year": {
+        "2015": {
+          "bytes": 273209592030,
+          "files": 30140
+        },
+        "2016": {
+          "bytes": 403081635583,
+          "files": 35092
+        },
+        "2017": {
+          "bytes": 347764701091,
+          "files": 34050
+        },
+        "2018": {
+          "bytes": 311392982824,
+          "files": 34048
+        },
+        "2019": {
+          "bytes": 259028882424,
+          "files": 35029
+        },
+        "2020": {
+          "bytes": 215959603621,
+          "files": 32551
+        },
+        "2021": {
+          "bytes": 186616528111,
+          "files": 34430
+        },
+        "2022": {
+          "bytes": 165229631063,
+          "files": 35035
+        },
+        "2023": {
+          "bytes": 214368749319,
+          "files": 34875
+        },
+        "2024": {
+          "bytes": 204140442232,
+          "files": 35134
+        }
+      },
+      "first_stamp": "20150218230000",
+      "last_stamp": "20241231234500",
+      "n_files_preseal": 340384,
+      "n_malformed_gkg_lines": 0,
+      "total_zip_TB": 2.580792748298,
+      "total_zip_bytes": 2580792748298
+    },
+    "manifest_error": null,
+    "matched_rows": 21005,
+    "measured_raw_bytes": 54002372725,
+    "measured_zip_Bps": 44647300.307434745,
+    "measured_zip_MBps": 44.64730030743475,
+    "measured_zip_bytes": 17451454589,
+    "modal_big_usd_h": 0.888768,
+    "modal_normal_usd_h": 0.316512,
+    "modal_rates_note": "Derived from modal.com/pricing CPU rates (scripts/modal_run.py CORE_SECOND=0.0000131 USD/core/s, GIB_SECOND=0.00000222 USD/GiB/s, read 2026-12-28) at the kos container sizes: normal 4 cores/16 GiB = 0.316512 USD/h, big 8 cores/64 GiB = 0.888768 USD/h. DESIGN.md section 8 lists only GPU prices (A100 2.69, H100 4.29 USD/h); the earlier 0.13/0.52 USD/h figures were unstated planning assumptions and have been replaced by these sourced rates.",
+    "note": "Streaming-only pass: download each zip once, unzip in memory, keep matching rows. No archive is stored. Full-corpus storage if kept uncompressed would be ~3.1x the zip bytes (measured raw/zip ratio of this pilot); filtered corpus size is the kept parquet / kept fraction.",
+    "slots": 2976,
+    "stream_seconds": 390.8736803531647
+  },
+  "daily_rows": 10728,
+  "issue": 7,
+  "license_url": "https://gdeltproject.org/about.html#termsofuse",
+  "manifest_first_stamp": "20150218230000",
+  "manifest_last_stamp": "20241231234500",
+  "manifest_preseal_TB": 2.580792748298,
+  "manifest_preseal_files": 340384,
+  "matched_rows": 21005,
+  "max_slot_stamp": 20241031234500,
+  "measured_raw_bytes": 54002372725,
+  "measured_seconds": 390.8736803531647,
+  "measured_zip_MBps": 44.64730030743475,
+  "measured_zip_bytes": 17451454589,
+  "per_coin": {
+    "1000FLOKI": {
+      "days_present": 23,
+      "n_articles": 40,
+      "tone_mean": 2.023830777297262,
+      "tone_std": 1.5236556542705693
+    },
+    "1000LUNC": {
+      "days_present": 1,
+      "n_articles": 1,
+      "tone_mean": -4.57831325301205,
+      "tone_std": 0.0
+    },
+    "1000PEPE": {
+      "days_present": 6,
+      "n_articles": 8,
+      "tone_mean": 0.8499175104665212,
+      "tone_std": 2.466296043394075
+    },
+    "1000SATS": {
+      "days_present": 14,
+      "n_articles": 20,
+      "tone_mean": 0.7955221305881062,
+      "tone_std": 0.1069413942840299
+    },
+    "1000SHIB": {
+      "days_present": 31,
+      "n_articles": 352,
+      "tone_mean": 1.888081463839938,
+      "tone_std": 2.4939995852189165
+    },
+    "1INCH": {
+      "days_present": 19,
+      "n_articles": 33,
+      "tone_mean": 1.9589679893535088,
+      "tone_std": 1.3911569736479632
+    },
+    "AAVE": {
+      "days_present": 20,
+      "n_articles": 32,
+      "tone_mean": 1.9030957227863181,
+      "tone_std": 1.704039401726697
+    },
+    "ACE": {
+      "days_present": 22,
+      "n_articles": 27,
+      "tone_mean": 1.7289419241108999,
+      "tone_std": 0.3432525970964671
+    },
+    "ACH": {
+      "days_present": 8,
+      "n_articles": 8,
+      "tone_mean": 0.809065760335313,
+      "tone_std": 0.6077967051877448
+    },
+    "ADA": {
+      "days_present": 31,
+      "n_articles": 167,
+      "tone_mean": 1.8607658394461084,
+      "tone_std": 2.521776732620406
+    },
+    "AEVO": {
+      "days_present": 13,
+      "n_articles": 19,
+      "tone_mean": 0.7011398546330929,
+      "tone_std": 0.10044712416025248
+    },
+    "AI": {
+      "days_present": 31,
+      "n_articles": 665,
+      "tone_mean": 1.5529762906086746,
+      "tone_std": 3.0638673492360344
+    },
+    "ALGO": {
+      "days_present": 23,
+      "n_articles": 37,
+      "tone_mean": 2.905742970467067,
+      "tone_std": 2.437646203026487
+    },
+    "ALICE": {
+      "days_present": 3,
+      "n_articles": 6,
+      "tone_mean": 1.9688940736558853,
+      "tone_std": 0.8030675263152637
+    },
+    "ALPHA": {
+      "days_present": 30,
+      "n_articles": 192,
+      "tone_mean": 1.7036460365344024,
+      "tone_std": 1.5156207145268867
+    },
+    "ALT": {
+      "days_present": 3,
+      "n_articles": 3,
+      "tone_mean": 0.014753257042932658,
+      "tone_std": 1.157937331494191
+    },
+    "ANKR": {
+      "days_present": 25,
+      "n_articles": 61,
+      "tone_mean": 2.2999462480407455,
+      "tone_std": 1.8351534106853127
+    },
+    "APE": {
+      "days_present": 21,
+      "n_articles": 42,
+      "tone_mean": 1.1694286051090454,
+      "tone_std": 1.3755586778239253
+    },
+    "API3": {
+      "days_present": 19,
+      "n_articles": 23,
+      "tone_mean": 2.394518267053971,
+      "tone_std": 0.3676604313905736
+    },
+    "APT": {
+      "days_present": 25,
+      "n_articles": 81,
+      "tone_mean": 1.0924866399910071,
+      "tone_std": 4.059920742313583
+    },
+    "ARB": {
+      "days_present": 24,
+      "n_articles": 52,
+      "tone_mean": 1.0543423952677695,
+      "tone_std": 3.299565080153035
+    },
+    "ARK": {
+      "days_present": 24,
+      "n_articles": 39,
+      "tone_mean": 0.6947514386850739,
+      "tone_std": 1.3696562870063256
+    },
+    "ARKM": {
+      "days_present": 1,
+      "n_articles": 1,
+      "tone_mean": 0.0,
+      "tone_std": 0.0
+    },
+    "ARPA": {
+      "days_present": 17,
+      "n_articles": 24,
+      "tone_mean": 0.6522294774872944,
+      "tone_std": 0.09561031420105932
+    },
+    "ASTR": {
+      "days_present": 6,
+      "n_articles": 7,
+      "tone_mean": 1.4716740889447,
+      "tone_std": 0.10237556244086789
+    },
+    "ATOM": {
+      "days_present": 26,
+      "n_articles": 50,
+      "tone_mean": 1.1002603358363914,
+      "tone_std": 2.3814236273647325
+    },
+    "AUCTION": {
+      "days_present": 12,
+      "n_articles": 15,
+      "tone_mean": 1.7083071366788005,
+      "tone_std": 2.264486557672221
+    },
+    "AVAX": {
+      "days_present": 31,
+      "n_articles": 1673,
+      "tone_mean": -0.3743663636744566,
+      "tone_std": 3.1519262844176916
+    },
+    "AXS": {
+      "days_present": 23,
+      "n_articles": 42,
+      "tone_mean": 1.5520055396608297,
+      "tone_std": 2.130202060439056
+    },
+    "BADGER": {
+      "days_present": 17,
+      "n_articles": 25,
+      "tone_mean": -2.7106066985454516,
+      "tone_std": 0.23648973416326793
+    },
+    "BAKE": {
+      "days_present": 21,
+      "n_articles": 25,
+      "tone_mean": 1.9622284204068767,
+      "tone_std": 0.22291915322282288
+    },
+    "BAL": {
+      "days_present": 17,
+      "n_articles": 21,
+      "tone_mean": 1.219100035873253,
+      "tone_std": 0.13853990425786178
+    },
+    "BAND": {
+      "days_present": 22,
+      "n_articles": 36,
+      "tone_mean": 1.4988840114468436,
+      "tone_std": 0.41342619253613894
+    },
+    "BAT": {
+      "days_present": 22,
+      "n_articles": 30,
+      "tone_mean": 2.0922011043103983,
+      "tone_std": 0.4623153068130573
+    },
+    "BEL": {
+      "days_present": 23,
+      "n_articles": 30,
+      "tone_mean": 0.7022907933627576,
+      "tone_std": 0.10044597612393232
+    },
+    "BICO": {
+      "days_present": 18,
+      "n_articles": 27,
+      "tone_mean": 1.1401293939371155,
+      "tone_std": 0.13031551959431
+    },
+    "BLUR": {
+      "days_present": 22,
+      "n_articles": 29,
+      "tone_mean": -3.9912744469414396,
+      "tone_std": 0.0988868185305473
+    },
+    "BLZ": {
+      "days_present": 6,
+      "n_articles": 8,
+      "tone_mean": 0.9851687641852056,
+      "tone_std": 0.014489960021865698
+    },
+    "BNB": {
+      "days_present": 31,
+      "n_articles": 204,
+      "tone_mean": 1.0456720619162105,
+      "tone_std": 2.4308375575333483
+    },
+    "BNT": {
+      "days_present": 9,
+      "n_articles": 10,
+      "tone_mean": 0.4031875544092854,
+      "tone_std": 0.06028780269141572
+    },
+    "BNX": {
+      "days_present": 10,
+      "n_articles": 11,
+      "tone_mean": 2.3995843006238164,
+      "tone_std": 0.4819487246469974
+    },
+    "BOME": {
+      "days_present": 13,
+      "n_articles": 19,
+      "tone_mean": 1.319913504936509,
+      "tone_std": 1.073181533347324
+    },
+    "BOND": {
+      "days_present": 15,
+      "n_articles": 21,
+      "tone_mean": -0.6585330718578515,
+      "tone_std": 2.5946262620634917
+    },
+    "BSV": {
+      "days_present": 1,
+      "n_articles": 3,
+      "tone_mean": 3.9868177572658134,
+      "tone_std": 0.09068119154324508
+    },
+    "BTC": {
+      "days_present": 31,
+      "n_articles": 5216,
+      "tone_mean": 0.03782908572376474,
+      "tone_std": 3.316465488627509
+    },
+    "CAKE": {
+      "days_present": 5,
+      "n_articles": 6,
+      "tone_mean": 1.0489302903301077,
+      "tone_std": 2.476095920636948
+    },
+    "CELO": {
+      "days_present": 20,
+      "n_articles": 31,
+      "tone_mean": 1.456715977852672,
+      "tone_std": 0.2601294794290333
+    },
+    "CELR": {
+      "days_present": 7,
+      "n_articles": 8,
+      "tone_mean": 1.4479439181542526,
+      "tone_std": 0.09869487087168091
+    },
+    "CFX": {
+      "days_present": 11,
+      "n_articles": 14,
+      "tone_mean": 0.40837231983610006,
+      "tone_std": 0.0861659929626745
+    },
+    "CHR": {
+      "days_present": 16,
+      "n_articles": 27,
+      "tone_mean": 1.683188980348763,
+      "tone_std": 0.27733050381408964
+    },
+    "CHZ": {
+      "days_present": 8,
+      "n_articles": 8,
+      "tone_mean": 2.450623504089241,
+      "tone_std": 0.9982907321929959
+    },
+    "CKB": {
+      "days_present": 3,
+      "n_articles": 3,
+      "tone_mean": 0.534380225341746,
+      "tone_std": 0.1913637649740317
+    },
+    "COMBO": {
+      "days_present": 3,
+      "n_articles": 3,
+      "tone_mean": 2.3725276851616868,
+      "tone_std": 2.2651672432918177
+    },
+    "COMP": {
+      "days_present": 18,
+      "n_articles": 25,
+      "tone_mean": -3.2533889621034318,
+      "tone_std": 0.8774880974952722
+    },
+    "COTI": {
+      "days_present": 20,
+      "n_articles": 23,
+      "tone_mean": 2.402428674243397,
+      "tone_std": 0.18221994016134616
+    },
+    "CRV": {
+      "days_present": 22,
+      "n_articles": 37,
+      "tone_mean": 0.8050865754361572,
+      "tone_std": 2.0976456837585014
+    },
+    "CTSI": {
+      "days_present": 6,
+      "n_articles": 7,
+      "tone_mean": 0.8532485291891244,
+      "tone_std": 0.1676617117878577
+    },
+    "CYBER": {
+      "days_present": 30,
+      "n_articles": 76,
+      "tone_mean": -1.4761261483752295,
+      "tone_std": 3.9594732308760605
+    },
+    "DASH": {
+      "days_present": 24,
+      "n_articles": 31,
+      "tone_mean": 1.2611495448692933,
+      "tone_std": 0.3380677229667484
+    },
+    "DENT": {
+      "days_present": 18,
+      "n_articles": 22,
+      "tone_mean": -3.173230264732238,
+      "tone_std": 0.1577563907379171
+    },
+    "DOGE": {
+      "days_present": 31,
+      "n_articles": 402,
+      "tone_mean": 1.4756973174673558,
+      "tone_std": 2.5267435268564307
+    },
+    "DOT": {
+      "days_present": 28,
+      "n_articles": 109,
+      "tone_mean": 2.5801442044304244,
+      "tone_std": 1.8564724134556585
+    },
+    "DUSK": {
+      "days_present": 1,
+      "n_articles": 1,
+      "tone_mean": 2.86591606960082,
+      "tone_std": 0.0
+    },
+    "DYDX": {
+      "days_present": 22,
+      "n_articles": 35,
+      "tone_mean": 1.643644942097584,
+      "tone_std": 2.528017520233404
+    },
+    "DYM": {
+      "days_present": 19,
+      "n_articles": 24,
+      "tone_mean": 0.6628653952881886,
+      "tone_std": 0.08492900165342253
+    },
+    "EDU": {
+      "days_present": 9,
+      "n_articles": 14,
+      "tone_mean": -0.8312959791626285,
+      "tone_std": 3.859716669404651
+    },
+    "EGLD": {
+      "days_present": 18,
+      "n_articles": 25,
+      "tone_mean": 1.5652160999383176,
+      "tone_std": 0.21816878598365072
+    },
+    "ENA": {
+      "days_present": 27,
+      "n_articles": 64,
+      "tone_mean": 0.8845600370990553,
+      "tone_std": 1.6252496296432217
+    },
+    "ENJ": {
+      "days_present": 11,
+      "n_articles": 18,
+      "tone_mean": 1.457869302631607,
+      "tone_std": 0.24512279051660682
+    },
+    "ENS": {
+      "days_present": 22,
+      "n_articles": 34,
+      "tone_mean": 0.8397153369405226,
+      "tone_std": 0.9554468951176655
+    },
+    "EOS": {
+      "days_present": 17,
+      "n_articles": 22,
+      "tone_mean": 0.6513053074067968,
+      "tone_std": 1.039007398773375
+    },
+    "ETC": {
+      "days_present": 25,
+      "n_articles": 41,
+      "tone_mean": 0.813778751378655,
+      "tone_std": 2.2756968947529237
+    },
+    "ETH": {
+      "days_present": 31,
+      "n_articles": 1625,
+      "tone_mean": 0.8026762825436399,
+      "tone_std": 2.6747777260136627
+    },
+    "ETHFI": {
+      "days_present": 13,
+      "n_articles": 20,
+      "tone_mean": 0.6122062666972317,
+      "tone_std": 0.08446866764291906
+    },
+    "ETHW": {
+      "days_present": 18,
+      "n_articles": 22,
+      "tone_mean": 0.693011022836651,
+      "tone_std": 0.09961880716588206
+    },
+    "FET": {
+      "days_present": 23,
+      "n_articles": 36,
+      "tone_mean": 0.5558630432323369,
+      "tone_std": 1.4075747601598867
+    },
+    "FIL": {
+      "days_present": 20,
+      "n_articles": 27,
+      "tone_mean": 1.624615012921693,
+      "tone_std": 1.423716866494234
+    },
+    "FLOW": {
+      "days_present": 19,
+      "n_articles": 29,
+      "tone_mean": 1.2530874666514202,
+      "tone_std": 0.8309795678393571
+    },
+    "FTM": {
+      "days_present": 21,
+      "n_articles": 49,
+      "tone_mean": 0.8854712729921672,
+      "tone_std": 2.652450670840652
+    },
+    "FXS": {
+      "days_present": 7,
+      "n_articles": 7,
+      "tone_mean": 0.7765967953303555,
+      "tone_std": 0.08605888897067171
+    },
+    "GALA": {
+      "days_present": 20,
+      "n_articles": 35,
+      "tone_mean": 1.9471829941320766,
+      "tone_std": 1.6336227699807992
+    },
+    "GAS": {
+      "days_present": 16,
+      "n_articles": 29,
+      "tone_mean": 0.7763100938480837,
+      "tone_std": 2.3079235909258773
+    },
+    "GLM": {
+      "days_present": 9,
+      "n_articles": 10,
+      "tone_mean": 1.0024229485838734,
+      "tone_std": 0.08815268473925947
+    },
+    "GMX": {
+      "days_present": 1,
+      "n_articles": 1,
+      "tone_mean": 0.871459694989107,
+      "tone_std": 0.0
+    },
+    "GRT": {
+      "days_present": 12,
+      "n_articles": 12,
+      "tone_mean": 1.876415699775614,
+      "tone_std": 0.29987593637068083
+    },
+    "HBAR": {
+      "days_present": 27,
+      "n_articles": 87,
+      "tone_mean": 1.47405601655015,
+      "tone_std": 1.9358688982968792
+    },
+    "HFT": {
+      "days_present": 1,
+      "n_articles": 1,
+      "tone_mean": 0.491400491400491,
+      "tone_std": 0.0
+    },
+    "HIGH": {
+      "days_present": 28,
+      "n_articles": 217,
+      "tone_mean": -3.562064013390076,
+      "tone_std": 4.374324700314176
+    },
+    "HOOK": {
+      "days_present": 15,
+      "n_articles": 17,
+      "tone_mean": 0.8522101404950658,
+      "tone_std": 0.09600360205353205
+    },
+    "HOT": {
+      "days_present": 18,
+      "n_articles": 47,
+      "tone_mean": 1.2767801856923722,
+      "tone_std": 2.5954599993695306
+    },
+    "ICP": {
+      "days_present": 24,
+      "n_articles": 50,
+      "tone_mean": 2.5851079212529453,
+      "tone_std": 2.6951474409939813
+    },
+    "ICX": {
+      "days_present": 11,
+      "n_articles": 15,
+      "tone_mean": 0.7209831076026378,
+      "tone_std": 0.1471629529507414
+    },
+    "IMX": {
+      "days_present": 14,
+      "n_articles": 18,
+      "tone_mean": 1.050482378065021,
+      "tone_std": 0.40659544918429824
+    },
+    "INJ": {
+      "days_present": 21,
+      "n_articles": 34,
+      "tone_mean": 1.3300268810146019,
+      "tone_std": 1.280088600695692
+    },
+    "IOST": {
+      "days_present": 17,
+      "n_articles": 22,
+      "tone_mean": 1.623963590422408,
+      "tone_std": 0.20512023567873186
+    },
+    "IOTA": {
+      "days_present": 20,
+      "n_articles": 27,
+      "tone_mean": 0.7164168113481595,
+      "tone_std": 0.3581940105816527
+    },
+    "IOTX": {
+      "days_present": 3,
+      "n_articles": 3,
+      "tone_mean": 1.0526402186891433,
+      "tone_std": 0.0036934971876930486
+    },
+    "JASMY": {
+      "days_present": 20,
+      "n_articles": 32,
+      "tone_mean": 1.6938460648271887,
+      "tone_std": 0.4979926757285271
+    },
+    "JOE": {
+      "days_present": 30,
+      "n_articles": 134,
+      "tone_mean": 1.066580033876102,
+      "tone_std": 1.6068240720629705
+    },
+    "JTO": {
+      "days_present": 20,
+      "n_articles": 32,
+      "tone_mean": 1.6174561491052484,
+      "tone_std": 1.639722287314208
+    },
+    "JUP": {
+      "days_present": 21,
+      "n_articles": 29,
+      "tone_mean": 1.1626743994147763,
+      "tone_std": 1.3134866053528635
+    },
+    "KAS": {
+      "days_present": 21,
+      "n_articles": 39,
+      "tone_mean": 1.638449308882586,
+      "tone_std": 2.100238459405476
+    },
+    "KAVA": {
+      "days_present": 23,
+      "n_articles": 52,
+      "tone_mean": 0.34294157400872616,
+      "tone_std": 0.5484331856977415
+    },
+    "KEY": {
+      "days_present": 30,
+      "n_articles": 128,
+      "tone_mean": 1.6351320466852506,
+      "tone_std": 3.0097454053297548
+    },
+    "KLAY": {
+      "days_present": 20,
+      "n_articles": 29,
+      "tone_mean": 1.375913748349405,
+      "tone_std": 0.32057555235278407
+    },
+    "KNC": {
+      "days_present": 7,
+      "n_articles": 9,
+      "tone_mean": 0.8104745529076074,
+      "tone_std": 0.09404946990230482
+    },
+    "LDO": {
+      "days_present": 7,
+      "n_articles": 8,
+      "tone_mean": 1.9537065641517837,
+      "tone_std": 1.4854572913999022
+    },
+    "LINA": {
+      "days_present": 16,
+      "n_articles": 20,
+      "tone_mean": 1.1102960979887713,
+      "tone_std": 0.12638856039873772
+    },
+    "LINK": {
+      "days_present": 31,
+      "n_articles": 283,
+      "tone_mean": 1.6898022476892813,
+      "tone_std": 1.8859102205738356
+    },
+    "LISTA": {
+      "days_present": 25,
+      "n_articles": 35,
+      "tone_mean": 0.8465150284196598,
+      "tone_std": 0.2737540375794491
+    },
+    "LIT": {
+      "days_present": 1,
+      "n_articles": 1,
+      "tone_mean": -6.65610142630745,
+      "tone_std": 0.0
+    },
+    "LOOM": {
+      "days_present": 20,
+      "n_articles": 26,
+      "tone_mean": -3.25348173702465,
+      "tone_std": 0.11600763738446716
+    },
+    "LPT": {
+      "days_present": 1,
+      "n_articles": 1,
+      "tone_mean": 3.38753387533875,
+      "tone_std": 0.0
+    },
+    "LQTY": {
+      "days_present": 8,
+      "n_articles": 8,
+      "tone_mean": 1.6337056920345603,
+      "tone_std": 0.36435231606346496
+    },
+    "LRC": {
+      "days_present": 6,
+      "n_articles": 8,
+      "tone_mean": 0.9656471237027233,
+      "tone_std": 0.09298726335919122
+    },
+    "LSK": {
+      "days_present": 6,
+      "n_articles": 8,
+      "tone_mean": 0.8560717087827736,
+      "tone_std": 0.3075693399861837
+    },
+    "LTC": {
+      "days_present": 30,
+      "n_articles": 120,
+      "tone_mean": 0.9864014930381318,
+      "tone_std": 1.688421861247415
+    },
+    "MAGIC": {
+      "days_present": 25,
+      "n_articles": 61,
+      "tone_mean": 4.996652973026359,
+      "tone_std": 1.6493604606923835
+    },
+    "MANA": {
+      "days_present": 25,
+      "n_articles": 50,
+      "tone_mean": 1.9755392223699013,
+      "tone_std": 1.935516218852748
+    },
+    "MANTA": {
+      "days_present": 16,
+      "n_articles": 28,
+      "tone_mean": 0.7052142877576142,
+      "tone_std": 0.2888991333206985
+    },
+    "MASK": {
+      "days_present": 21,
+      "n_articles": 31,
+      "tone_mean": 1.2308098395754925,
+      "tone_std": 0.1577688664526475
+    },
+    "MAV": {
+      "days_present": 15,
+      "n_articles": 22,
+      "tone_mean": 0.6318295787937505,
+      "tone_std": 0.09281063333446053
+    },
+    "MAVIA": {
+      "days_present": 20,
+      "n_articles": 29,
+      "tone_mean": 4.152054909291017,
+      "tone_std": 0.08807980622640432
+    },
+    "MEME": {
+      "days_present": 31,
+      "n_articles": 412,
+      "tone_mean": 1.6549908908019206,
+      "tone_std": 2.3746954981340034
+    },
+    "METIS": {
+      "days_present": 26,
+      "n_articles": 65,
+      "tone_mean": 1.2173911324854934,
+      "tone_std": 0.9492798035736706
+    },
+    "MEW": {
+      "days_present": 18,
+      "n_articles": 26,
+      "tone_mean": 0.6471722657843691,
+      "tone_std": 0.2534388957963595
+    },
+    "MINA": {
+      "days_present": 19,
+      "n_articles": 28,
+      "tone_mean": 0.6787511360876352,
+      "tone_std": 0.09574130034764085
+    },
+    "MKR": {
+      "days_present": 24,
+      "n_articles": 60,
+      "tone_mean": 0.6702897112433723,
+      "tone_std": 1.3907936295765797
+    },
+    "MOVR": {
+      "days_present": 6,
+      "n_articles": 7,
+      "tone_mean": 1.3613436264858028,
+      "tone_std": 0.17883599393767935
+    },
+    "MTL": {
+      "days_present": 6,
+      "n_articles": 8,
+      "tone_mean": 1.3930183786038988,
+      "tone_std": 0.3747164145504825
+    },
+    "MYRO": {
+      "days_present": 15,
+      "n_articles": 17,
+      "tone_mean": 0.6342911492421054,
+      "tone_std": 0.06671565705690947
+    },
+    "NEAR": {
+      "days_present": 28,
+      "n_articles": 77,
+      "tone_mean": 0.8308825415642609,
+      "tone_std": 2.112259809921391
+    },
+    "NEO": {
+      "days_present": 28,
+      "n_articles": 61,
+      "tone_mean": 1.4218996729337254,
+      "tone_std": 0.9275492647806157
+    },
+    "NKN": {
+      "days_present": 14,
+      "n_articles": 16,
+      "tone_mean": 1.14962853707493,
+      "tone_std": 0.09052842394134288
+    },
+    "NMR": {
+      "days_present": 2,
+      "n_articles": 3,
+      "tone_mean": 1.8018134798981134,
+      "tone_std": 0.005613008080840279
+    },
+    "NOT": {
+      "days_present": 31,
+      "n_articles": 123,
+      "tone_mean": -0.23991261675253941,
+      "tone_std": 2.9076509710595686
+    },
+    "NTRN": {
+      "days_present": 1,
+      "n_articles": 1,
+      "tone_mean": 2.78884462151394,
+      "tone_std": 0.0
+    },
+    "OGN": {
+      "days_present": 2,
+      "n_articles": 2,
+      "tone_mean": 1.26239958369922,
+      "tone_std": 0.001609831030116754
+    },
+    "OMG": {
+      "days_present": 20,
+      "n_articles": 30,
+      "tone_mean": 0.9155331053533887,
+      "tone_std": 0.1950559950976615
+    },
+    "OMNI": {
+      "days_present": 18,
+      "n_articles": 25,
+      "tone_mean": 0.6584797218790223,
+      "tone_std": 0.17120095167661717
+    },
+    "ONDO": {
+      "days_present": 10,
+      "n_articles": 16,
+      "tone_mean": 0.7841041003849851,
+      "tone_std": 1.9058943820544612
+    },
+    "ONE": {
+      "days_present": 31,
+      "n_articles": 529,
+      "tone_mean": 1.2642584294695318,
+      "tone_std": 2.2663119964174143
+    },
+    "ONG": {
+      "days_present": 1,
+      "n_articles": 1,
+      "tone_mean": -2.09923664122137,
+      "tone_std": 0.0
+    },
+    "ONT": {
+      "days_present": 17,
+      "n_articles": 28,
+      "tone_mean": 1.4917257323970645,
+      "tone_std": 0.3751929878929116
+    },
+    "OP": {
+      "days_present": 31,
+      "n_articles": 1721,
+      "tone_mean": 0.8523259284147189,
+      "tone_std": 2.9304955830901283
+    },
+    "ORBS": {
+      "days_present": 22,
+      "n_articles": 28,
+      "tone_mean": 1.1162563697045054,
+      "tone_std": 0.2927568056475321
+    },
+    "ORDI": {
+      "days_present": 20,
+      "n_articles": 26,
+      "tone_mean": 0.7211696891346786,
+      "tone_std": 0.10244576563025608
+    },
+    "OXT": {
+      "days_present": 9,
+      "n_articles": 9,
+      "tone_mean": 0.2104499339177859,
+      "tone_std": 0.06395596989508841
+    },
+    "PENDLE": {
+      "days_present": 2,
+      "n_articles": 3,
+      "tone_mean": 3.40353530332321,
+      "tone_std": 0.3964576578230099
+    },
+    "PEOPLE": {
+      "days_present": 21,
+      "n_articles": 62,
+      "tone_mean": -2.608957665133312,
+      "tone_std": 6.516153928310966
+    },
+    "PIXEL": {
+      "days_present": 1,
+      "n_articles": 1,
+      "tone_mean": -3.2171581769437,
+      "tone_std": 0.0
+    },
+    "POLYX": {
+      "days_present": 5,
+      "n_articles": 5,
+      "tone_mean": 0.9299718003380125,
+      "tone_std": 0.1060383406999156
+    },
+    "PORTAL": {
+      "days_present": 25,
+      "n_articles": 50,
+      "tone_mean": 1.2841935294241944,
+      "tone_std": 1.8329632274177319
+    },
+    "POWR": {
+      "days_present": 6,
+      "n_articles": 6,
+      "tone_mean": 1.4492517456814866,
+      "tone_std": 0.07179478579103454
+    },
+    "PYTH": {
+      "days_present": 11,
+      "n_articles": 13,
+      "tone_mean": 2.773157904713909,
+      "tone_std": 1.3386367297148942
+    },
+    "QNT": {
+      "days_present": 7,
+      "n_articles": 8,
+      "tone_mean": 0.8140300294340138,
+      "tone_std": 0.05589948521798512
+    },
+    "QTUM": {
+      "days_present": 18,
+      "n_articles": 23,
+      "tone_mean": 1.263878910910423,
+      "tone_std": 0.21170641150990308
+    },
+    "REEF": {
+      "days_present": 21,
+      "n_articles": 34,
+      "tone_mean": 2.1236024815883305,
+      "tone_std": 0.7189668682910318
+    },
+    "REN": {
+      "days_present": 20,
+      "n_articles": 31,
+      "tone_mean": 1.4825748992447172,
+      "tone_std": 0.6371068190701425
+    },
+    "RENDER": {
+      "days_present": 20,
+      "n_articles": 34,
+      "tone_mean": 0.44881782608162474,
+      "tone_std": 0.8619105204852704
+    },
+    "RLC": {
+      "days_present": 16,
+      "n_articles": 21,
+      "tone_mean": 0.4470735333112027,
+      "tone_std": 0.0930968787602175
+    },
+    "RONIN": {
+      "days_present": 4,
+      "n_articles": 4,
+      "tone_mean": -2.6896413944444,
+      "tone_std": 3.5831382293692258
+    },
+    "ROSE": {
+      "days_present": 12,
+      "n_articles": 18,
+      "tone_mean": 3.321582190365454,
+      "tone_std": 1.040582501555875
+    },
+    "RSR": {
+      "days_present": 8,
+      "n_articles": 10,
+      "tone_mean": 0.809272681532679,
+      "tone_std": 0.06654458328972479
+    },
+    "RUNE": {
+      "days_present": 14,
+      "n_articles": 29,
+      "tone_mean": 1.1828285949285957,
+      "tone_std": 0.31068514444986
+    },
+    "RVN": {
+      "days_present": 6,
+      "n_articles": 6,
+      "tone_mean": 0.9553215239951175,
+      "tone_std": 0.07542587309482204
+    },
+    "SAGA": {
+      "days_present": 20,
+      "n_articles": 25,
+      "tone_mean": 0.7092040686923672,
+      "tone_std": 0.1048927702100844
+    },
+    "SAND": {
+      "days_present": 23,
+      "n_articles": 31,
+      "tone_mean": 1.5566487780455998,
+      "tone_std": 0.3586040204358383
+    },
+    "SEI": {
+      "days_present": 5,
+      "n_articles": 11,
+      "tone_mean": 5.535473103477379,
+      "tone_std": 0.8297472394808263
+    },
+    "SKL": {
+      "days_present": 12,
+      "n_articles": 12,
+      "tone_mean": 0.9566195395179222,
+      "tone_std": 0.07140934076839746
+    },
+    "SNX": {
+      "days_present": 27,
+      "n_articles": 44,
+      "tone_mean": 0.7820117536306906,
+      "tone_std": 0.834955505746323
+    },
+    "SOL": {
+      "days_present": 31,
+      "n_articles": 749,
+      "tone_mean": 1.7478082670039456,
+      "tone_std": 2.648620731057923
+    },
+    "SPELL": {
+      "days_present": 14,
+      "n_articles": 19,
+      "tone_mean": 1.7865423902925262,
+      "tone_std": 0.3795304091874468
+    },
+    "SSV": {
+      "days_present": 1,
+      "n_articles": 1,
+      "tone_mean": 0.72202166064982,
+      "tone_std": 0.0
+    },
+    "STEEM": {
+      "days_present": 18,
+      "n_articles": 26,
+      "tone_mean": 0.6825923466060708,
+      "tone_std": 0.1461476312345416
+    },
+    "STG": {
+      "days_present": 4,
+      "n_articles": 6,
+      "tone_mean": 1.1807843498438275,
+      "tone_std": 0.191886940797324
+    },
+    "STMX": {
+      "days_present": 5,
+      "n_articles": 5,
+      "tone_mean": 1.3529773216761742,
+      "tone_std": 0.0851494443019638
+    },
+    "STORJ": {
+      "days_present": 17,
+      "n_articles": 28,
+      "tone_mean": 1.9229880888286708,
+      "tone_std": 0.4583909097700391
+    },
+    "STRK": {
+      "days_present": 5,
+      "n_articles": 6,
+      "tone_mean": -3.205271979532579,
+      "tone_std": 0.11690395937756634
+    },
+    "STX": {
+      "days_present": 5,
+      "n_articles": 5,
+      "tone_mean": 2.050658363278022,
+      "tone_std": 0.08516637851577102
+    },
+    "SUI": {
+      "days_present": 29,
+      "n_articles": 116,
+      "tone_mean": 1.9162277406190993,
+      "tone_std": 2.3023597598814702
+    },
+    "SUPER": {
+      "days_present": 29,
+      "n_articles": 76,
+      "tone_mean": 0.9665458419884276,
+      "tone_std": 2.439275069771396
+    },
+    "SUSHI": {
+      "days_present": 16,
+      "n_articles": 22,
+      "tone_mean": 0.6651726722131929,
+      "tone_std": 0.13473396531956808
+    },
+    "SXP": {
+      "days_present": 4,
+      "n_articles": 4,
+      "tone_mean": -2.143345067321675,
+      "tone_std": 0.1283302330697296
+    },
+    "TAO": {
+      "days_present": 23,
+      "n_articles": 38,
+      "tone_mean": 1.369267020375205,
+      "tone_std": 1.7935244101443097
+    },
+    "THETA": {
+      "days_present": 28,
+      "n_articles": 79,
+      "tone_mean": 1.415587785693202,
+      "tone_std": 1.33286399509296
+    },
+    "TIA": {
+      "days_present": 24,
+      "n_articles": 56,
+      "tone_mean": 1.0290964556872886,
+      "tone_std": 1.7188946390934954
+    },
+    "TON": {
+      "days_present": 30,
+      "n_articles": 78,
+      "tone_mean": 1.1084888939123905,
+      "tone_std": 2.853358746306341
+    },
+    "TRB": {
+      "days_present": 12,
+      "n_articles": 14,
+      "tone_mean": 0.8429334157076527,
+      "tone_std": 0.09612412164688201
+    },
+    "TRU": {
+      "days_present": 16,
+      "n_articles": 24,
+      "tone_mean": 0.664769969383473,
+      "tone_std": 0.09806124247225578
+    },
+    "TRX": {
+      "days_present": 18,
+      "n_articles": 29,
+      "tone_mean": 1.449649510090306,
+      "tone_std": 1.1334571100113906
+    },
+    "TURBO": {
+      "days_present": 23,
+      "n_articles": 49,
+      "tone_mean": 1.1664941264765119,
+      "tone_std": 0.7132695325620376
+    },
+    "UMA": {
+      "days_present": 15,
+      "n_articles": 18,
+      "tone_mean": 1.1150984179119485,
+      "tone_std": 0.8342760956428067
+    },
+    "UNFI": {
+      "days_present": 1,
+      "n_articles": 1,
+      "tone_mean": -1.9404915912031,
+      "tone_std": 0.0
+    },
+    "UNI": {
+      "days_present": 30,
+      "n_articles": 73,
+      "tone_mean": 0.75133113813254,
+      "tone_std": 2.2517932422594193
+    },
+    "USTC": {
+      "days_present": 4,
+      "n_articles": 4,
+      "tone_mean": 0.4264365029983995,
+      "tone_std": 0.0942345814507824
+    },
+    "VET": {
+      "days_present": 20,
+      "n_articles": 36,
+      "tone_mean": 1.6662559078748533,
+      "tone_std": 2.2991074685858295
+    },
+    "WAXP": {
+      "days_present": 11,
+      "n_articles": 17,
+      "tone_mean": 0.8141591299133024,
+      "tone_std": 0.09355120405489835
+    },
+    "WIF": {
+      "days_present": 28,
+      "n_articles": 88,
+      "tone_mean": 1.1783992879602028,
+      "tone_std": 1.8069922454604608
+    },
+    "WLD": {
+      "days_present": 29,
+      "n_articles": 161,
+      "tone_mean": 0.3073190476875368,
+      "tone_std": 2.283115053362393
+    },
+    "WOO": {
+      "days_present": 18,
+      "n_articles": 37,
+      "tone_mean": 5.1068478773586135,
+      "tone_std": 2.5898349326514043
+    },
+    "XAI": {
+      "days_present": 23,
+      "n_articles": 33,
+      "tone_mean": 0.6748057113206871,
+      "tone_std": 0.09981359894026513
+    },
+    "XEM": {
+      "days_present": 12,
+      "n_articles": 15,
+      "tone_mean": 0.8534900784284374,
+      "tone_std": 0.09872304305388258
+    },
+    "XLM": {
+      "days_present": 7,
+      "n_articles": 9,
+      "tone_mean": 3.269711287718194,
+      "tone_std": 3.4256503907973817
+    },
+    "XMR": {
+      "days_present": 20,
+      "n_articles": 46,
+      "tone_mean": -0.22817890813236286,
+      "tone_std": 2.2657401153345527
+    },
+    "XRP": {
+      "days_present": 31,
+      "n_articles": 884,
+      "tone_mean": 0.3598055880170888,
+      "tone_std": 3.3762532832759984
+    },
+    "XTZ": {
+      "days_present": 19,
+      "n_articles": 28,
+      "tone_mean": 1.8318021114937315,
+      "tone_std": 3.2162412633678903
+    },
+    "XVG": {
+      "days_present": 8,
+      "n_articles": 9,
+      "tone_mean": 0.4496417161901152,
+      "tone_std": 0.09052877678541776
+    },
+    "XVS": {
+      "days_present": 11,
+      "n_articles": 14,
+      "tone_mean": 0.6269490728625694,
+      "tone_std": 0.11295422384555497
+    },
+    "YFI": {
+      "days_present": 10,
+      "n_articles": 12,
+      "tone_mean": 0.8440529944080305,
+      "tone_std": 0.07909167642916423
+    },
+    "YGG": {
+      "days_present": 2,
+      "n_articles": 2,
+      "tone_mean": 5.54223744292237,
+      "tone_std": 0.4116717561702524
+    },
+    "ZEC": {
+      "days_present": 17,
+      "n_articles": 21,
+      "tone_mean": 1.088151321303529,
+      "tone_std": 0.08399856634503397
+    },
+    "ZEN": {
+      "days_present": 13,
+      "n_articles": 18,
+      "tone_mean": 1.5819589596051418,
+      "tone_std": 0.14019927967140156
+    },
+    "ZIL": {
+      "days_present": 18,
+      "n_articles": 22,
+      "tone_mean": 1.3013596765405504,
+      "tone_std": 0.150395030409025
+    },
+    "ZRO": {
+      "days_present": 12,
+      "n_articles": 13,
+      "tone_mean": 0.6007106348763183,
+      "tone_std": 0.05432149567569292
+    },
+    "ZRX": {
+      "days_present": 6,
+      "n_articles": 6,
+      "tone_mean": 0.8625068430576249,
+      "tone_std": 0.1012554534358882
+    }
+  },
+  "recommendation": "drop",
+  "recommendation_reason": "Dropped as a per-coin daily signal in name-only form: 82/100 kept matches are really about the named coin (round-2 corrected labels; 18 errors are wrong-coin attribution, generic crypto roundups and English-word collisions), below the 90% gate, and the errors concentrate in specific coins' counts/tones. A restricted BTC/ETH/SOL market-wide count is cleaner but duplicates fear/greed and attention already in the model. Revisit only with title-level entity linking.",
+  "seal_cutoff": "2025-01-01",
+  "source": "gdelt_news",
+  "window_end": "2024-10-31",
+  "window_start": "2024-10-01"
+}
