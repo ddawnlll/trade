@@ -84,3 +84,39 @@ interval    = w_i * coin_mult_i * port_mult, rescaled if sum|interval| > gross_c
 
 Not done here (later issues): training loop / data tensors (#11), cost-aware decision loss
 (#13), GPU runs (#11 with owner approval).
+
+## Cost-aware decision loss (issue #13)
+
+Code: `src/trade/signals/k2_decision_loss.py` · Tests: `tests/test_phase18_k2_decision_loss.py`
+
+The 10M model improved forecasts but not money (DESIGN §5.2): the decision layer is
+therefore trained on a loss whose PnL is computed *after* commission, spread, slippage
+and funding, not on forecast error.
+
+- `build_decision_episode(panel, start_idx, end_idx)` freezes one episode of K1 v2
+  target weights (`k1v2_adaptive_carry_2x`, real stop-enabled sizing) plus the hourly
+  paths the replay needs. It refuses any decision timestamp >= 2025-01-01 (sealed Final).
+- `simulate_decision_episode(weights, batch, cfg)` replays the engine chain exactly:
+  decision multipliers -> no-trade buffer (on the eligible subset, as the engine
+  computes it) -> 50% execution slice -> lot/min-notional rounding -> hourly MTM on the
+  engine's `last_fill_px` marks (including the pre-rebalance bar) -> funding ->
+  forced structural exits -> and the fixed risk layer (intrabar liquidation checks,
+  catastrophe-stop exits with stressed slippage, trailing/breakeven updates, stop
+  cooldown with signal-level renormalisation, UTC daily-loss breaker). Forward values
+  use the rounded quantities; gradients flow through the pre-rounding weights
+  (straight-through).
+- Loss: `-(mean daily log growth after costs) + downside_lambda * downside + turnover_lambda * mean turnover`,
+  with `DecisionLossConfig.from_preset()` reading `kappa_b` / `exec_slice_frac` /
+  `g_max` from the preset. Defaults: `downside_lambda=0.5`, `turnover_lambda=2e-4`.
+- `compute_decision_loss(decision_module, z, batch, cfg)` wires frozen body
+  representations `z (D,N,d)` through the decision layer to the loss.
+
+Measured parity (identity weights, REAL stop-enabled K1 v2, 12 selection days from the
+first selection day-00, 2022-01-01): engine return -0.02707920 vs loss PnL return
+-0.02705029 -> relative difference 0.11% (issue criterion: < 1%), with an identical
+stop-exit count (7 = 7). Component-wise: price -262.23 vs -261.93 USDT, funding +13.85
+vs +13.86, fees 8.52 vs 8.53, spread 2.69 vs 2.69, slippage 11.20 vs 11.20. The stop-free
+path also matches its engine (relative difference 0.0036%).
+
+Not in scope here: the frozen-body tensor pipeline (#11) and any GPU training
+(owner approval required).

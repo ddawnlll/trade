@@ -8,6 +8,15 @@ from trade.signals.e6_tsmom import E6TSMOMSignal
 from trade.signals.factors import build_daily_features_12
 from trade.signals.carry_ortho import AdaptiveCarryTrendSignal
 from trade.signals.k2_100m import K2DecisionLayer, K2Model, build_k2_model
+from trade.signals.k2_decision_loss import (
+    DecisionEpisodeBatch,
+    DecisionLossConfig,
+    DecisionLossOutput,
+    build_decision_episode,
+    compute_decision_loss,
+    decision_weights_from_layer,
+    simulate_decision_episode,
+)
 from trade.signals.looped_transformer import LoopedCrossAssetTradingTransformer
 from trade.signals.meta_gate import MetaGatedSignal
 from trade.signals.meta_linear import LinearMetaFactorPolicy, M5LinearSignal
@@ -20,6 +29,9 @@ __all__ = [
     "DailyMTFSignal",
     "E6TSMOMSignal",
     "AdaptiveCarryTrendSignal",
+    "DecisionEpisodeBatch",
+    "DecisionLossConfig",
+    "DecisionLossOutput",
     "K2DecisionLayer",
     "K2Model",
     "LinearMetaFactorPolicy",
@@ -32,5 +44,9 @@ __all__ = [
     "SignalModel",
     "SignalOutput",
     "T4ResidualSignal",
+    "build_decision_episode",
     "build_daily_features_12",
+    "compute_decision_loss",
+    "decision_weights_from_layer",
+    "simulate_decision_episode",
 ]
