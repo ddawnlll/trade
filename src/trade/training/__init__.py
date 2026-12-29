@@ -1,0 +1,73 @@
+"""Training pipeline for the phase 18 K2 model (resume, spend cap, smoke timing)."""
+
+from __future__ import annotations
+
+from trade.training.checkpoint import (
+    PRETRAIN_CONFIG,
+    CheckpointError,
+    ResumeMismatchError,
+    TrainConfig,
+    adamw_steps,
+    load_checkpoint,
+    save_checkpoint,
+    seed_everything,
+    sha256_file,
+)
+from trade.training.cost import (
+    COST_CAP_USD,
+    GPU_HOURLY_USD,
+    SPEND_STOP_FRACTION,
+    CostEstimate,
+    SpentLedger,
+    estimate_training_cost,
+    open_app_policy,
+    require_spend_ceiling,
+)
+from trade.training.pretrain import (
+    PretrainBatch,
+    PretrainDataset,
+    PretrainSmokeReport,
+    TensorPretrainDataset,
+    TrainState,
+    count_coin_days,
+    gaussian_nll,
+    make_state,
+    pretrain_loss,
+    restore_into,
+    run_smoke,
+    train_steps,
+    train_until,
+)
+
+__all__ = [
+    "COST_CAP_USD",
+    "GPU_HOURLY_USD",
+    "PRETRAIN_CONFIG",
+    "SPEND_STOP_FRACTION",
+    "CheckpointError",
+    "CostEstimate",
+    "PretrainBatch",
+    "PretrainDataset",
+    "PretrainSmokeReport",
+    "ResumeMismatchError",
+    "SpentLedger",
+    "TensorPretrainDataset",
+    "TrainConfig",
+    "TrainState",
+    "adamw_steps",
+    "count_coin_days",
+    "estimate_training_cost",
+    "gaussian_nll",
+    "load_checkpoint",
+    "make_state",
+    "open_app_policy",
+    "pretrain_loss",
+    "require_spend_ceiling",
+    "restore_into",
+    "run_smoke",
+    "save_checkpoint",
+    "seed_everything",
+    "sha256_file",
+    "train_steps",
+    "train_until",
+]
