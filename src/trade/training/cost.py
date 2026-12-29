@@ -165,7 +165,7 @@ def open_app_policy() -> dict[str, Any]:
     """
     return {
         "ephemeral_app_per_stage": True,
-        "function_timeouts_seconds": {"smoke": 1800, "train": 84 * 3600, "cleanup_check": 300},
+        "function_timeouts_seconds": {"smoke": 1800, "train": 24 * 3600, "cleanup_check": 300},
         "persistent_volume_for_checkpoints": "trade-phase18-k2",
         "post_run_app_list_check": True,
         "left_open_apps_allowed": False,

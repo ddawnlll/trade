@@ -83,7 +83,7 @@ def _synthetic_dataset(cfg, seed: int):
     )
 
 
-@app.function(image=image, gpu="A100", timeout=1800, volumes={"/root/vol": vol})
+@app.function(image=image, gpu="A100-80GB", timeout=1800, volumes={"/root/vol": vol})
 def smoke(
     size: str = "100m", seed: int = 11, steps: int = 3,
     max_spend_usd: float | None = None, gpu: str = "A100",
@@ -138,7 +138,7 @@ def smoke(
     return json.dumps(out)
 
 
-@app.function(image=image, gpu="A100", timeout=84 * 3600, volumes={"/root/vol": vol})
+@app.function(image=image, gpu="A100-80GB", timeout=24 * 3600, volumes={"/root/vol": vol})
 def train(
     size: str = "100m",
     seed: int = 11,
@@ -230,17 +230,41 @@ def train(
     return json.dumps(info)
 
 
-@app.function(image=image, timeout=300, volumes={"/root/vol": vol})
-def cleanup_check() -> str:
-    """List Modal apps; the run is clean only when no trade-phase18-k2 app is open."""
+def cleanup_check(exclude_app_id: str | None = None) -> str:
+    """List Modal apps locally; clean only when no other trade-phase18-k2 app is open."""
     import subprocess
 
     out = subprocess.run(
-        ["modal", "app", "list"], capture_output=True, text=True, timeout=120
+        ["modal", "app", "list", "--json"], capture_output=True, text=True, timeout=120
     )
     listing = (out.stdout or "") + (out.stderr or "")
-    open_apps = [ln for ln in listing.splitlines() if "trade-phase18-k2" in ln]
-    info = {"open_apps": open_apps, "count": len(open_apps), "listing_tail": listing[-2000:]}
+    open_apps: list[dict[str, str]] = []
+    if out.returncode == 0:
+        try:
+            rows = json.loads(out.stdout)
+            for row in rows:
+                desc = str(row.get("description", row.get("Description", "")))
+                state = str(row.get("state", row.get("State", ""))).lower()
+                app_id = str(row.get("app_id", row.get("App ID", "")))
+                if (
+                    "trade-phase18-k2" in desc
+                    and state != "stopped"
+                    and (exclude_app_id is None or app_id != exclude_app_id)
+                ):
+                    open_apps.append({"app_id": app_id, "description": desc, "state": state})
+        except json.JSONDecodeError:
+            open_apps = [
+                {"line": ln}
+                for ln in listing.splitlines()
+                if "trade-phase18-k2" in ln and (exclude_app_id is None or exclude_app_id not in ln)
+            ]
+    info = {
+        "returncode": out.returncode,
+        "excluded_app_id": exclude_app_id,
+        "open_apps": open_apps,
+        "count": len(open_apps),
+        "listing_tail": listing[-2000:],
+    }
     print("CLEANUP_CHECK " + json.dumps(info), flush=True)
     return json.dumps(info)
 
@@ -273,6 +297,6 @@ def main(
             )
         )
     elif stage == "cleanup_check":
-        print("CLEANUP_RESULT " + cleanup_check.remote())
+        print("CLEANUP_RESULT " + cleanup_check(exclude_app_id=app.app_id))
     else:
         raise ValueError(f"unknown stage {stage!r}: expected smoke | train | cleanup_check")
