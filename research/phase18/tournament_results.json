@@ -1,0 +1,319 @@
+{
+  "generated_utc": "2026-12-28T18:45:57.885636+00:00",
+  "preregistration": "research/phase18/TOURNAMENT.md (committed before any run)",
+  "skipped": {
+    "no_entry_bar": 1,
+    "bad_atr": 0,
+    "no_rank": 0,
+    "overlap": 243,
+    "no_minutes": 0
+  },
+  "candidates_in_window": 696,
+  "variants": [
+    {
+      "variant": "T16-TOP10-S05-TRAIL",
+      "top_n": 10,
+      "stop_mult": 0.5,
+      "tp_r": null,
+      "passed": false,
+      "verdict": "FAIL",
+      "summary": {
+        "n": 148,
+        "win_rate": 0.10135135135135136,
+        "mean_bps": -33.18297709526074,
+        "median_bps": -68.72251019438937,
+        "total_pct": -49.1108061009859,
+        "mean_cost2_bps": -63.9906625548867,
+        "total_cost2_pct": -94.70618058123232,
+        "ex_top5_cost2_total_pct": -128.6590911697067,
+        "payoff_ratio": 4.702569899473273,
+        "best_bps": 804.9737618448218,
+        "worst_bps": -258.4342579821132,
+        "mean_cost2_frac": -0.006399066255488669
+      },
+      "exit_reasons": {
+        "stop": 148
+      },
+      "by_year_n": {
+        "2022": {
+          "n": 64
+        },
+        "2023": {
+          "n": 44
+        },
+        "2024": {
+          "n": 40
+        }
+      },
+      "mean_hold_min": 94.78378378378379
+    },
+    {
+      "variant": "T16-TOP10-S05-TP3",
+      "top_n": 10,
+      "stop_mult": 0.5,
+      "tp_r": 3.0,
+      "passed": false,
+      "verdict": "FAIL",
+      "summary": {
+        "n": 148,
+        "win_rate": 0.16891891891891891,
+        "mean_bps": -35.50155113034875,
+        "median_bps": -68.72251019438937,
+        "total_pct": -52.542295672916154,
+        "mean_cost2_bps": -65.31112558783103,
+        "total_cost2_pct": -96.66046586998993,
+        "ex_top5_cost2_total_pct": -112.68619899268444,
+        "payoff_ratio": 2.4050851365123367,
+        "best_bps": 425.7670535093591,
+        "worst_bps": -258.4342579821132,
+        "mean_cost2_frac": -0.0065311125587831035
+      },
+      "exit_reasons": {
+        "stop": 123,
+        "target": 25
+      },
+      "by_year_n": {
+        "2022": {
+          "n": 64
+        },
+        "2023": {
+          "n": 44
+        },
+        "2024": {
+          "n": 40
+        }
+      },
+      "mean_hold_min": 52.0
+    },
+    {
+      "variant": "T16-TOP10-S10-TRAIL",
+      "top_n": 10,
+      "stop_mult": 1.0,
+      "tp_r": null,
+      "passed": false,
+      "verdict": "FAIL",
+      "summary": {
+        "n": 148,
+        "win_rate": 0.25,
+        "mean_bps": -2.255177678957882,
+        "median_bps": -14.463346329395128,
+        "total_pct": -3.3376629648576657,
+        "mean_cost2_bps": -33.012823499846746,
+        "total_cost2_pct": -48.85897877977319,
+        "ex_top5_cost2_total_pct": -104.71727444988277,
+        "payoff_ratio": 2.9258259485751266,
+        "best_bps": 1784.2153477272523,
+        "worst_bps": -479.41704108148105,
+        "mean_cost2_frac": -0.003301282349984675
+      },
+      "exit_reasons": {
+        "stop": 148
+      },
+      "by_year_n": {
+        "2022": {
+          "n": 64
+        },
+        "2023": {
+          "n": 44
+        },
+        "2024": {
+          "n": 40
+        }
+      },
+      "mean_hold_min": 406.8783783783784
+    },
+    {
+      "variant": "T16-TOP10-S10-TP3",
+      "top_n": 10,
+      "stop_mult": 1.0,
+      "tp_r": 3.0,
+      "passed": false,
+      "verdict": "FAIL",
+      "summary": {
+        "n": 148,
+        "win_rate": 0.25,
+        "mean_bps": 0.5033290706697574,
+        "median_bps": -14.463346329395128,
+        "total_pct": 0.7449270245912409,
+        "mean_cost2_bps": -29.08224630954816,
+        "total_cost2_pct": -43.041724538131284,
+        "ex_top5_cost2_total_pct": -83.01861888373186,
+        "payoff_ratio": 3.0165547738077754,
+        "best_bps": 1069.281224435622,
+        "worst_bps": -479.41704108148105,
+        "mean_cost2_frac": -0.0029082246309548162
+      },
+      "exit_reasons": {
+        "target": 30,
+        "stop": 118
+      },
+      "by_year_n": {
+        "2022": {
+          "n": 64
+        },
+        "2023": {
+          "n": 44
+        },
+        "2024": {
+          "n": 40
+        }
+      },
+      "mean_hold_min": 326.05405405405406
+    },
+    {
+      "variant": "T16-TOP30-S05-TRAIL",
+      "top_n": 30,
+      "stop_mult": 0.5,
+      "tp_r": null,
+      "passed": false,
+      "verdict": "FAIL",
+      "summary": {
+        "n": 424,
+        "win_rate": 0.11084905660377359,
+        "mean_bps": -34.570891554318706,
+        "median_bps": -63.943632807549974,
+        "total_pct": -146.5805801903113,
+        "mean_cost2_bps": -67.47297979475965,
+        "total_cost2_pct": -286.0854343297809,
+        "ex_top5_cost2_total_pct": -335.8345027252549,
+        "payoff_ratio": 4.126746310032488,
+        "best_bps": 1473.1608162516989,
+        "worst_bps": -295.9775126289504,
+        "mean_cost2_frac": -0.006747297979475965
+      },
+      "exit_reasons": {
+        "stop": 424
+      },
+      "by_year_n": {
+        "2022": {
+          "n": 183
+        },
+        "2023": {
+          "n": 127
+        },
+        "2024": {
+          "n": 114
+        }
+      },
+      "mean_hold_min": 151.57075471698113
+    },
+    {
+      "variant": "T16-TOP30-S05-TP3",
+      "top_n": 30,
+      "stop_mult": 0.5,
+      "tp_r": 3.0,
+      "passed": false,
+      "verdict": "FAIL",
+      "summary": {
+        "n": 424,
+        "win_rate": 0.16745283018867924,
+        "mean_bps": -34.9897699928711,
+        "median_bps": -63.943632807549974,
+        "total_pct": -148.35662476977348,
+        "mean_cost2_bps": -66.85074357339731,
+        "total_cost2_pct": -283.4471527512046,
+        "ex_top5_cost2_total_pct": -303.58505417717214,
+        "payoff_ratio": 2.4897986023002185,
+        "best_bps": 511.81935182138494,
+        "worst_bps": -295.9775126289504,
+        "mean_cost2_frac": -0.006685074357339732
+      },
+      "exit_reasons": {
+        "stop": 356,
+        "target": 68
+      },
+      "by_year_n": {
+        "2022": {
+          "n": 183
+        },
+        "2023": {
+          "n": 127
+        },
+        "2024": {
+          "n": 114
+        }
+      },
+      "mean_hold_min": 72.31603773584905
+    },
+    {
+      "variant": "T16-TOP30-S10-TRAIL",
+      "top_n": 30,
+      "stop_mult": 1.0,
+      "tp_r": null,
+      "passed": false,
+      "verdict": "FAIL",
+      "summary": {
+        "n": 424,
+        "win_rate": 0.24764150943396226,
+        "mean_bps": -19.26244940722876,
+        "median_bps": -14.390842723302624,
+        "total_pct": -81.67278548664996,
+        "mean_cost2_bps": -52.136265997126515,
+        "total_cost2_pct": -221.05776782781646,
+        "ex_top5_cost2_total_pct": -291.1879084124746,
+        "payoff_ratio": 2.427400834616946,
+        "best_bps": 1784.2153477272523,
+        "worst_bps": -491.03908998251745,
+        "mean_cost2_frac": -0.005213626599712652
+      },
+      "exit_reasons": {
+        "stop": 424
+      },
+      "by_year_n": {
+        "2022": {
+          "n": 183
+        },
+        "2023": {
+          "n": 127
+        },
+        "2024": {
+          "n": 114
+        }
+      },
+      "mean_hold_min": 400.77358490566036
+    },
+    {
+      "variant": "T16-TOP30-S10-TP3",
+      "top_n": 30,
+      "stop_mult": 1.0,
+      "tp_r": 3.0,
+      "passed": false,
+      "verdict": "FAIL",
+      "summary": {
+        "n": 424,
+        "win_rate": 0.24764150943396226,
+        "mean_bps": -13.404784937989463,
+        "median_bps": -14.390842723302624,
+        "total_pct": -56.83628813707533,
+        "mean_cost2_bps": -45.18867398058913,
+        "total_cost2_pct": -191.59997767769792,
+        "ex_top5_cost2_total_pct": -245.51403303768922,
+        "payoff_ratio": 2.613111531797317,
+        "best_bps": 1893.5230333872628,
+        "worst_bps": -491.03908998251745,
+        "mean_cost2_frac": -0.004518867398058913
+      },
+      "exit_reasons": {
+        "target": 74,
+        "stop": 350
+      },
+      "by_year_n": {
+        "2022": {
+          "n": 183
+        },
+        "2023": {
+          "n": 127
+        },
+        "2024": {
+          "n": 114
+        }
+      },
+      "mean_hold_min": 308.45990566037733
+    }
+  ],
+  "any_pass": false,
+  "verdict": "KILL",
+  "leverage_tested": "1x only (2x cost); no leverage rescue",
+  "seal": "all timestamps < 2025-01-01 (1735689600000)",
+  "elapsed_s": 45.4823215007782
+}
