@@ -16,8 +16,11 @@ measure_leakage.py` → `research/phase18/leakage_summary.json`.
 2. **Ölçekleyici yalnızca eğitim dönemine bakar.** Bildirilen fit penceresi
    `[fit_start, fit_end]` eğitim sonundan sonra bitmez; eğitim sonundan
    sonraki her şey karıştırıldığında ölçekleyici bit-birebir aynı kalır.
-   Kontrol: fit penceresi *içindeki* karıştırma ölçekleyiciyi hareket
-   ettirir — hareket ettirmeseydi sonda hiçbir şeyi göremezdi.
+   Karıştırma *sonrası* kayıt da aynı fit penceresini bildirmek zorundadır:
+   parametreler kıpırdamadan pencere eğitim dışına kayıyorsa sonda yine
+   başarısız olur (gerileme testi bunu kilitler). Kontrol: fit penceresi
+   *içindeki* karıştırma ölçekleyiciyi hareket ettirir — hareket
+   ettirmeseydi sonda hiçbir şeyi göremezdi.
 3. **Zamanı karıştırılmış placebo (sınav kapısı 7).** Bilerek eklenen hizalı
    etki (`target = signal + küçük gürültü`) zaman permütasyonunda ölür;
    ölmezse sonda başarısız olur (fail-closed). Gözlenen istatistik için
@@ -35,34 +38,51 @@ measure_leakage.py` → `research/phase18/leakage_summary.json`.
 | D K2 nedensel maskeler | erken gün/event temsilleri farkı 0.0; geç yarı hareket ediyor |
 | E OI yayın gecikmesi | `t` damgalı değer `t`'de görünmez, `t+5dk`'da görünür |
 | F ekilmiş etki placebo | hizalı kor. ≈ 1.0, karıştırılmış ≈ 0.026 |
+| Kaynak kaydı (G) | `panel_hourly`, `panel_v3_hourly`, `futures_1m`, `open_interest`, `internet_daily` (#6 ile eklendi) genel sondalardan geçer; OI/internet ölçekleyici kaydı yok (aşağıya bakın) |
 
 ## Bilerek eklenen sızıntı yakalanıyor (kabul maddesi 1)
 
-Üç sahte sızıntı sondalara beslenir ve **yakalanmalıdır**: ortalanmış
+Dört sahte sızıntı sondalara beslenir ve **yakalanmalıdır**: ortalanmış
 (merkezli) kayan ortalama, ertesi çubuğu okuyan özellik, tüm satırlara fitlenen
-ölçekleyici. Üçü de testlerde `invariant is False` / `LeakageProbeError`
-olarak assert edilir. Sonda bozuksa testler bunu da yakalar (örn. karıştırma
-etkiyi öldürmezse placebo fail-closed patlar).
+ölçekleyici ve — karıştırma sonrası bildirilen fit penceresi eğitim dışına
+kayan ölçekleyici. Dördü de testlerde `invariant is False` /
+`LeakageProbeError` / `passed is False` olarak assert edilir. Sonda bozuksa
+testler bunu da yakalar (örn. karıştırma etkiyi öldürmezse placebo
+fail-closed patlar).
 
 ## Yeni veri kaynağı = tek satır (kabul maddesi 2)
 
 Her kaynak `leakage.LEAKAGE_SOURCES`'a bir satırla kaydedilir: yükleyici,
 builder, (varsa) ölçekleyici refit'i, zaman kolonu, kesim ve eğitim sonu
-zamanları. Sondalar bu kayıttan okur; yeni kaynak sonda kodunu değiştirmez.
-Panel (saatlik), 1dk ve OI kayıtları hazırdır; 1dk/OI için builder'lar yine
-üretim fonksiyonlarıdır (`aggregate_hourly`, `align_to_grid`).
+zamanları ve builder çıktısının saati farklıysa her çıktı satırının damgası
+(`output_ts`). Sondalar bu kayıttan okur; yeni kaynak sonda kodunu değiştirmez.
+Panel (saatlik), 1dk, OI ve günlük internet kayıtları hazırdır; 1dk/OI/internet için builder'lar yine
+üretim fonksiyonlarıdır (`aggregate_hourly`, `align_to_grid`, `align_daily`).
+
+Kayıtlı kesim/eğitim-sonu değerleri yükleyicinin döndürdüğü dilimin *içinde*
+olmak zorundadır — yoksa sondalar boş (vacuous) diye patlar. Genel sondalar
+dört kaynağın dördünde de uçtan uca koşulur (`test_registry_probes_*`):
+panel kayıtları günlük çıktıyı saatlik çerçevenin damgalarıyla hizalar,
+1dk kaydı saatlik kümelenmiş çıktının damgalarını, OI kaydı yoğun 5dk
+ızgarasının damgalarını kullanır. Ölçek kolu, ölçekleyici kayıtlı kaynaklarda
+(iki panel + 1dk referansı) koşulur; OI'da üretim ölçekleyicisi henüz
+olmadığı için ölçek kolu açıkça atlanır (`scaler=None`, testte assert edilir).
 
 ## Kapsam notları (dürüst sınırlar)
 
-- Panel sondaları **v1 diliminde** koşar (üretim özellikleri v1'de tanımlı);
-  v3 (2025-01-01 mührü) paneli `load_unsealed_panel` ile aynı loader üzerinden
-  okunur ve mühür hiçbir sondada delinmez — `>= 2025-01-01` damgası her sondada
-  reddedilir.
+- Panel sondaları üretim builder'ının görebildiği dilimde koşar. Üretim
+  özellikleri (`build_daily_features_12`, `build_house_features_16`) v1
+  korumalıdır (`assert_unsealed` varsayılanı: `>= 2023-12-18` yasak), bu
+  yüzden v3 panel kaydı da `2023-12-17 23:00`'e kadar olan dilimle sınanır;
+  v3'ün 2023-12-18..2024-12-31 kısmı K1 v2'nin yoludur, özellik
+  builder'ının değil. Mühür (`>= 2025-01-01`) hiçbir sondada delinmez —
+  her sonda damgaları reddeder.
 - Sınav turlarındaki purge/gap (7 gün) sınav düzeneğinin kendisindedir
   (#2, `tests/test_phase18_exam.py`); bu iş sondaları feature/scaler/maske/OI
   yollarına odaklanır.
-- 1dk ölçekleyici henüz üretimde yok (#11 eğitim önbelleğini kuracak); o
-  zamana kadar referans train-only ölçekleyici sondayı gösterir.
+- 1dk ve OI ölçekleyicileri henüz üretimde yok (#11 eğitim önbelleğini
+  kuracak); 1dk'da referans train-only ölçekleyici sondayı gösterir, OI
+  ölçek kolu üretim ölçekleyicisi gelene kadar atlanır.
 
 ## Yeniden çalıştırma
 

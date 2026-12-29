@@ -13,11 +13,19 @@ Three probes, matching the issue's three bullets:
 Deliberate-leak sensitivity (acceptance item 1): three leaky builders -- a
 future-peeking feature, a centered rolling mean, and a fit-on-everything
 scaler -- are fed to the probes and must FAIL.  A probe that cannot catch a
-known leak proves nothing, so each sensitivity test asserts the failure.
+known leak proves nothing, so each sensitivity test asserts the failure.  A
+fourth sensitivity case -- a refit whose declared fit window drifts outside
+training only *after* the future scramble, with unchanged params -- must also
+fail (the post-scramble window is re-checked, not the base record).
 
 One-line registration (acceptance item 2): every source gets the same probes
 through ``LEAKAGE_SOURCES`` in ``research/phase18/leakage.py``; adding a
-source is one registry line (see ``research/phase18/LEAKAGE.md``).
+source is one registry line (see ``research/phase18/LEAKAGE.md``).  The
+registry tests below drive *all four* registered sources through the generic
+probes end-to-end (future-invariance everywhere; scaler probe wherever a
+scaler is registered), so a registration whose cut/train-end lies outside its
+loader slice -- or whose builder output shape the generic probe cannot align
+-- fails here instead of passing silently.
 
 Panel-backed tests skip cleanly when the local panel is absent (same
 convention as the rest of the suite).
@@ -203,6 +211,45 @@ def test_leaky_scaler_is_caught() -> None:
         )
 
 
+def test_scaler_window_drift_after_scramble_is_caught() -> None:
+    """Sensitivity: params unchanged but declared window drifts -> MUST fail.
+
+    The refit declares an honest window on the base frame; after the future
+    scramble it declares a fit end outside training (params identical).  The
+    old probe re-checked the *base* record and reported ``passed=True``; the
+    fixed probe re-checks the post-scramble record and reports failure.
+    """
+    frame = _synth_frame(720)
+    train_end = 1611619200000
+
+    def drifting_refit(f: pd.DataFrame) -> ScalerFitRecord:
+        ts = f["ts_ms"].to_numpy(dtype=np.int64)
+        keep = ts <= train_end
+        vals = f.loc[keep, "close"].to_numpy(dtype=np.float64)
+        # Honest on the base frame; drifts once any post-train-end value has
+        # been mangled (the probe's future scramble moves those values).
+        probe_vals = f.loc[ts > train_end, "close"].to_numpy(dtype=np.float64)
+        base_probe = frame.loc[frame["ts_ms"].to_numpy() > train_end, "close"].to_numpy(dtype=np.float64)
+        drifted = not np.array_equal(probe_vals, base_probe)
+        fit_end = int(ts.max()) if drifted else int(ts[keep].max())
+        return ScalerFitRecord(
+            name="drifting_window",
+            fit_start_ms=int(ts[keep].min()),
+            fit_end_ms=int(fit_end),
+            params={"mean": [float(np.nanmean(vals))], "std": [float(np.nanstd(vals, ddof=1)) or 1.0]},
+        )
+
+    out = scaler_ignores_future(
+        drifting_refit, frame, ts_col="ts_ms",
+        train_end_ms=train_end, source="synth_drifting_scaler",
+    )
+    assert out["window_ok"] is True
+    assert out["after_future_window_ok"] is False
+    assert out["fit_window_unchanged"] is False
+    assert out["future_scramble_unchanged"] is False
+    assert out["passed"] is False
+
+
 # --------------------------------------------------------------------------- #
 # 3. Shuffle placebo: planted effect dies, observed wrapper reports both      #
 # --------------------------------------------------------------------------- #
@@ -245,6 +292,120 @@ def test_registry_covers_each_data_source_kind() -> None:
         assert callable(src.builder)
         assert src.time_col == "ts_ms"
         assert src.cut_ms < leakage.SEALED_CUTOFF_MS
+        assert src.train_end_ms < leakage.SEALED_CUTOFF_MS
+        assert callable(src.load)
+        # Every registered source must declare output timestamps: the panel
+        # builder re-clocks hourly->daily, the 1-minute builder aggregates to
+        # hourly, and the OI builder densifies snapshots onto a grid.  Without
+        # stamps the generic probe cannot align outputs and must fail closed.
+        assert src.output_ts is not None, f"{name}: output_ts missing; generic probe cannot align outputs"
+
+
+def _registry_future_probe(name: str, frame: pd.DataFrame) -> None:
+    """Drive one registered source through the generic future probe."""
+    src = LEAKAGE_SOURCES[name]
+    build = src.builder()
+    ots = src.output_ts(frame) if src.output_ts is not None else None
+    res = future_perturbation_invariance(
+        frame, build, ts_col=src.time_col, cut_ms=int(src.cut_ms),
+        source=name, output_ts=ots,
+    )
+    assert res.invariant is True, res.detail
+    assert res.max_abs_diff == 0.0
+    assert res.n_compared > 0
+    assert res.n_rows_after > 0
+
+
+def _registry_scaler_probe(name: str, frame: pd.DataFrame) -> None:
+    """Drive one registered source (with a scaler) through the scaler probe."""
+    src = LEAKAGE_SOURCES[name]
+    assert src.scaler is not None, f"{name}: scaler probe needs a registered scaler"
+    out = scaler_ignores_future(
+        src.scaler(), frame, ts_col=src.time_col,
+        train_end_ms=int(src.train_end_ms), source=name,
+    )
+    assert out["window_ok"] is True
+    assert out["after_future_window_ok"] is True, out
+    assert out["fit_window_unchanged"] is True, out
+    assert out["future_scramble_unchanged"] is True, out
+    assert out["control_scramble_moves"] is True, out
+    assert out["passed"] is True, out
+
+
+def test_registry_probes_run_end_to_end_panel_hourly() -> None:
+    """panel_hourly through the generic probes (daily outputs, hourly frame)."""
+    _panel_or_skip(REPO / "data" / "unsealed_panel" / "hourly_panel.parquet")
+    src = LEAKAGE_SOURCES["panel_hourly"]
+    frame = src.load(REPO / "data" / "unsealed_panel")
+    # Registered windows must lie inside the loaded slice (non-vacuous).
+    assert int(frame["ts_ms"].min()) < src.cut_ms < int(frame["ts_ms"].max())
+    assert int(frame["ts_ms"].min()) < src.train_end_ms < int(frame["ts_ms"].max())
+    assert src.output_ts is not None
+    ots = src.output_ts(frame)["*"]
+    assert int(ots.min()) < src.cut_ms < int(ots.max())
+    _registry_future_probe("panel_hourly", frame)
+    _registry_scaler_probe("panel_hourly", frame)
+
+
+def test_registry_probes_run_end_to_end_panel_v3_hourly() -> None:
+    """panel_v3_hourly through the generic probes on the builder-visible slice.
+
+    The v3 panel is exercised end-to-end (loader -> generic probes -> production
+    builder/scaler).  The production feature builder's guard is v1-sealed at
+    2023-12-18, so the registered v3 slice ends 2023-12-17 23:00Z; the slice
+    still carries ample future after the cut.  See LEAKAGE.md.
+    """
+    _panel_or_skip(REPO / "data" / "panel_v3" / "hourly_panel.parquet")
+    src = LEAKAGE_SOURCES["panel_v3_hourly"]
+    frame = src.load(REPO / "data" / "panel_v3")
+    assert int(frame["ts_ms"].min()) < src.cut_ms < int(frame["ts_ms"].max())
+    assert int(frame["ts_ms"].min()) < src.train_end_ms <= int(frame["ts_ms"].max())
+    assert src.output_ts is not None
+    ots = src.output_ts(frame)["*"]
+    # The daily outputs end at the last sliced day 00:00Z; the registered cut
+    # sits after the scaler's fit end (that same day), i.e. past the last
+    # daily output -- frame rows still carry future after the cut, and every
+    # daily output is compared (all are at/before the cut).
+    assert int(ots.min()) < int(ots.max()) <= src.cut_ms
+    _registry_future_probe("panel_v3_hourly", frame)
+    _registry_scaler_probe("panel_v3_hourly", frame)
+
+
+def test_registry_probes_run_end_to_end_futures_1m() -> None:
+    """futures_1m through the generic probes (hourly outputs, 1-minute frame)."""
+    if not (MINUTE_ROOT / "BTCUSDT").exists():
+        pytest.skip(f"1-minute corpus not in this checkout: {MINUTE_ROOT}")
+    src = LEAKAGE_SOURCES["futures_1m"]
+    frame = src.load(MINUTE_ROOT)
+    assert int(frame["ts_ms"].min()) < src.cut_ms < int(frame["ts_ms"].max())
+    assert int(frame["ts_ms"].min()) < src.train_end_ms < int(frame["ts_ms"].max())
+    assert src.output_ts is not None
+    ots = src.output_ts(frame)["*"]
+    assert int(ots.min()) < src.cut_ms < int(ots.max())
+    _registry_future_probe("futures_1m", frame)
+    _registry_scaler_probe("futures_1m", frame)
+
+
+def test_registry_probes_run_end_to_end_open_interest() -> None:
+    """open_interest through the generic future probe (grid outputs).
+
+    OI registers ``scaler=None`` honestly (no production OI scaler yet): the
+    scaler probe is skipped for this source, and this test asserts that skip
+    is explicit rather than a silent pass.
+    """
+    oi_root = Path("/home/quant/data/phase18_metrics")
+    if not (oi_root / "BTCUSDT").exists():
+        pytest.skip(f"OI metrics store not in this checkout: {oi_root}")
+    src = LEAKAGE_SOURCES["open_interest"]
+    assert src.scaler is None  # honest skip: no production OI scaler yet
+    frame = src.load(oi_root)
+    assert int(frame["ts_ms"].min()) < src.cut_ms < int(frame["ts_ms"].max())
+    assert src.output_ts is not None
+    ots = src.output_ts(frame)["*"]
+    assert int(ots.min()) < src.cut_ms < int(ots.max())
+    _registry_future_probe("open_interest", frame)
+
+
     # internet_daily is the one exception: its grid is bitemporal, so the
     # probe's time axis is the series (event) day, not a decision stamp.
     assert "internet_daily" in LEAKAGE_SOURCES
